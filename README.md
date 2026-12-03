@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # car_maintenance
 
 Car maintenance tracker by odometer reading
@@ -15,3 +16,6 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+=======
+# Car-maintenance-APP
+>>>>>>> 8cb2b57c38b0a661d619f65fffdffbef625f2043
