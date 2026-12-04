@@ -1,0 +1,169 @@
+{
+  "@@locale": "en",
+  "appTitle": "MyCar",
+  "@appTitle": {
+    "description": "The app's name. A brand name: the same in both languages."
+  },
+  "otherLanguageName": "العربية",
+  "@otherLanguageName": {
+    "description": "Name of the language the switch changes to, written in that language."
+  },
+
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Bottom navigation tab."
+  },
+  "navMaintenance": "Maintenance",
+  "@navMaintenance": {
+    "description": "Bottom navigation tab."
+  },
+  "navServices": "Services",
+  "@navServices": {
+    "description": "Bottom navigation tab: repairs and shops."
+  },
+  "navMore": "More",
+  "@navMore": {
+    "description": "Bottom navigation tab: settings."
+  },
+  "tabRepairs": "Repairs",
+  "@tabRepairs": {
+    "description": "Tab inside Services."
+  },
+  "tabShops": "Shops",
+  "@tabShops": {
+    "description": "Tab inside Services."
+  },
+
+  "statusNotYetDue": "Not yet due",
+  "@statusNotYetDue": {
+    "description": "Green status chip."
+  },
+  "statusApproaching": "Approaching",
+  "@statusApproaching": {
+    "description": "Orange status chip."
+  },
+  "statusDue": "Due",
+  "@statusDue": {
+    "description": "Red status chip."
+  },
+  "statusNoParts": "No parts yet",
+  "@statusNoParts": {
+    "description": "Grey status chip: a category with no parts."
+  },
+
+  "categoryOilFilter": "Oil & Filter",
+  "@categoryOilFilter": {
+    "description": "Built-in category."
+  },
+  "categoryTyres": "Tyres",
+  "@categoryTyres": {
+    "description": "Built-in category."
+  },
+  "categoryBrakes": "Braking System",
+  "@categoryBrakes": {
+    "description": "Built-in category."
+  },
+  "categoryMotorService": "Motor Service",
+  "@categoryMotorService": {
+    "description": "Built-in category."
+  },
+  "categorySuspension": "Suspension",
+  "@categorySuspension": {
+    "description": "Built-in category."
+  },
+  "categoryElectricalAc": "Electrical & A/C",
+  "@categoryElectricalAc": {
+    "description": "Built-in category."
+  },
+  "categoryOther": "Other",
+  "@categoryOther": {
+    "description": "Repair category for repairs that fit no category."
+  },
+
+  "emptyCarTitle": "Add your first car",
+  "@emptyCarTitle": {
+    "description": "Empty state when the user has no car."
+  },
+  "emptyCarMessage": "Enter its name and current odometer.",
+  "@emptyCarMessage": {
+    "description": "Empty state when the user has no car."
+  },
+  "addCar": "Add car",
+  "@addCar": {
+    "description": "Button."
+  },
+  "emptyPartsTitle": "No parts yet",
+  "@emptyPartsTitle": {
+    "description": "Empty state of a category."
+  },
+  "emptyPartsMessage": "Add the parts you track in each category.",
+  "@emptyPartsMessage": {
+    "description": "Empty state of the Maintenance tab."
+  },
+  "addPart": "Add part",
+  "@addPart": {
+    "description": "Button."
+  },
+  "emptyRepairsTitle": "No repairs yet",
+  "@emptyRepairsTitle": {
+    "description": "Empty state of the Repairs tab."
+  },
+  "emptyRepairsMessage": "Log a repair to see what you spend on this car.",
+  "@emptyRepairsMessage": {
+    "description": "Empty state of the Repairs tab."
+  },
+  "addRepair": "Add repair",
+  "@addRepair": {
+    "description": "Button."
+  },
+  "emptyShopsTitle": "No shops yet",
+  "@emptyShopsTitle": {
+    "description": "Empty state of the Shops tab."
+  },
+  "emptyShopsMessage": "Save the workshops you use, with a Maps link.",
+  "@emptyShopsMessage": {
+    "description": "Empty state of the Shops tab."
+  },
+  "addShop": "Add shop",
+  "@addShop": {
+    "description": "Button."
+  },
+  "seeAll": "See all",
+  "@seeAll": {
+    "description": "Text button at the end of a section card header."
+  },
+
+  "appearanceTitle": "Appearance",
+  "@appearanceTitle": {
+    "description": "Setting: dark, light or follow the phone."
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Appearance option."
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Appearance option."
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "Appearance option: follow the phone's setting."
+  },
+
+  "galleryTitle": "Widget gallery",
+  "@galleryTitle": {
+    "description": "Debug builds only: screen showing every shared widget."
+  },
+  "galleryStatusChips": "Status chips",
+  "@galleryStatusChips": {
+    "description": "Debug builds only: gallery section."
+  },
+  "galleryCategoryIcons": "Category icons",
+  "@galleryCategoryIcons": {
+    "description": "Debug builds only: gallery section."
+  },
+  "galleryEmptyState": "Empty state",
+  "@galleryEmptyState": {
+    "description": "Debug builds only: gallery section."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "@@locale": "ar",
+  "appTitle": "MyCar",
+  "otherLanguageName": "English",
+
+  "navHome": "الرئيسية",
+  "navMaintenance": "الصيانة",
+  "navServices": "الخدمات",
+  "navMore": "المزيد",
+  "tabRepairs": "الإصلاحات",
+  "tabShops": "الورش",
+
+  "statusNotYetDue": "لم يحن بعد",
+  "statusApproaching": "اقترب الموعد",
+  "statusDue": "مستحق",
+  "statusNoParts": "لا توجد قطع",
+
+  "categoryOilFilter": "الزيت والفلتر",
+  "categoryTyres": "الإطارات",
+  "categoryBrakes": "نظام الفرامل",
+  "categoryMotorService": "صيانة المحرك",
+  "categorySuspension": "نظام التعليق",
+  "categoryElectricalAc": "الكهرباء والتكييف",
+  "categoryOther": "أخرى",
+
+  "emptyCarTitle": "أضف سيارتك الأولى",
+  "emptyCarMessage": "أدخل اسمها وقراءة العداد الحالية.",
+  "addCar": "إضافة سيارة",
+  "emptyPartsTitle": "لا توجد قطع بعد",
+  "emptyPartsMessage": "أضف القطع التي تتابعها في كل فئة.",
+  "addPart": "إضافة قطعة",
+  "emptyRepairsTitle": "لا توجد إصلاحات بعد",
+  "emptyRepairsMessage": "سجّل إصلاحًا لتعرف ما تنفقه على هذه السيارة.",
+  "addRepair": "إضافة إصلاح",
+  "emptyShopsTitle": "لا توجد ورش بعد",
+  "emptyShopsMessage": "احفظ الورش التي تتعامل معها مع رابط الخريطة.",
+  "addShop": "إضافة ورشة",
+  "seeAll": "عرض الكل",
+
+  "appearanceTitle": "المظهر",
+  "themeDark": "داكن",
+  "themeLight": "فاتح",
+  "themeSystem": "تلقائي",
+
+  "galleryTitle": "معرض العناصر",
+  "galleryStatusChips": "شارات الحالة",
+  "galleryCategoryIcons": "أيقونات الفئات",
+  "galleryEmptyState": "الحالة الفارغة"
+}
