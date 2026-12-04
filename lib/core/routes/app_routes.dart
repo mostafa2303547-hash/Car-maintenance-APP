@@ -1,0 +1,47 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+
+import '../../features/settings/views/widget_gallery_view.dart';
+import 'main_shell.dart';
+
+/// Route names for Navigator.pushNamed. Register a screen's builder in
+/// [routes] when its task adds the screen.
+abstract final class AppRoutes {
+  // Auth (tasks 2.x)
+  static const splash = '/splash';
+  static const login = '/login';
+  static const signUp = '/sign-up';
+  static const forgotPassword = '/forgot-password';
+
+  /// The 4-tab bottom bar: Home, Maintenance, Services, More.
+  static const main = '/';
+
+  // Cars
+  static const carList = '/cars';
+  static const carForm = '/cars/form';
+
+  // Maintenance
+  static const categoryParts = '/maintenance/category';
+  static const categoryForm = '/maintenance/category-form';
+  static const partForm = '/maintenance/part-form';
+  static const partDetails = '/maintenance/part';
+  static const reminders = '/maintenance/reminders';
+
+  // Scan
+  static const scan = '/scan';
+  static const scanConfirm = '/scan/confirm';
+  static const manualReading = '/scan/manual';
+
+  // Services
+  static const repairForm = '/repairs/form';
+  static const spendingInsights = '/repairs/insights';
+  static const shopForm = '/shops/form';
+
+  /// Debug builds only: every shared widget in dark and light.
+  static const widgetGallery = '/debug/widget-gallery';
+
+  static Map<String, WidgetBuilder> get routes => {
+    main: (_) => const MainShell(),
+    if (kDebugMode) widgetGallery: (_) => const WidgetGalleryView(),
+  };
+}

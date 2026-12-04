@@ -1,0 +1,23 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/widgets/empty_state.dart';
+import '../../../l10n/app_localizations.dart';
+
+/// The Shops tab inside Services. Placeholder (task 1.4).
+class ShopsListView extends StatelessWidget {
+  const ShopsListView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Center(
+      child: SingleChildScrollView(
+        child: EmptyState(
+          icon: Icons.store_rounded,
+          title: l10n.emptyShopsTitle,
+          message: l10n.emptyShopsMessage,
+        ),
+      ),
+    );
+  }
+}

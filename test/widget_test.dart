@@ -1,30 +1,140 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:car_maintenance/core/controllers/language_controller.dart';
+import 'package:car_maintenance/core/controllers/theme_controller.dart';
+import 'package:car_maintenance/core/routes/main_shell.dart';
+import 'package:car_maintenance/core/theme/app_theme.dart';
+import 'package:car_maintenance/core/widgets/category_icon.dart';
+import 'package:car_maintenance/features/settings/views/widget_gallery_view.dart';
+import 'package:car_maintenance/l10n/app_localizations.dart';
+import 'package:car_maintenance/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:car_maintenance/main.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  Future<SharedPreferences> freshPrefs() async {
+    SharedPreferences.setMockInitialValues({});
+    return SharedPreferences.getInstance();
+  }
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  /// The whole app, as main.dart starts it (without Firebase).
+  Future<void> pumpApp(WidgetTester tester) async {
+    final prefs = await freshPrefs();
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider(
+            create: (_) => LanguageController(prefs, deviceLanguageCode: 'en'),
+          ),
+          ChangeNotifierProvider(create: (_) => ThemeController(prefs)),
+        ],
+        child: const MyApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  /// [screen] in English, forced right to left.
+  Future<void> pumpRtl(WidgetTester tester, Widget screen) async {
+    final prefs = await freshPrefs();
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider(
+            create: (_) => LanguageController(prefs, deviceLanguageCode: 'en'),
+          ),
+          ChangeNotifierProvider(create: (_) => ThemeController(prefs)),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.dark,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Directionality(textDirection: TextDirection.rtl, child: screen),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  double x(WidgetTester tester, Finder finder) =>
+      tester.getCenter(finder.first).dx;
+
+  testWidgets('opens on the 4-tab bottom bar, in dark', (tester) async {
+    await pumpApp(tester);
+
+    for (final label in ['Home', 'Maintenance', 'Services', 'More']) {
+      expect(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text(label),
+        ),
+        findsOneWidget,
+      );
+    }
+    expect(
+      Theme.of(tester.element(find.byType(MainShell))).brightness,
+      Brightness.dark,
+    );
+    expect(find.text('Add your first car'), findsOneWidget);
+  });
+
+  testWidgets('Services shows the Repairs and Shops tabs', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.text('Services'));
+    await tester.pumpAndSettle();
+
+    expect(find.widgetWithText(Tab, 'Repairs'), findsOneWidget);
+    expect(find.widgetWithText(Tab, 'Shops'), findsOneWidget);
+    expect(find.text('No repairs yet'), findsOneWidget);
+
+    await tester.tap(find.text('Shops'));
+    await tester.pumpAndSettle();
+    expect(find.text('No shops yet'), findsOneWidget);
+  });
+
+  testWidgets('the gallery switches the theme and the language',
+      (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.text('More'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Widget gallery'));
+    await tester.pumpAndSettle();
+
+    BuildContext gallery() => tester.element(find.byType(WidgetGalleryView));
+
+    await tester.tap(find.text('Light'));
+    await tester.pumpAndSettle();
+    expect(Theme.of(gallery()).brightness, Brightness.light);
+
+    await tester.tap(find.text('العربية'));
+    await tester.pumpAndSettle();
+    expect(find.text('معرض العناصر'), findsOneWidget);
+    expect(Directionality.of(gallery()), TextDirection.rtl);
+  });
+
+  testWidgets('the bottom bar mirrors right to left', (tester) async {
+    await pumpRtl(tester, const MainShell());
+    final home = find.descendant(
+      of: find.byType(NavigationBar),
+      matching: find.text('Home'),
+    );
+    final more = find.text('More');
+    // Home is the first tab, so it moves to the right edge.
+    expect(x(tester, home), greaterThan(x(tester, more)));
+  });
+
+  testWidgets('shared widgets mirror right to left', (tester) async {
+    await pumpRtl(tester, const WidgetGalleryView());
+
+    // The chip's icon is at its start, which is now the right.
+    expect(
+      x(tester, find.byIcon(Icons.check_circle_rounded)),
+      greaterThan(x(tester, find.text('Not yet due'))),
+    );
+    // The category tile is at the start of its row.
+    expect(
+      x(tester, find.byType(CategoryIcon)),
+      greaterThan(x(tester, find.text('Oil & Filter'))),
+    );
   });
 }
