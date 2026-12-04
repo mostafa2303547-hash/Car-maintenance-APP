@@ -1,8 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(ls -la ~/Documents | grep -i car; pwd; ls -la)",
-      "Read(//Users/kingwael/Documents/**)"
-    ]
-  }
-}

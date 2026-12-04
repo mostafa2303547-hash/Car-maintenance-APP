@@ -19,7 +19,13 @@ pluginManagement {
 
 plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
-    id("com.android.application") version "9.1.0" apply false
+    // 9.1.0 from `flutter create` cannot find the Android 37 platform
+    // (now named android-37.0) that flutter_local_notifications and
+    // permission_handler compile against. Newer AGP needs Gradle 9.5+.
+    id("com.android.application") version "9.1.1" apply false
+    // START: FlutterFire Configuration
+    id("com.google.gms.google-services") version("4.4.4") apply false
+    // END: FlutterFire Configuration
     id("org.jetbrains.kotlin.android") version "2.4.0" apply false
 }
 
