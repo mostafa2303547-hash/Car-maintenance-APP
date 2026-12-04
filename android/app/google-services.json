@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "534494185201",
+    "project_id": "car-maintenance-91ec7",
+    "storage_bucket": "car-maintenance-91ec7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:534494185201:android:266d0ecd14868780d94b50",
+        "android_client_info": {
+          "package_name": "com.carmaintenance.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAnXs-CX2d7EIkLpnd9H6rHaXofuRxicpA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

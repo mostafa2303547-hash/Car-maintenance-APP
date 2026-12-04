@@ -7,22 +7,18 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Car Maintenance</string>
-	<key>CFBundleLocalizations</key>
-	<array>
-		<string>en</string>
-		<string>ar</string>
-	</array>
-	<key>NSCameraUsageDescription</key>
-	<string>The camera is used to read your odometer. The photo stays on your phone.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Pick a photo of your odometer to read the number. The photo stays on your phone.</string>
+	<string>MyCar</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>ar</string>
+	</array>
 	<key>CFBundleName</key>
 	<string>car_maintenance</string>
 	<key>CFBundlePackageType</key>
@@ -35,6 +31,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>The camera is used to read your odometer. The photo stays on your phone.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Pick a photo of your odometer to read the number. The photo stays on your phone.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
