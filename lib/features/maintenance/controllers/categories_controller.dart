@@ -1,16 +1,11 @@
-import 'dart:async';
-
-// Only these two: foundation.dart also has a `Category` (an annotation).
-import 'package:flutter/foundation.dart' show ChangeNotifier, immutable;
+// Only these: foundation.dart also has a `Category` (an annotation).
+import 'package:flutter/foundation.dart' show immutable;
 
 import '../../../core/models/built_in_categories.dart';
-import '../../../core/models/car.dart';
-import '../../../core/models/category.dart';
 import '../../../core/models/part.dart';
 import '../../../core/models/part_status.dart';
 import '../../../core/services/reminder_calculator.dart';
-import '../temp_1_5/part_reminder.dart';
-import '../temp_1_5/temp_repositories.dart';
+import 'car_parts_controller.dart';
 
 /// One card of the category grid.
 @immutable
@@ -45,144 +40,55 @@ class CategoryTile {
 /// The category grid on the Maintenance tab ("Vehicle status"): the 6
 /// built-in categories, then the selected car's custom categories, each with
 /// its worst part's status and reminder.
-class CategoriesController extends ChangeNotifier {
-  // TODO(1.5): take SelectedCarController, PartRepository and
-  // CategoryRepository instead of the temp_1_5 stand-ins.
+class CategoriesController extends CarPartsController {
   CategoriesController({
-    required TempSelectedCar selectedCar,
-    required TempPartRepository parts,
-    required TempCategoryRepository categories,
-    this._calculator = const ReminderCalculator(),
-    this._now = DateTime.now,
-  }) : _partRepository = parts,
-       _categoryRepository = categories {
-    _carSubscription = selectedCar.watchSelectedCar().listen(
-      _onCar,
-      onError: _onError,
-    );
-  }
+    required super.selectedCar,
+    required super.parts,
+    required super.categories,
+    super.calculator,
+    super.now,
+  });
 
-  final TempPartRepository _partRepository;
-  final TempCategoryRepository _categoryRepository;
-  final ReminderCalculator _calculator;
-  final DateTime Function() _now;
-
-  late final StreamSubscription<Car?> _carSubscription;
-  StreamSubscription<List<Part>>? _partsSubscription;
-  StreamSubscription<List<Category>>? _categoriesSubscription;
-
-  var _carLoaded = false;
-  Car? _car;
-  List<Part>? _parts;
-  List<Category>? _categories;
-  var _hasError = false;
   List<CategoryTile> _tiles = const [];
-
-  /// True until the selected car and, if there is one, its parts and
-  /// categories have arrived.
-  bool get isLoading =>
-      !_hasError &&
-      (!_carLoaded ||
-          (_car != null && (_parts == null || _categories == null)));
-
-  bool get hasError => _hasError;
-  Car? get car => _car;
-  bool get hasCar => _car != null;
 
   /// Built-in categories in BuiltInCategories.all order, then the custom
   /// ones by name. Empty while loading or without a car.
   List<CategoryTile> get tiles => _tiles;
 
-  void _onCar(Car? car) {
-    _carLoaded = true;
-    final carChanged = car?.id != _car?.id;
-    _car = car;
-    if (carChanged) {
-      // Another car: drop the old car's data and listen to the new car's.
-      _partsSubscription?.cancel();
-      _categoriesSubscription?.cancel();
-      _partsSubscription = null;
-      _categoriesSubscription = null;
-      _parts = null;
-      _categories = null;
-      if (car != null) {
-        _partsSubscription = _partRepository
-            .watchParts(car.id)
-            .listen(_onParts, onError: _onError);
-        _categoriesSubscription = _categoryRepository
-            .watchCategories(car.id)
-            .listen(_onCategories, onError: _onError);
-      }
-    }
-    _rebuild();
-  }
-
-  void _onParts(List<Part> parts) {
-    _parts = parts;
-    _rebuild();
-  }
-
-  void _onCategories(List<Category> categories) {
-    _categories = categories;
-    _rebuild();
-  }
-
-  void _onError(Object error, StackTrace stackTrace) {
-    _hasError = true;
-    notifyListeners();
-  }
-
-  void _rebuild() {
-    final car = _car;
-    final parts = _parts;
-    final categories = _categories;
-    if (car == null || parts == null || categories == null) {
+  @override
+  void onDataChanged() {
+    if (!isReady) {
       _tiles = const [];
-      notifyListeners();
       return;
     }
 
-    final today = _now();
-    final byCategory = <String, List<(Part, Reminder)>>{};
-    for (final part in parts.where(hasInterval)) {
-      byCategory.putIfAbsent(part.category, () => []).add((
-        part,
-        reminderForPart(_calculator, part, car, today),
-      ));
+    final byCategory = <String, List<PartReminder>>{};
+    for (final entry in partReminders) {
+      byCategory.putIfAbsent(entry.part.category, () => []).add(entry);
     }
 
     CategoryTile tile(String key, {String? customName}) {
-      final sorted = _calculator.sortByUrgency(
-        byCategory[key] ?? const <(Part, Reminder)>[],
-        (entry) => entry.$2,
+      final sorted = calculator.sortByUrgency(
+        byCategory[key] ?? const <PartReminder>[],
+        (entry) => entry.reminder,
       );
       final worst = sorted.isEmpty ? null : sorted.first;
       return CategoryTile(
         key: key,
         customName: customName,
-        status: _calculator.categoryStatus([
-          for (final entry in sorted) entry.$2.status,
+        status: calculator.categoryStatus([
+          for (final entry in sorted) entry.reminder.status,
         ]),
         partCount: sorted.length,
-        worstPart: worst?.$1,
-        worstReminder: worst?.$2,
+        worstPart: worst?.part,
+        worstReminder: worst?.reminder,
       );
     }
 
-    // Parts whose category no longer exists are not shown.
     _tiles = [
       for (final key in BuiltInCategories.all) tile(key),
-      for (final category in categories)
+      for (final category in customCategories)
         tile(category.id, customName: category.name),
     ];
-    notifyListeners();
-  }
-
-  @override
-  void dispose() {
-    _carSubscription.cancel();
-    _partsSubscription?.cancel();
-    _categoriesSubscription?.cancel();
-    super.dispose();
   }
 }

@@ -5,36 +5,68 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/categories_controller.dart';
+import '../controllers/reminders_controller.dart';
 import '../temp_1_5/in_memory_maintenance_data.dart';
 import '../widgets/category_grid.dart';
+import '../widgets/reminders_section.dart';
 
-/// The Maintenance tab. Creates its controller here (one per screen);
+/// The Maintenance tab. Creates its controllers here (one set per screen);
 /// [MaintenanceScreen] draws it.
 class MaintenanceView extends StatelessWidget {
   const MaintenanceView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) {
-        // TODO(1.5): use context.read of SelectedCarController,
-        // PartRepository and CategoryRepository instead of the dev data.
-        final data = InMemoryMaintenanceData.instance;
-        return CategoriesController(
-          selectedCar: data,
-          parts: data,
-          categories: data,
-        );
-      },
+    // TODO(1.5): use context.read of SelectedCarController, PartRepository
+    // and CategoryRepository instead of the dev data.
+    final data = InMemoryMaintenanceData.instance;
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => CategoriesController(
+            selectedCar: data,
+            parts: data,
+            categories: data,
+          ),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => RemindersController(
+            selectedCar: data,
+            parts: data,
+            categories: data,
+          ),
+        ),
+      ],
       child: const MaintenanceScreen(),
     );
   }
 }
 
-/// The Maintenance tab's UI: "Vehicle status" with the category grid.
-/// Reads [CategoriesController] from above.
-class MaintenanceScreen extends StatelessWidget {
+/// The Maintenance tab's UI: "Vehicle status" with the category grid, then
+/// the reminders. Reads [CategoriesController] and [RemindersController]
+/// from above.
+class MaintenanceScreen extends StatefulWidget {
   const MaintenanceScreen({super.key});
+
+  @override
+  State<MaintenanceScreen> createState() => _MaintenanceScreenState();
+}
+
+class _MaintenanceScreenState extends State<MaintenanceScreen> {
+  final _remindersKey = GlobalKey();
+
+  /// A category card was tapped: show its reminders.
+  void _openCategory(CategoryTile tile) {
+    context.read<RemindersController>().selectCategory(tile.key);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final remindersContext = _remindersKey.currentContext;
+      if (remindersContext == null || !remindersContext.mounted) return;
+      Scrollable.ensureVisible(
+        remindersContext,
+        duration: const Duration(milliseconds: 300),
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,25 +93,33 @@ class MaintenanceScreen extends StatelessWidget {
         ),
       );
     } else {
-      body = ListView(
+      // Not a ListView: every child is built, so the reminders section can
+      // be scrolled to.
+      body = SingleChildScrollView(
         padding: const EdgeInsetsDirectional.fromSTEB(
           AppSpace.s4,
           AppSpace.s2,
           AppSpace.s4,
           AppSpace.s6,
         ),
-        children: [
-          Text(
-            l10n.maintenanceVehicleStatus,
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: AppSpace.s3),
-          CategoryGrid(
-            tiles: controller.tiles,
-            // TODO(3.5): open the part form with this category.
-            onAddPart: (_) {},
-          ),
-        ],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l10n.maintenanceVehicleStatus,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: AppSpace.s3),
+            CategoryGrid(
+              tiles: controller.tiles,
+              // TODO(3.5): open the part form with this category.
+              onAddPart: (_) {},
+              onOpen: _openCategory,
+            ),
+            const SizedBox(height: AppSpace.s6),
+            RemindersSection(key: _remindersKey),
+          ],
+        ),
       );
     }
 

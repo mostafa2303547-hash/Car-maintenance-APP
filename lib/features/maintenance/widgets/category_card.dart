@@ -8,64 +8,76 @@ import '../../../core/widgets/category_icon.dart';
 import '../../../core/widgets/status_chip.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/categories_controller.dart';
+import 'category_name.dart';
 import 'reminder_text.dart';
 
 /// One category in the grid: icon, name, the worst part's status chip and
 /// reminder text. An empty category shows the grey chip and an Add part
 /// button instead of the text.
 class CategoryCard extends StatelessWidget {
-  const CategoryCard({super.key, required this.tile, required this.onAddPart});
+  const CategoryCard({
+    super.key,
+    required this.tile,
+    required this.onAddPart,
+    this.onTap,
+  });
 
   final CategoryTile tile;
   final VoidCallback onAddPart;
+
+  /// Tapping the card; null makes it not tappable.
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
     final languageCode = context.watch<LanguageController>().languageCode;
-    final name = builtInCategoryName(l10n, tile.key) ?? tile.customName ?? '';
     final reminder = tile.worstReminder;
 
     return Card(
-      child: Padding(
-        padding: const EdgeInsetsDirectional.all(AppSpace.s4),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            CategoryIcon(tile.key),
-            const SizedBox(height: AppSpace.s3),
-            Text(
-              name,
-              style: textTheme.titleMedium,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-            const SizedBox(height: AppSpace.s2),
-            // StatusChip cannot wrap; on a narrow card or with a large font
-            // it shrinks instead of overflowing.
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: StatusChip(status: tile.status),
-            ),
-            if (reminder != null) ...[
-              const SizedBox(height: AppSpace.s2),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.all(AppSpace.s4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CategoryIcon(tile.key),
+              const SizedBox(height: AppSpace.s3),
               Text(
-                reminderText(l10n, reminder, languageCode),
-                style: textTheme.bodySmall?.copyWith(
-                  color: context.colors.inkMuted,
+                categoryDisplayName(l10n, tile.key, tile.customName),
+                style: textTheme.titleMedium,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: AppSpace.s2),
+              // StatusChip cannot wrap; on a narrow card or with a large font
+              // it shrinks instead of overflowing.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: StatusChip(status: tile.status),
+              ),
+              if (reminder != null) ...[
+                const SizedBox(height: AppSpace.s2),
+                Text(
+                  reminderText(l10n, reminder, languageCode),
+                  style: textTheme.bodySmall?.copyWith(
+                    color: context.colors.inkMuted,
+                  ),
                 ),
-              ),
-            ] else ...[
-              const SizedBox(height: AppSpace.s1),
-              TextButton.icon(
-                onPressed: onAddPart,
-                icon: const Icon(Icons.add_rounded),
-                label: Text(l10n.addPart),
-              ),
+              ] else ...[
+                const SizedBox(height: AppSpace.s1),
+                TextButton.icon(
+                  onPressed: onAddPart,
+                  icon: const Icon(Icons.add_rounded),
+                  label: Text(l10n.addPart),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

@@ -5,13 +5,37 @@ import 'package:car_maintenance/core/models/category.dart';
 import 'package:car_maintenance/core/models/part.dart';
 import 'package:car_maintenance/features/maintenance/temp_1_5/temp_repositories.dart';
 
+/// A stream like a Firestore snapshot listener: a new listener gets the
+/// latest value at once, then every new one.
+class _Snapshots<T> {
+  final _controller = StreamController<T>.broadcast();
+  late T _latest;
+  var _hasValue = false;
+
+  Stream<T> get stream async* {
+    if (_hasValue) yield _latest;
+    yield* _controller.stream;
+  }
+
+  void add(T value) {
+    _latest = value;
+    _hasValue = true;
+    _controller.add(value);
+  }
+
+  void addError(Object error) => _controller.addError(error);
+
+  bool get hasListener => _controller.hasListener;
+}
+
 /// Stream fakes for the maintenance controllers. Nothing is sent until a
-/// test calls an `emit...` method; writes are recorded, not applied.
+/// test calls an `emit...` method; later listeners then get the latest
+/// value, like Firestore. Writes are recorded, not applied.
 class FakeMaintenanceRepositories
     implements TempSelectedCar, TempPartRepository, TempCategoryRepository {
-  final _car = StreamController<Car?>.broadcast();
-  final _parts = <String, StreamController<List<Part>>>{};
-  final _categories = <String, StreamController<List<Category>>>{};
+  final _car = _Snapshots<Car?>();
+  final _parts = <String, _Snapshots<List<Part>>>{};
+  final _categories = <String, _Snapshots<List<Category>>>{};
 
   final addedParts = <(String carId, Part part)>[];
   final updatedParts = <(String carId, Part part)>[];
@@ -20,11 +44,11 @@ class FakeMaintenanceRepositories
   final renamedCategories = <(String carId, Category category, String name)>[];
   final deletedCategories = <(String carId, String categoryId)>[];
 
-  StreamController<List<Part>> _partsOf(String carId) =>
-      _parts.putIfAbsent(carId, StreamController<List<Part>>.broadcast);
+  _Snapshots<List<Part>> _partsOf(String carId) =>
+      _parts.putIfAbsent(carId, _Snapshots<List<Part>>.new);
 
-  StreamController<List<Category>> _categoriesOf(String carId) => _categories
-      .putIfAbsent(carId, StreamController<List<Category>>.broadcast);
+  _Snapshots<List<Category>> _categoriesOf(String carId) =>
+      _categories.putIfAbsent(carId, _Snapshots<List<Category>>.new);
 
   void emitCar(Car? car) => _car.add(car);
   void emitCarError() => _car.addError(StateError('car stream failed'));

@@ -5,8 +5,10 @@ import 'package:car_maintenance/core/models/category.dart';
 import 'package:car_maintenance/core/models/part.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/features/maintenance/controllers/categories_controller.dart';
+import 'package:car_maintenance/features/maintenance/controllers/reminders_controller.dart';
 import 'package:car_maintenance/features/maintenance/views/maintenance_view.dart';
 import 'package:car_maintenance/features/maintenance/widgets/category_card.dart';
+import 'package:car_maintenance/features/maintenance/widgets/category_grid.dart';
 import 'package:car_maintenance/l10n/app_localizations.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
@@ -57,6 +59,14 @@ void main() {
               now: () => testToday,
             ),
           ),
+          ChangeNotifierProvider(
+            create: (_) => RemindersController(
+              selectedCar: repos,
+              parts: repos,
+              categories: repos,
+              now: () => testToday,
+            ),
+          ),
         ],
         child: MaterialApp(
           theme: theme ?? AppTheme.dark,
@@ -80,11 +90,18 @@ void main() {
       repos.emitParts(car.id, parts);
       repos.emitCategories(car.id, categories);
       await tester.pump();
+      // The reminders section's controller is created once the grid shows;
+      // one more frame lets its data arrive.
+      await tester.pump();
     }
   }
 
   Finder cardOf(String name) =>
       find.ancestor(of: find.text(name), matching: find.byType(CategoryCard));
+
+  /// [text] inside the category grid (the reminders section repeats it).
+  Finder inGrid(String text) =>
+      find.descendant(of: find.byType(CategoryGrid), matching: find.text(text));
 
   testWidgets('an empty car: every category says "No parts yet"', (
     tester,
@@ -146,9 +163,9 @@ void main() {
       ],
     );
 
-    expect(find.text('Due in about 53 days (3,000 km left)'), findsOneWidget);
-    expect(find.text('Due in 214 days (time limit)'), findsOneWidget);
-    expect(find.text('Due now (time limit passed)'), findsOneWidget);
+    expect(inGrid('Due in about 53 days (3,000 km left)'), findsOneWidget);
+    expect(inGrid('Due in 214 days (time limit)'), findsOneWidget);
+    expect(inGrid('Due now (time limit passed)'), findsOneWidget);
   });
 
   testWidgets('no weekly km: "Y km left"', (tester) async {
@@ -157,7 +174,7 @@ void main() {
       car: testCar(weeklyKm: null),
       parts: [testPart('p1', BuiltInCategories.tyres)],
     );
-    expect(find.text('3,000 km left'), findsOneWidget);
+    expect(inGrid('3,000 km left'), findsOneWidget);
   });
 
   testWidgets('no car: "Add your first car"', (tester) async {
@@ -208,9 +225,12 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.text('حالة السيارة'), findsOneWidget);
-      expect(find.text('مستحق الآن (تجاوز 1,000 كم)'), findsOneWidget);
+      expect(inGrid('مستحق الآن (تجاوز 1,000 كم)'), findsOneWidget);
       // 214 takes the "many" form (it ends in 11-99).
-      expect(find.text('مستحق خلال 214 يومًا (حسب المدة)'), findsOneWidget);
+      expect(inGrid('مستحق خلال 214 يومًا (حسب المدة)'), findsOneWidget);
+      // The reminders section is there too, in Arabic.
+      expect(find.text('التذكيرات'), findsOneWidget);
+      expect(find.text('الكل (5)'), findsOneWidget);
       expect(
         find.descendant(
           of: cardOf('الإطارات'),
@@ -276,17 +296,11 @@ void main() {
       language: 'ar',
     );
 
-    expect(find.text('مستحق خلال يوم تقريبًا (متبقٍ 100 كم)'), findsOneWidget);
+    expect(inGrid('مستحق خلال يوم تقريبًا (متبقٍ 100 كم)'), findsOneWidget);
+    expect(inGrid('مستحق خلال يومين تقريبًا (متبقٍ 200 كم)'), findsOneWidget);
+    expect(inGrid('مستحق خلال 5 أيام تقريبًا (متبقٍ 500 كم)'), findsOneWidget);
     expect(
-      find.text('مستحق خلال يومين تقريبًا (متبقٍ 200 كم)'),
-      findsOneWidget,
-    );
-    expect(
-      find.text('مستحق خلال 5 أيام تقريبًا (متبقٍ 500 كم)'),
-      findsOneWidget,
-    );
-    expect(
-      find.text('مستحق خلال 20 يومًا تقريبًا (متبقٍ 2,000 كم)'),
+      inGrid('مستحق خلال 20 يومًا تقريبًا (متبقٍ 2,000 كم)'),
       findsOneWidget,
     );
   });
