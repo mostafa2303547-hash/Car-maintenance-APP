@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/categories_controller.dart';
+import '../controllers/part_form_controller.dart';
 import '../controllers/reminders_controller.dart';
 import '../temp_1_5/in_memory_maintenance_data.dart';
 import '../widgets/category_grid.dart';
@@ -112,8 +114,11 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
             const SizedBox(height: AppSpace.s3),
             CategoryGrid(
               tiles: controller.tiles,
-              // TODO(3.5): open the part form with this category.
-              onAddPart: (_) {},
+              onAddPart: (tile) => Navigator.pushNamed(
+                context,
+                AppRoutes.partForm,
+                arguments: PartFormArguments.add(tile.key),
+              ),
               onOpen: _openCategory,
             ),
             const SizedBox(height: AppSpace.s6),

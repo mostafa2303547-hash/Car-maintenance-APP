@@ -5,12 +5,15 @@ import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/section_card.dart';
 import '../../../l10n/app_localizations.dart';
+import '../controllers/part_form_controller.dart';
 import '../controllers/reminders_controller.dart';
 import 'category_filter_chips.dart';
 import 'reminder_tile.dart';
 
 /// The "Reminders" card on the Maintenance tab: filter chips and the most
-/// urgent reminders, with See all. Hidden while the car has no parts.
+/// urgent reminders, with See all. With a category chip selected, an Add
+/// part button adds a part to that category. Hidden while the car has no
+/// parts.
 class RemindersSection extends StatelessWidget {
   const RemindersSection({super.key});
 
@@ -25,6 +28,7 @@ class RemindersSection extends StatelessWidget {
     }
 
     final items = controller.previewItems;
+    final selectedCategory = controller.selectedCategory;
     return SectionCard(
       title: l10n.remindersTitle,
       action: TextButton(
@@ -54,6 +58,23 @@ class RemindersSection extends StatelessWidget {
                 context,
                 AppRoutes.partDetails,
                 arguments: item.part.id,
+              ),
+            ),
+          ],
+          // One category shown: another part can be added to it here.
+          if (selectedCategory != null) ...[
+            const Divider(),
+            const SizedBox(height: AppSpace.s1),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: () => Navigator.pushNamed(
+                  context,
+                  AppRoutes.partForm,
+                  arguments: PartFormArguments.add(selectedCategory),
+                ),
+                icon: const Icon(Icons.add_rounded),
+                label: Text(l10n.addPart),
               ),
             ),
           ],

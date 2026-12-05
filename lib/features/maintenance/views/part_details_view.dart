@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/controllers/language_controller.dart';
+import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/utils/formatters.dart';
@@ -9,6 +10,7 @@ import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/section_card.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/part_details_controller.dart';
+import '../controllers/part_form_controller.dart';
 import '../controllers/reminders_controller.dart';
 import '../temp_1_5/in_memory_maintenance_data.dart';
 import '../widgets/category_name.dart';
@@ -155,8 +157,12 @@ class PartDetailsScreen extends StatelessWidget {
           const SizedBox(height: AppSpace.s6),
           // TODO(3.6): the Mark as changed button goes here, above Edit.
           OutlinedButton.icon(
-            // TODO(3.5): open the part form with this part.
-            onPressed: () {},
+            // Deleting in the form closes this screen too.
+            onPressed: () => Navigator.pushNamed(
+              context,
+              AppRoutes.partForm,
+              arguments: PartFormArguments.edit(part),
+            ),
             icon: const Icon(Icons.edit_rounded),
             label: Text(l10n.editPart),
           ),
