@@ -1,6 +1,9 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
+import '../../features/maintenance/views/part_details_view.dart';
+import '../../features/maintenance/views/part_form_view.dart';
+import '../../features/maintenance/views/reminders_view.dart';
 import '../../features/settings/views/widget_gallery_view.dart';
 import 'main_shell.dart';
 
@@ -42,6 +45,9 @@ abstract final class AppRoutes {
 
   static Map<String, WidgetBuilder> get routes => {
     main: (_) => const MainShell(),
+    reminders: (_) => const RemindersView(),
+    partDetails: (_) => const PartDetailsView(),
+    partForm: (_) => const PartFormView(),
     if (kDebugMode) widgetGallery: (_) => const WidgetGalleryView(),
   };
 }

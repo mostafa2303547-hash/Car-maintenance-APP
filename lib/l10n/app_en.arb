@@ -165,5 +165,360 @@
   "galleryEmptyState": "Empty state",
   "@galleryEmptyState": {
     "description": "Debug builds only: gallery section."
+  },
+
+  "maintenanceVehicleStatus": "Vehicle status",
+  "@maintenanceVehicleStatus": {
+    "description": "Maintenance tab: heading above the category grid."
+  },
+  "maintenanceLoadErrorTitle": "Couldn't load your parts",
+  "@maintenanceLoadErrorTitle": {
+    "description": "Maintenance tab: the parts or categories could not be read."
+  },
+  "maintenanceLoadErrorMessage": "Please try again later.",
+  "@maintenanceLoadErrorMessage": {
+    "description": "Maintenance tab: under the load error title."
+  },
+  "reminderKmFirst": "{days, plural, =0{Due today ({km} km left)} =1{Due in about 1 day ({km} km left)} other{Due in about {daysText} days ({km} km left)}}",
+  "@reminderKmFirst": {
+    "description": "Reminder text when the km limit comes first. days: whole days left (chooses the plural form); daysText: the same number, formatted; km: km left, formatted.",
+    "placeholders": {
+      "days": {"type": "int"},
+      "daysText": {"type": "String"},
+      "km": {"type": "String"}
+    }
+  },
+  "reminderKmLeft": "{km} km left",
+  "@reminderKmLeft": {
+    "description": "Reminder text when the car has no weekly km, so no date can be predicted. km: formatted.",
+    "placeholders": {
+      "km": {"type": "String"}
+    }
+  },
+  "reminderTimeFirst": "{days, plural, =0{Due today (time limit)} =1{Due in 1 day (time limit)} other{Due in {daysText} days (time limit)}}",
+  "@reminderTimeFirst": {
+    "description": "Reminder text when the time limit comes first. days: whole days left (chooses the plural form); daysText: the same number, formatted.",
+    "placeholders": {
+      "days": {"type": "int"},
+      "daysText": {"type": "String"}
+    }
+  },
+  "reminderDueKm": "Due now ({km} km over)",
+  "@reminderDueKm": {
+    "description": "Reminder text of a part past its km limit. km: km over, formatted.",
+    "placeholders": {
+      "km": {"type": "String"}
+    }
+  },
+  "reminderDueTime": "Due now (time limit passed)",
+  "@reminderDueTime": {
+    "description": "Reminder text of a part past its time limit."
+  },
+  "remindersTitle": "Reminders",
+  "@remindersTitle": {
+    "description": "Maintenance tab section and the See all screen: the parts, most urgent first."
+  },
+  "remindersFilterAll": "All ({count})",
+  "@remindersFilterAll": {
+    "description": "Filter chip showing every part. count: number of parts, formatted.",
+    "placeholders": {
+      "count": {"type": "String"}
+    }
+  },
+  "remindersFilterCategory": "{name} ({count})",
+  "@remindersFilterCategory": {
+    "description": "Filter chip of one category, e.g. 'Braking System (1)'. name: category name; count: its parts, formatted.",
+    "placeholders": {
+      "name": {"type": "String"},
+      "count": {"type": "String"}
+    }
+  },
+  "remindersUsedPercent": "{percent}% used",
+  "@remindersUsedPercent": {
+    "description": "Screen reader label of a reminder's progress bar. percent: formatted whole number.",
+    "placeholders": {
+      "percent": {"type": "String"}
+    }
+  },
+  "partDetailsTitle": "Part details",
+  "@partDetailsTitle": {
+    "description": "App bar title of the part details screen."
+  },
+  "partDetailsSection": "Details",
+  "@partDetailsSection": {
+    "description": "Part details: title of the card listing the part's values."
+  },
+  "partDetailsNotifyAtKm": "Reminder at",
+  "@partDetailsNotifyAtKm": {
+    "description": "Part details: odometer at which the part becomes Approaching."
+  },
+  "partDetailsNotifyDate": "Reminder date",
+  "@partDetailsNotifyDate": {
+    "description": "Part details: date of the reminder notification."
+  },
+  "partDetailsDueDate": "Due date",
+  "@partDetailsDueDate": {
+    "description": "Part details: date the part is due (km or time limit, whichever is first)."
+  },
+  "partDetailsNotSet": "Not set",
+  "@partDetailsNotSet": {
+    "description": "Part details: shown for a value the part does not have."
+  },
+  "partDetailsNotFound": "This part no longer exists",
+  "@partDetailsNotFound": {
+    "description": "Part details: the part was deleted while the screen was open."
+  },
+  "partDetailsNotFoundMessage": "It may have been deleted.",
+  "@partDetailsNotFoundMessage": {
+    "description": "Part details: under partDetailsNotFound."
+  },
+  "editPart": "Edit",
+  "@editPart": {
+    "description": "Button on part details: opens the part form."
+  },
+  "partFieldCategory": "Category",
+  "@partFieldCategory": {
+    "description": "Part field label (details screen and part form)."
+  },
+  "partFieldIntervalKm": "Distance interval",
+  "@partFieldIntervalKm": {
+    "description": "Part field label: change every N km."
+  },
+  "partFieldIntervalMonths": "Time interval",
+  "@partFieldIntervalMonths": {
+    "description": "Part field label: change every N months."
+  },
+  "partFieldLastChangeOdometer": "Last change odometer",
+  "@partFieldLastChangeOdometer": {
+    "description": "Part field label: odometer when the part was last changed."
+  },
+  "partFieldLastChangeDate": "Last change date",
+  "@partFieldLastChangeDate": {
+    "description": "Part field label: date the part was last changed."
+  },
+  "partFieldNotifyPercent": "Remind me before",
+  "@partFieldNotifyPercent": {
+    "description": "Part field label: remind this percent of the interval before the part is due."
+  },
+  "valueKm": "{km} km",
+  "@valueKm": {
+    "description": "A distance. km: formatted number.",
+    "placeholders": {
+      "km": {"type": "String"}
+    }
+  },
+  "valueMonths": "{months, plural, =1{1 month} other{{monthsText} months}}",
+  "@valueMonths": {
+    "description": "A number of months. months: chooses the plural form; monthsText: the same number, formatted.",
+    "placeholders": {
+      "months": {"type": "int"},
+      "monthsText": {"type": "String"}
+    }
+  },
+  "valuePercentOfInterval": "{percent}% of the interval",
+  "@valuePercentOfInterval": {
+    "description": "Part details: the notify percent. percent: formatted number.",
+    "placeholders": {
+      "percent": {"type": "String"}
+    }
+  },
+  "partFormAddTitle": "Add part",
+  "@partFormAddTitle": {
+    "description": "App bar title of the part form when adding a part."
+  },
+  "partFormEditTitle": "Edit part",
+  "@partFormEditTitle": {
+    "description": "App bar title of the part form when editing a part."
+  },
+  "partFieldName": "Part name",
+  "@partFieldName": {
+    "description": "Part form field label: the user's own name for the part."
+  },
+  "partFormIntervalsHelper": "Fill in one or both",
+  "@partFormIntervalsHelper": {
+    "description": "Part form: helper under the two interval fields."
+  },
+  "partFormOdometerHelper": "Current odometer: {km} km",
+  "@partFormOdometerHelper": {
+    "description": "Part form: helper under the last change odometer. km: the car's current odometer, formatted.",
+    "placeholders": {
+      "km": {"type": "String"}
+    }
+  },
+  "partFormNotifyHelper": "Percent of the interval, from {min} to {max}",
+  "@partFormNotifyHelper": {
+    "description": "Part form: helper under 'Remind me before'. min, max: formatted numbers.",
+    "placeholders": {
+      "min": {"type": "String"},
+      "max": {"type": "String"}
+    }
+  },
+  "partFormSave": "Save",
+  "@partFormSave": {
+    "description": "Part form: save button."
+  },
+  "partFormCancel": "Cancel",
+  "@partFormCancel": {
+    "description": "Delete part dialog: keeps the part."
+  },
+  "unitKm": "km",
+  "@unitKm": {
+    "description": "Suffix of a km field."
+  },
+  "unitMonths": "months",
+  "@unitMonths": {
+    "description": "Suffix of a months field."
+  },
+  "unitPercent": "%",
+  "@unitPercent": {
+    "description": "Suffix of a percent field."
+  },
+  "partErrorNameEmpty": "Enter the part's name",
+  "@partErrorNameEmpty": {
+    "description": "Part form error: the name is empty."
+  },
+  "partErrorCategoryMissing": "Choose a category",
+  "@partErrorCategoryMissing": {
+    "description": "Part form error: no category is chosen."
+  },
+  "partErrorIntervalMissing": "Enter a distance interval, a time interval, or both",
+  "@partErrorIntervalMissing": {
+    "description": "Part form error: neither interval is set."
+  },
+  "partErrorNumberInvalid": "Enter a whole number above 0",
+  "@partErrorNumberInvalid": {
+    "description": "Part form error: a number field holds 0 or something else than a whole number."
+  },
+  "partErrorOdometerMissing": "Enter the odometer at the last change",
+  "@partErrorOdometerMissing": {
+    "description": "Part form error: the last change odometer is empty."
+  },
+  "partErrorOdometerAboveCurrent": "Can't be above the current odometer ({km} km)",
+  "@partErrorOdometerAboveCurrent": {
+    "description": "Part form error: the last change odometer is above the car's current odometer. km: the current odometer, formatted.",
+    "placeholders": {
+      "km": {"type": "String"}
+    }
+  },
+  "partErrorDateMissing": "Choose the date of the last change",
+  "@partErrorDateMissing": {
+    "description": "Part form error: no last change date."
+  },
+  "partErrorDateInFuture": "The date can't be in the future",
+  "@partErrorDateInFuture": {
+    "description": "Part form error: the last change date is after today."
+  },
+  "partErrorNotifyPercentRange": "Enter a number from {min} to {max}",
+  "@partErrorNotifyPercentRange": {
+    "description": "Part form error: 'Remind me before' is out of range. min, max: formatted numbers.",
+    "placeholders": {
+      "min": {"type": "String"},
+      "max": {"type": "String"}
+    }
+  },
+  "deletePartTooltip": "Delete part",
+  "@deletePartTooltip": {
+    "description": "Part form: tooltip of the delete icon in the app bar."
+  },
+  "deletePartTitle": "Delete {name}?",
+  "@deletePartTitle": {
+    "description": "Delete part dialog title. name: the part's name.",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "deletePartMessage": "Its reminders will stop. This can't be undone.",
+  "@deletePartMessage": {
+    "description": "Delete part dialog message."
+  },
+  "deletePartConfirm": "Delete",
+  "@deletePartConfirm": {
+    "description": "Delete part dialog: deletes the part."
+  },
+  "partSavedMessage": "Part saved",
+  "@partSavedMessage": {
+    "description": "Snackbar after a part is saved."
+  },
+  "partDeletedMessage": "Part deleted",
+  "@partDeletedMessage": {
+    "description": "Snackbar after a part is deleted."
+  },
+  "markChangedButton": "Mark as changed",
+  "@markChangedButton": {
+    "description": "Part details button (and its dialog's confirm button): the part was just changed."
+  },
+  "markChangedTitle": "Mark {name} as changed?",
+  "@markChangedTitle": {
+    "description": "Mark as changed dialog title. name: the part's name.",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "markChangedMessage": "The last change becomes {km} km, today ({date}). No repair is added.",
+  "@markChangedMessage": {
+    "description": "Mark as changed dialog message. km: the car's current odometer, formatted; date: today, formatted.",
+    "placeholders": {
+      "km": {"type": "String"},
+      "date": {"type": "String"}
+    }
+  },
+  "markedChangedMessage": "Marked as changed",
+  "@markedChangedMessage": {
+    "description": "Snackbar after a part is marked as changed."
+  },
+  "addCategory": "Add category",
+  "@addCategory": {
+    "description": "Maintenance tab: button under the category grid that adds a custom category."
+  },
+  "categoryDialogAddTitle": "New category",
+  "@categoryDialogAddTitle": {
+    "description": "Title of the dialog that adds a custom category."
+  },
+  "categoryDialogRenameTitle": "Rename category",
+  "@categoryDialogRenameTitle": {
+    "description": "Title of the dialog that renames a custom category."
+  },
+  "categoryFieldName": "Category name",
+  "@categoryFieldName": {
+    "description": "Label of the custom category name field."
+  },
+  "categoryErrorNameEmpty": "Enter a name",
+  "@categoryErrorNameEmpty": {
+    "description": "Category dialog error: the name is empty."
+  },
+  "categoryErrorNameTaken": "This car already has a category with this name",
+  "@categoryErrorNameTaken": {
+    "description": "Category dialog error: another custom category of the car has this name."
+  },
+  "categoryMenuTooltip": "Category options",
+  "@categoryMenuTooltip": {
+    "description": "Tooltip of the menu button on a custom category card."
+  },
+  "renameCategory": "Rename",
+  "@renameCategory": {
+    "description": "Custom category menu item: renames the category."
+  },
+  "deleteCategoryTitle": "Delete {name}?",
+  "@deleteCategoryTitle": {
+    "description": "Delete category dialog title. name: the category's name.",
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "deleteCategoryMessage": "{count, plural, =0{It has no parts. This can't be undone.} =1{Its part will be deleted too. This can't be undone.} other{Its {countText} parts will be deleted too. This can't be undone.}}",
+  "@deleteCategoryMessage": {
+    "description": "Delete category dialog message. count: the category's parts (chooses the plural form); countText: the same number, formatted.",
+    "placeholders": {
+      "count": {"type": "int"},
+      "countText": {"type": "String"}
+    }
+  },
+  "categoryAddedMessage": "Category added",
+  "@categoryAddedMessage": {
+    "description": "Snackbar after a custom category is added."
+  },
+  "categoryDeletedMessage": "Category deleted",
+  "@categoryDeletedMessage": {
+    "description": "Snackbar after a custom category is deleted."
   }
 }
