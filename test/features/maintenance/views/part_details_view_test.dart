@@ -6,7 +6,7 @@ import 'package:car_maintenance/features/maintenance/temp_1_5/in_memory_maintena
 import 'package:car_maintenance/features/maintenance/views/part_details_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../fakes/fake_maintenance_repositories.dart';

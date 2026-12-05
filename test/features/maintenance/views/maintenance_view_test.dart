@@ -10,12 +10,8 @@ import 'package:car_maintenance/features/maintenance/views/maintenance_view.dart
 import 'package:car_maintenance/features/maintenance/widgets/category_card.dart';
 import 'package:car_maintenance/features/maintenance/widgets/category_grid.dart';
 import 'package:car_maintenance/l10n/app_localizations.dart';
-import 'package:cupertino_ui/cupertino_ui.dart'
-    show GlobalCupertinoLocalizations;
-import 'package:flutter_localizations/flutter_localizations.dart'
-    show GlobalWidgetsLocalizations;
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -72,14 +68,8 @@ void main() {
           theme: theme ?? AppTheme.dark,
           locale: Locale(language),
           supportedLocales: AppLocalizations.supportedLocales,
-          // The material_ui and cupertino_ui delegates: main.dart's list
-          // lacks them for Arabic (reported to the leader).
-          localizationsDelegates: const [
-            AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-          ],
+          // The same delegates as main.dart (flutter_localizations).
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
           home: const MaintenanceScreen(),
         ),
       ),

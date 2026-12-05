@@ -17,7 +17,7 @@ import 'package:car_maintenance/features/maintenance/widgets/reminder_tile.dart'
 import 'package:car_maintenance/features/maintenance/widgets/reminders_section.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../fakes/fake_maintenance_repositories.dart';

@@ -8,7 +8,7 @@ import 'package:car_maintenance/features/maintenance/views/maintenance_view.dart
 import 'package:car_maintenance/features/maintenance/widgets/category_card.dart';
 import 'package:car_maintenance/features/maintenance/widgets/category_grid.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../fakes/fake_maintenance_repositories.dart';
