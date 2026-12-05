@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/controllers/language_controller.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/categories_controller.dart';
@@ -10,6 +12,7 @@ import '../controllers/part_form_controller.dart';
 import '../controllers/reminders_controller.dart';
 import '../temp_1_5/in_memory_maintenance_data.dart';
 import '../widgets/category_grid.dart';
+import '../widgets/category_name_dialog.dart';
 import '../widgets/reminders_section.dart';
 
 /// The Maintenance tab. Creates its controllers here (one set per screen);
@@ -70,6 +73,75 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
     });
   }
 
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  /// Adds a custom category to the selected car.
+  Future<void> _addCategory() async {
+    final l10n = AppLocalizations.of(context)!;
+    final controller = context.read<CategoriesController>();
+    final added = await CategoryNameDialog.show(
+      context,
+      title: l10n.categoryDialogAddTitle,
+      onSave: (name) async {
+        final error = controller.checkCategoryName(name);
+        if (error != null) return error;
+        controller.addCategory(name);
+        return null;
+      },
+    );
+    if (added && mounted) _showMessage(l10n.categoryAddedMessage);
+  }
+
+  Future<void> _renameCategory(CategoryTile tile) async {
+    final l10n = AppLocalizations.of(context)!;
+    final controller = context.read<CategoriesController>();
+    await CategoryNameDialog.show(
+      context,
+      title: l10n.categoryDialogRenameTitle,
+      initialName: tile.customName ?? '',
+      onSave: (name) async {
+        final error = controller.checkCategoryName(name, renamingId: tile.key);
+        if (error != null) return error;
+        await controller.renameCategory(tile.key, name);
+        return null;
+      },
+    );
+  }
+
+  /// Asks first, saying how many parts go with the category.
+  Future<void> _deleteCategory(CategoryTile tile) async {
+    final l10n = AppLocalizations.of(context)!;
+    final controller = context.read<CategoriesController>();
+    final languageCode = context.read<LanguageController>().languageCode;
+    final count = controller.partCountOf(tile.key);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.deleteCategoryTitle(tile.customName ?? '')),
+        content: Text(
+          l10n.deleteCategoryMessage(count, formatNumber(count, languageCode)),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(l10n.partFormCancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(l10n.deletePartConfirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    if (await controller.deleteCategory(tile.key) && mounted) {
+      _showMessage(l10n.categoryDeletedMessage);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -120,6 +192,14 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
                 arguments: PartFormArguments.add(tile.key),
               ),
               onOpen: _openCategory,
+              onRename: _renameCategory,
+              onDelete: _deleteCategory,
+            ),
+            const SizedBox(height: AppSpace.s3),
+            OutlinedButton.icon(
+              onPressed: _addCategory,
+              icon: const Icon(Icons.add_rounded),
+              label: Text(l10n.addCategory),
             ),
             const SizedBox(height: AppSpace.s6),
             RemindersSection(key: _remindersKey),

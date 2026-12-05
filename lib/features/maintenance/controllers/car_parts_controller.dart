@@ -91,6 +91,13 @@ abstract class CarPartsController extends ChangeNotifier {
     return null;
   }
 
+  /// How many parts category [categoryKey] holds: every part, also one the
+  /// grid leaves out, the same set deleting the category deletes.
+  int partCountOf(String categoryKey) => [
+    for (final part in _parts ?? const <Part>[])
+      if (part.category == categoryKey) part,
+  ].length;
+
   /// Today, from the injected clock.
   @protected
   DateTime today() => _now();

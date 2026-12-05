@@ -166,6 +166,8 @@ class InMemoryMaintenanceData
   ) async {
     final index = _categories.indexWhere((c) => c.id == category.id);
     if (index == -1) return;
+    // TODO(1.5): the real CategoryRepository also renames the category in
+    // every shop's worksOn, in the same batch. There are no shops here.
     _categories[index] = category.copyWith(name: newName);
     _changed();
   }

@@ -12,6 +12,8 @@ class CategoryGrid extends StatelessWidget {
     required this.tiles,
     required this.onAddPart,
     required this.onOpen,
+    this.onRename,
+    this.onDelete,
   });
 
   final List<CategoryTile> tiles;
@@ -19,6 +21,10 @@ class CategoryGrid extends StatelessWidget {
 
   /// Tapping a category that has parts.
   final ValueChanged<CategoryTile> onOpen;
+
+  /// Custom categories only; built-in cards never get them.
+  final ValueChanged<CategoryTile>? onRename;
+  final ValueChanged<CategoryTile>? onDelete;
 
   static const _columns = 2;
 
@@ -50,10 +56,15 @@ class CategoryGrid extends StatelessWidget {
   }
 
   Widget _card(CategoryTile tile) {
+    final onRename = this.onRename;
+    final onDelete = this.onDelete;
+    final custom = !tile.isBuiltIn;
     return CategoryCard(
       tile: tile,
       onAddPart: () => onAddPart(tile),
       onTap: tile.partCount > 0 ? () => onOpen(tile) : null,
+      onRename: custom && onRename != null ? () => onRename(tile) : null,
+      onDelete: custom && onDelete != null ? () => onDelete(tile) : null,
     );
   }
 }

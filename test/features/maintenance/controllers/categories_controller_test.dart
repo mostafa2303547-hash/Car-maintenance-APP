@@ -242,4 +242,116 @@ void main() {
     expect(repos.partsHaveListener('car1'), isFalse);
     expect(repos.categoriesHaveListener('car1'), isFalse);
   });
+
+  group('custom categories', () {
+    const battery = Category(id: 'c1', name: 'Battery');
+
+    test('adds a trimmed name to the selected car', () async {
+      await load();
+      expect(controller.addCategory('  Battery '), isTrue);
+      expect(repos.addedCategories, [('car1', 'Battery')]);
+    });
+
+    test('"Battery" on car A does not appear on car B', () async {
+      await load(categories: const [battery]);
+      expect(controller.tiles.map((t) => t.customName), contains('Battery'));
+
+      repos.emitCar(testCar(id: 'car2'));
+      await flushStreams();
+      repos.emitParts('car2', const []);
+      repos.emitCategories('car2', const []);
+      await flushStreams();
+
+      expect(controller.car!.id, 'car2');
+      expect(controller.customCategories, isEmpty);
+      expect(controller.tiles, hasLength(BuiltInCategories.all.length));
+      // A name only has to be unique on its own car.
+      expect(controller.checkCategoryName('Battery'), isNull);
+      controller.addCategory('Wipers');
+      expect(repos.addedCategories, [('car2', 'Wipers')]);
+    });
+
+    test('an empty name is not accepted', () async {
+      await load();
+      expect(controller.checkCategoryName(''), CategoryNameError.empty);
+      expect(controller.checkCategoryName('   '), CategoryNameError.empty);
+      expect(controller.addCategory('  '), isFalse);
+      expect(repos.addedCategories, isEmpty);
+    });
+
+    test('a name the car already has is taken, case ignored', () async {
+      await load(
+        categories: const [
+          battery,
+          Category(id: 'c2', name: 'AC'),
+        ],
+      );
+      expect(controller.checkCategoryName('battery '), CategoryNameError.taken);
+      expect(controller.addCategory('BATTERY'), isFalse);
+      expect(repos.addedCategories, isEmpty);
+
+      // Renaming may keep its own name, but not take another one's.
+      expect(controller.checkCategoryName('battery', renamingId: 'c1'), isNull);
+      expect(
+        controller.checkCategoryName('ac', renamingId: 'c1'),
+        CategoryNameError.taken,
+      );
+    });
+
+    test(
+      'renames with the trimmed new name; unchanged writes nothing',
+      () async {
+        await load(categories: const [battery]);
+        expect(await controller.renameCategory('c1', ' Car battery '), isTrue);
+        final (carId, category, name) = repos.renamedCategories.single;
+        expect(carId, 'car1');
+        expect(category.id, 'c1');
+        expect(category.name, 'Battery');
+        expect(name, 'Car battery');
+
+        expect(await controller.renameCategory('c1', 'Battery '), isTrue);
+        expect(repos.renamedCategories, hasLength(1));
+
+        expect(await controller.renameCategory('c1', ''), isFalse);
+        expect(repos.renamedCategories, hasLength(1));
+      },
+    );
+
+    test('deletes the category; partCountOf counts its parts', () async {
+      await load(
+        categories: const [battery],
+        parts: [
+          testPart('b1', 'c1'),
+          testPart('b2', 'c1', intervalKm: null), // no interval: still counted
+          testPart('oil', BuiltInCategories.oilFilter),
+        ],
+      );
+      expect(controller.partCountOf('c1'), 2);
+      expect(controller.partCountOf(BuiltInCategories.tyres), 0);
+
+      expect(await controller.deleteCategory('c1'), isTrue);
+      expect(repos.deletedCategories, [('car1', 'c1')]);
+    });
+
+    test('built-in categories cannot be renamed or deleted', () async {
+      await load(categories: const [battery]);
+      for (final key in BuiltInCategories.all) {
+        expect(tileOf(key).isBuiltIn, isTrue);
+        expect(await controller.renameCategory(key, 'New name'), isFalse);
+        expect(await controller.deleteCategory(key), isFalse);
+      }
+      expect(tileOf('c1').isBuiltIn, isFalse);
+      expect(await controller.deleteCategory('unknown'), isFalse);
+      expect(repos.renamedCategories, isEmpty);
+      expect(repos.deletedCategories, isEmpty);
+    });
+
+    test('nothing is added while loading or without a car', () async {
+      expect(controller.addCategory('Battery'), isFalse);
+      repos.emitCar(null);
+      await flushStreams();
+      expect(controller.addCategory('Battery'), isFalse);
+      expect(repos.addedCategories, isEmpty);
+    });
+  });
 }
