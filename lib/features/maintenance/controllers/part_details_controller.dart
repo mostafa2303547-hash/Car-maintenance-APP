@@ -32,7 +32,19 @@ class PartDetailsController extends CarPartsController {
   /// was deleted.
   bool get notFound => !isLoading && !hasError && _entry == null;
 
-  // TODO(3.6): markAsChanged().
+  /// "Mark as changed": the part's last change becomes the car's current
+  /// odometer and today. Creates no repair (this controller has no repair
+  /// repository). Returns false while loading or when the part is gone.
+  /// The date [markAsChanged] records: today.
+  DateTime get markChangedDate => today();
+
+  bool markAsChanged() {
+    final car = this.car;
+    final part = this.part;
+    if (car == null || part == null) return false;
+    partRepository.markPartChanged(car, part);
+    return true;
+  }
 
   @override
   void onDataChanged() {

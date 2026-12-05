@@ -93,6 +93,61 @@ void main() {
     expect(controller.notFound, isTrue);
   });
 
+  group('mark as changed', () {
+    // Red on both sides: 6,000 of 5,000 km, and 6 months passed on 1 Jun.
+    final worn = testPart(
+      'oil',
+      BuiltInCategories.oilFilter,
+      lastChange: 46000,
+      intervalMonths: 6,
+      lastChangeDate: DateTime(2025, 12, 1),
+    );
+
+    test('marks the part on the selected car', () async {
+      await load(parts: [worn]);
+      expect(controller.reminder!.status, PartStatus.due);
+      expect(controller.markChangedDate, testToday);
+
+      expect(controller.markAsChanged(), isTrue);
+      final (car, part) = repos.markedChanged.single;
+      expect(car.id, 'car1');
+      expect(car.currentOdometer, 52000);
+      expect(part.id, 'oil');
+    });
+
+    test('back to Not yet due with its full km and time left', () async {
+      await load(parts: [worn]);
+      controller.markAsChanged();
+      // What the repository writes, sent back like a Firestore snapshot.
+      repos.emitParts('car1', [
+        worn.copyWith(lastChangeOdometer: 52000, lastChangeDate: testToday),
+      ]);
+      await flushStreams();
+
+      final reminder = controller.reminder!;
+      expect(reminder.status, PartStatus.notYetDue);
+      expect(reminder.kmLeft, 5000);
+      expect(reminder.timeDueDate, DateTime(2026, 12, 1));
+      expect(reminder.usedPercent, 0);
+    });
+
+    test('creates no repair and changes nothing else', () async {
+      await load(parts: [worn]);
+      controller.markAsChanged();
+      expect(repos.addedParts, isEmpty);
+      expect(repos.updatedParts, isEmpty);
+      expect(repos.deletedParts, isEmpty);
+      // The controller has no repair repository, so it cannot add a repair.
+    });
+
+    test('does nothing while loading or when the part is gone', () async {
+      expect(controller.markAsChanged(), isFalse);
+      await load(parts: [testPart('other', BuiltInCategories.tyres)]);
+      expect(controller.markAsChanged(), isFalse);
+      expect(repos.markedChanged, isEmpty);
+    });
+  });
+
   test('a stream error shows the error, not "not found"', () async {
     repos.emitCar(testCar());
     await flushStreams();

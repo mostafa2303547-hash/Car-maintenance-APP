@@ -21,6 +21,10 @@ abstract interface class TempPartRepository {
   String addPart(String carId, Part part);
   void updatePart(String carId, Part part);
   void deletePart(String carId, String partId);
+
+  /// "Mark as changed": the last change becomes the car's current odometer
+  /// and today. Creates no repair and no reading.
+  void markPartChanged(Car car, Part part);
 }
 
 /// A car's custom categories, sorted by name.

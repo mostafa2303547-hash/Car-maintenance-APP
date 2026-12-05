@@ -41,7 +41,8 @@ class PartDetailsView extends StatelessWidget {
   }
 }
 
-/// The part details screen's UI. Reads [PartDetailsController] from above.
+/// The part details screen's UI: the reminder, every value, Mark as changed
+/// and Edit. Reads [PartDetailsController] from above.
 class PartDetailsScreen extends StatelessWidget {
   const PartDetailsScreen({super.key});
 
@@ -155,7 +156,12 @@ class PartDetailsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpace.s6),
-          // TODO(3.6): the Mark as changed button goes here, above Edit.
+          FilledButton.icon(
+            onPressed: () => _markAsChanged(context),
+            icon: const Icon(Icons.task_alt_rounded),
+            label: Text(l10n.markChangedButton),
+          ),
+          const SizedBox(height: AppSpace.s3),
           OutlinedButton.icon(
             // Deleting in the form closes this screen too.
             onPressed: () => Navigator.pushNamed(
@@ -174,6 +180,42 @@ class PartDetailsScreen extends StatelessWidget {
       appBar: AppBar(title: Text(l10n.partDetailsTitle)),
       body: SafeArea(child: body),
     );
+  }
+
+  /// Asks first, then sets the last change to the current odometer and today.
+  static Future<void> _markAsChanged(BuildContext context) async {
+    final controller = context.read<PartDetailsController>();
+    final part = controller.part;
+    final car = controller.car;
+    if (part == null || car == null) return;
+    final l10n = AppLocalizations.of(context)!;
+    final languageCode = context.read<LanguageController>().languageCode;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.markChangedTitle(part.name)),
+        content: Text(
+          l10n.markChangedMessage(
+            formatNumber(car.currentOdometer, languageCode),
+            formatDate(controller.markChangedDate, languageCode),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(l10n.partFormCancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(l10n.markChangedButton),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    if (!controller.markAsChanged()) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(l10n.markedChangedMessage)));
   }
 
   static Widget _centered(Widget child) =>

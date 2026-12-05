@@ -40,6 +40,7 @@ class FakeMaintenanceRepositories
   final addedParts = <(String carId, Part part)>[];
   final updatedParts = <(String carId, Part part)>[];
   final deletedParts = <(String carId, String partId)>[];
+  final markedChanged = <(Car car, Part part)>[];
   final addedCategories = <(String carId, String name)>[];
   final renamedCategories = <(String carId, Category category, String name)>[];
   final deletedCategories = <(String carId, String categoryId)>[];
@@ -85,6 +86,9 @@ class FakeMaintenanceRepositories
   @override
   void deletePart(String carId, String partId) =>
       deletedParts.add((carId, partId));
+
+  @override
+  void markPartChanged(Car car, Part part) => markedChanged.add((car, part));
 
   @override
   String addCategory(String carId, String name) {

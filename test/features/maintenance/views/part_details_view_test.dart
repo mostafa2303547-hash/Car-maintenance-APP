@@ -2,6 +2,7 @@ import 'package:car_maintenance/core/models/built_in_categories.dart';
 import 'package:car_maintenance/core/models/part.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/features/maintenance/controllers/part_details_controller.dart';
+import 'package:car_maintenance/features/maintenance/temp_1_5/in_memory_maintenance_data.dart';
 import 'package:car_maintenance/features/maintenance/views/part_details_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -169,5 +170,128 @@ void main() {
       language: 'ar',
     );
     expect(valueOf('الفاصل الزمني', 'شهران'), findsOneWidget);
+  });
+
+  group('mark as changed', () {
+    final markButton = find.widgetWithText(FilledButton, 'Mark as changed');
+
+    testWidgets('sits above Edit and asks first; Cancel changes nothing', (
+      tester,
+    ) async {
+      await pumpDetails(tester, parts: [oil]);
+      expect(markButton, findsOneWidget);
+      expect(
+        tester.getTopLeft(markButton).dy,
+        lessThan(
+          tester.getTopLeft(find.widgetWithText(OutlinedButton, 'Edit')).dy,
+        ),
+      );
+
+      await tester.tap(markButton);
+      await tester.pumpAndSettle();
+      expect(find.text('Mark Part p1 as changed?'), findsOneWidget);
+      expect(
+        find.text(
+          'The last change becomes 52,000 km, today (Jun 1, 2026). '
+          'No repair is added.',
+        ),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(repos.markedChanged, isEmpty);
+    });
+
+    testWidgets('confirming marks the part and says so', (tester) async {
+      await pumpDetails(tester, parts: [oil]);
+      await tester.tap(markButton);
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, 'Mark as changed'));
+      await tester.pumpAndSettle();
+
+      expect(repos.markedChanged.single.$2.id, 'p1');
+      expect(find.text('Marked as changed'), findsOneWidget);
+      expect(repos.updatedParts, isEmpty);
+    });
+
+    testWidgets('a red part goes back to Not yet due with its full km', (
+      tester,
+    ) async {
+      // In-memory data applies the change, like the real repository.
+      final data = InMemoryMaintenanceData(
+        car: testCar(),
+        parts: [
+          testPart(
+            'p1',
+            BuiltInCategories.oilFilter,
+            lastChange: 46000,
+          ).copyWith(name: 'Engine oil'),
+        ],
+        now: () => testToday,
+      );
+      await pumpMaintenanceApp(
+        tester,
+        home: const PartDetailsScreen(),
+        providers: [
+          ChangeNotifierProvider(
+            create: (_) => PartDetailsController(
+              partId: 'p1',
+              selectedCar: data,
+              parts: data,
+              categories: data,
+              now: () => testToday,
+            ),
+          ),
+        ],
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Due now (1,000 km over)'), findsOneWidget);
+
+      await tester.tap(markButton);
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, 'Mark as changed'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Not yet due'), findsOneWidget);
+      // 5,000 km at 400 km/week: 87.5 days, rounded up.
+      expect(find.text('Due in about 88 days (5,000 km left)'), findsOneWidget);
+      expect(valueOf('Last change odometer', '52,000 km'), findsOneWidget);
+      expect(valueOf('Last change date', 'Jun 1, 2026'), findsOneWidget);
+    });
+
+    for (final (name, theme) in [
+      ('dark', AppTheme.dark),
+      ('light', AppTheme.light),
+    ]) {
+      testWidgets('Arabic, $name, 320 wide: the button and dialog fit', (
+        tester,
+      ) async {
+        await pumpDetails(
+          tester,
+          parts: [oil.copyWith(name: 'زيت المحرك الاصطناعي بالكامل')],
+          language: 'ar',
+          theme: theme,
+          width: 320,
+        );
+        await tester.tap(find.widgetWithText(FilledButton, 'تم التغيير'));
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(
+          find.text('هل تم تغيير زيت المحرك الاصطناعي بالكامل؟'),
+          findsOneWidget,
+        );
+        expect(
+          find.text(
+            'سيصبح آخر تغيير عند 52,000 كم، اليوم (1 يونيو 2026). '
+            'لن يُضاف إصلاح.',
+          ),
+          findsOneWidget,
+        );
+        expect(find.widgetWithText(TextButton, 'إلغاء'), findsOneWidget);
+      });
+    }
   });
 }

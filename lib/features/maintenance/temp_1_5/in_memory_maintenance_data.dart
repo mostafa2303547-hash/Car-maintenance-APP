@@ -17,6 +17,7 @@ class InMemoryMaintenanceData
     this._car,
     List<Part> parts = const [],
     List<Category> categories = const [],
+    this._now = DateTime.now,
   }) : _parts = [...parts],
        _categories = [...categories];
 
@@ -79,6 +80,9 @@ class InMemoryMaintenanceData
   static final instance = InMemoryMaintenanceData.sample();
 
   final Car? _car;
+
+  /// The clock behind markPartChanged's "today".
+  final DateTime Function() _now;
   final List<Part> _parts;
   final List<Category> _categories;
   final _changes = StreamController<void>.broadcast();
@@ -124,6 +128,17 @@ class InMemoryMaintenanceData
   @override
   void deletePart(String carId, String partId) {
     _parts.removeWhere((p) => p.id == partId);
+    _changed();
+  }
+
+  @override
+  void markPartChanged(Car car, Part part) {
+    final index = _parts.indexWhere((p) => p.id == part.id);
+    if (index == -1) return;
+    _parts[index] = _parts[index].copyWith(
+      lastChangeOdometer: car.currentOdometer,
+      lastChangeDate: _now(),
+    );
     _changed();
   }
 
