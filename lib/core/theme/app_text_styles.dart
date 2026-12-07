@@ -126,6 +126,14 @@ abstract final class AppText {
     fontWeight: FontWeight.w600,
   );
 
+  /// iOS 26: tab labels in the floating glass tab bar.
+  static const iosTabLabel = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 10,
+    height: 14 / 10,
+    fontWeight: FontWeight.w600,
+  );
+
   /// Android 12+: title of a screen (large flexible top bar).
   static const m3HeadlineLarge = TextStyle(
     fontFamily: fontFamily,

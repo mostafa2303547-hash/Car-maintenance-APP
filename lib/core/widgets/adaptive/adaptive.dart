@@ -13,4 +13,5 @@ export 'app_screen_title.dart';
 export 'app_text_field.dart';
 export 'app_toast.dart';
 export 'glass.dart';
+export 'glass_tab_bar.dart';
 export 'platform.dart';
