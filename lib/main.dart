@@ -13,6 +13,7 @@ import 'core/controllers/theme_controller.dart';
 import 'core/data/repositories.dart';
 import 'core/routes/app_routes.dart';
 import 'core/services/auth_service.dart';
+import 'core/services/notification_permission.dart';
 import 'core/theme/app_theme.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
@@ -39,6 +40,7 @@ Future<void> main() async {
       providers: [
         Provider(create: (_) => AuthService(FirebaseAuth.instance)),
         Provider(create: (_) => Repositories(FirebaseFirestore.instance)),
+        Provider(create: (_) => const NotificationPermission()),
         ChangeNotifierProvider(
           create: (context) => AuthController(context.read<AuthService>()),
         ),

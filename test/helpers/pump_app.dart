@@ -7,6 +7,7 @@ import 'package:car_maintenance/core/models/app_user.dart';
 import 'package:car_maintenance/core/models/car.dart';
 import 'package:car_maintenance/core/routes/app_routes.dart';
 import 'package:car_maintenance/core/services/auth_service.dart';
+import 'package:car_maintenance/core/services/notification_permission.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +17,7 @@ import 'package:provider/single_child_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../fakes/fake_auth_service.dart';
+import '../fakes/fake_notification_permission.dart';
 import '../fakes/fake_repositories.dart';
 
 /// A car for widget tests.
@@ -52,7 +54,11 @@ Future<TestApp> pumpApp(
   Size size = const Size(360, 690),
   List<SingleChildWidget> providers = const [],
   Map<String, Object> prefsValues = const {},
+  FakeNotificationPermission? notificationPermission,
+  Map<String, WidgetBuilder> extraRoutes = const {},
 }) async {
+  final routes = {...AppRoutes.routes, ...extraRoutes};
+  final permission = notificationPermission ?? FakeNotificationPermission();
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -76,6 +82,7 @@ Future<TestApp> pumpApp(
       providers: [
         Provider<AuthService>.value(value: auth),
         Provider<Repositories>.value(value: repositories),
+        Provider<NotificationPermission>.value(value: permission),
         ChangeNotifierProvider(create: (_) => AuthController(auth)),
         ChangeNotifierProvider(
           create: (_) =>
@@ -99,11 +106,11 @@ Future<TestApp> pumpApp(
                 .copyWith(textScaler: TextScaler.linear(textScale)),
             child: child!,
           ),
-          routes: AppRoutes.routes,
+          routes: routes,
           onGenerateInitialRoutes: (_) => [
             MaterialPageRoute(
               settings: RouteSettings(name: initialRoute, arguments: arguments),
-              builder: AppRoutes.routes[initialRoute]!,
+              builder: routes[initialRoute]!,
             ),
           ],
         ),

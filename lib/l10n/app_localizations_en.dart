@@ -344,4 +344,79 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectedCar => 'Selected';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get profileSubtitle => 'Your name and email';
+
+  @override
+  String get editNameTitle => 'Your name';
+
+  @override
+  String carsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cars',
+      one: '1 car',
+      zero: 'No cars',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weeklyKmTitle => 'Km per week';
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get languageTitle => 'Language';
+
+  @override
+  String get languageNameEn => 'English';
+
+  @override
+  String get languageNameAr => 'العربية';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsSubtitle => 'Reminders before parts are due';
+
+  @override
+  String get notificationsBlocked => 'Off in your phone\'s settings';
+
+  @override
+  String get notificationsBlockedTitle => 'Notifications are off';
+
+  @override
+  String get notificationsBlockedMessage =>
+      'Allow notifications for 3addad in your phone\'s settings to get reminders.';
+
+  @override
+  String get openSettingsButton => 'Open settings';
+
+  @override
+  String get notificationsDenied => 'Notifications stay off.';
+
+  @override
+  String get aboutTitle => 'About 3addad';
+
+  @override
+  String aboutMessage(String version) {
+    return 'Version $version. Tracks your car\'s maintenance by kilometres and reminds you before each part is due.';
+  }
+
+  @override
+  String get logoutTitle => 'Log out';
+
+  @override
+  String get logoutFailed => 'Couldn\'t log out. Try again.';
+
+  @override
+  String get saveButton => 'Save';
 }

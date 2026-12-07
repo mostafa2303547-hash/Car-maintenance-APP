@@ -1,7 +1,11 @@
 import 'package:car_maintenance/core/controllers/language_controller.dart';
+import 'package:car_maintenance/core/controllers/selected_car_controller.dart';
 import 'package:car_maintenance/core/controllers/theme_controller.dart';
+import 'package:car_maintenance/core/data/repositories.dart';
 import 'package:car_maintenance/core/routes/app_routes.dart';
 import 'package:car_maintenance/core/routes/main_shell.dart';
+import 'package:car_maintenance/core/services/auth_service.dart';
+import 'package:car_maintenance/core/services/notification_permission.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/core/widgets/category_icon.dart';
 import 'package:car_maintenance/features/settings/views/widget_gallery_view.dart';
@@ -10,9 +14,33 @@ import 'package:car_maintenance/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
+import 'package:provider/single_child_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fakes/fake_auth_service.dart';
+import 'fakes/fake_notification_permission.dart';
+import 'fakes/fake_repositories.dart';
+
 void main() {
+  /// The services and car controller the tabs read, backed by fakes and
+  /// signed in, as the app is when it shows the tabs.
+  Future<List<SingleChildWidget>> signedInProviders() async {
+    final auth = FakeAuthService(users: {'a@b.com': 'secret12'});
+    await auth.signIn(email: 'a@b.com', password: 'secret12');
+    final repositories = FakeRepositories();
+    return [
+      Provider<AuthService>.value(value: auth),
+      Provider<Repositories>.value(value: repositories),
+      Provider<NotificationPermission>.value(
+        value: FakeNotificationPermission(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) =>
+            SelectedCarController(auth, repositories.car, repositories.user),
+      ),
+    ];
+  }
+
   Future<SharedPreferences> freshPrefs() async {
     SharedPreferences.setMockInitialValues({});
     return SharedPreferences.getInstance();
@@ -21,6 +49,7 @@ void main() {
   /// The whole app, as main.dart starts it (without Firebase).
   Future<void> pumpApp(WidgetTester tester) async {
     final prefs = await freshPrefs();
+    final providers = await signedInProviders();
     await tester.pumpWidget(
       MultiProvider(
         providers: [
@@ -28,6 +57,7 @@ void main() {
             create: (_) => LanguageController(prefs, deviceLanguageCode: 'en'),
           ),
           ChangeNotifierProvider(create: (_) => ThemeController(prefs)),
+          ...providers,
         ],
         child: const MyApp(initialRoute: AppRoutes.main),
       ),
@@ -38,6 +68,7 @@ void main() {
   /// [screen] in English, forced right to left.
   Future<void> pumpRtl(WidgetTester tester, Widget screen) async {
     final prefs = await freshPrefs();
+    final providers = await signedInProviders();
     await tester.pumpWidget(
       MultiProvider(
         providers: [
@@ -45,6 +76,7 @@ void main() {
             create: (_) => LanguageController(prefs, deviceLanguageCode: 'en'),
           ),
           ChangeNotifierProvider(create: (_) => ThemeController(prefs)),
+          ...providers,
         ],
         child: MaterialApp(
           theme: AppTheme.dark,
@@ -98,6 +130,8 @@ void main() {
   ) async {
     await pumpApp(tester);
     await tester.tap(find.text('More'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Widget gallery'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Widget gallery'));
     await tester.pumpAndSettle();

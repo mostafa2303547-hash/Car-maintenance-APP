@@ -3,6 +3,7 @@
 library;
 
 export 'app_buttons.dart';
+export 'app_choice_sheet.dart';
 export 'app_dialog.dart';
 export 'app_error_banner.dart';
 export 'app_form_bar.dart';

@@ -727,6 +727,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Selected'**
   String get selectedCar;
+
+  /// Title of the More tab's screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// More: under the user's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name and email'**
+  String get profileSubtitle;
+
+  /// Dialog title for changing the profile name.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get editNameTitle;
+
+  /// More: number of cars under My cars.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No cars} =1{1 car} other{{count} cars}}'**
+  String carsCount(int count);
+
+  /// More: the selected car's average km per week.
+  ///
+  /// In en, this message translates to:
+  /// **'Km per week'**
+  String get weeklyKmTitle;
+
+  /// A setting the user has not filled in.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSet;
+
+  /// More: language setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageTitle;
+
+  /// Language option, always written in English.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageNameEn;
+
+  /// Language option, always written in Arabic.
+  ///
+  /// In en, this message translates to:
+  /// **'العربية'**
+  String get languageNameAr;
+
+  /// More: notifications switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// More: under Notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders before parts are due'**
+  String get notificationsSubtitle;
+
+  /// More: under Notifications when the phone blocks them.
+  ///
+  /// In en, this message translates to:
+  /// **'Off in your phone\'s settings'**
+  String get notificationsBlocked;
+
+  /// Dialog title when the phone blocks notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off'**
+  String get notificationsBlockedTitle;
+
+  /// Dialog body when the phone blocks notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications for 3addad in your phone\'s settings to get reminders.'**
+  String get notificationsBlockedMessage;
+
+  /// Button: opens the app's page in the phone's settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettingsButton;
+
+  /// Toast after the user refuses the notification prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications stay off.'**
+  String get notificationsDenied;
+
+  /// More: About row.
+  ///
+  /// In en, this message translates to:
+  /// **'About 3addad'**
+  String get aboutTitle;
+
+  /// About dialog body.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}. Tracks your car\'s maintenance by kilometres and reminds you before each part is due.'**
+  String aboutMessage(String version);
+
+  /// More: log out row.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logoutTitle;
+
+  /// Error after a failed logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t log out. Try again.'**
+  String get logoutFailed;
+
+  /// Button in a small edit dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveButton;
 }
 
 class _AppLocalizationsDelegate

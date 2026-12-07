@@ -342,4 +342,82 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get selectedCar => 'محددة';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get profileSubtitle => 'اسمك وبريدك الإلكتروني';
+
+  @override
+  String get editNameTitle => 'اسمك';
+
+  @override
+  String carsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سيارة',
+      many: '$count سيارة',
+      few: '$count سيارات',
+      two: 'سيارتان',
+      one: 'سيارة واحدة',
+      zero: 'لا توجد سيارات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weeklyKmTitle => 'الكيلومترات في الأسبوع';
+
+  @override
+  String get notSet => 'غير محدد';
+
+  @override
+  String get languageTitle => 'اللغة';
+
+  @override
+  String get languageNameEn => 'English';
+
+  @override
+  String get languageNameAr => 'العربية';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get notificationsSubtitle => 'تذكيرات قبل موعد القطع';
+
+  @override
+  String get notificationsBlocked => 'متوقفة في إعدادات الهاتف';
+
+  @override
+  String get notificationsBlockedTitle => 'الإشعارات متوقفة';
+
+  @override
+  String get notificationsBlockedMessage =>
+      'اسمح بإشعارات عدّاد من إعدادات الهاتف لتصلك التذكيرات.';
+
+  @override
+  String get openSettingsButton => 'فتح الإعدادات';
+
+  @override
+  String get notificationsDenied => 'ستبقى الإشعارات متوقفة.';
+
+  @override
+  String get aboutTitle => 'عن عدّاد';
+
+  @override
+  String aboutMessage(String version) {
+    return 'الإصدار $version. يتابع صيانة سيارتك بالكيلومترات ويذكّرك قبل موعد كل قطعة.';
+  }
+
+  @override
+  String get logoutTitle => 'تسجيل الخروج';
+
+  @override
+  String get logoutFailed => 'تعذّر تسجيل الخروج. حاول مرة أخرى.';
+
+  @override
+  String get saveButton => 'حفظ';
 }

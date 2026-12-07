@@ -457,5 +457,102 @@
   "selectedCar": "Selected",
   "@selectedCar": {
     "description": "Screen reader label of the check on the selected car."
+  },
+
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Title of the More tab's screen."
+  },
+  "profileSubtitle": "Your name and email",
+  "@profileSubtitle": {
+    "description": "More: under the user's name."
+  },
+  "editNameTitle": "Your name",
+  "@editNameTitle": {
+    "description": "Dialog title for changing the profile name."
+  },
+  "carsCount": "{count, plural, =0{No cars} =1{1 car} other{{count} cars}}",
+  "@carsCount": {
+    "description": "More: number of cars under My cars.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "weeklyKmTitle": "Km per week",
+  "@weeklyKmTitle": {
+    "description": "More: the selected car's average km per week."
+  },
+  "notSet": "Not set",
+  "@notSet": {
+    "description": "A setting the user has not filled in."
+  },
+  "languageTitle": "Language",
+  "@languageTitle": {
+    "description": "More: language setting."
+  },
+  "languageNameEn": "English",
+  "@languageNameEn": {
+    "description": "Language option, always written in English."
+  },
+  "languageNameAr": "العربية",
+  "@languageNameAr": {
+    "description": "Language option, always written in Arabic."
+  },
+  "notificationsTitle": "Notifications",
+  "@notificationsTitle": {
+    "description": "More: notifications switch."
+  },
+  "notificationsSubtitle": "Reminders before parts are due",
+  "@notificationsSubtitle": {
+    "description": "More: under Notifications."
+  },
+  "notificationsBlocked": "Off in your phone's settings",
+  "@notificationsBlocked": {
+    "description": "More: under Notifications when the phone blocks them."
+  },
+  "notificationsBlockedTitle": "Notifications are off",
+  "@notificationsBlockedTitle": {
+    "description": "Dialog title when the phone blocks notifications."
+  },
+  "notificationsBlockedMessage": "Allow notifications for 3addad in your phone's settings to get reminders.",
+  "@notificationsBlockedMessage": {
+    "description": "Dialog body when the phone blocks notifications."
+  },
+  "openSettingsButton": "Open settings",
+  "@openSettingsButton": {
+    "description": "Button: opens the app's page in the phone's settings."
+  },
+  "notificationsDenied": "Notifications stay off.",
+  "@notificationsDenied": {
+    "description": "Toast after the user refuses the notification prompt."
+  },
+  "aboutTitle": "About 3addad",
+  "@aboutTitle": {
+    "description": "More: About row."
+  },
+  "aboutMessage": "Version {version}. Tracks your car's maintenance by kilometres and reminds you before each part is due.",
+  "@aboutMessage": {
+    "description": "About dialog body.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "1.0.0"
+      }
+    }
+  },
+  "logoutTitle": "Log out",
+  "@logoutTitle": {
+    "description": "More: log out row."
+  },
+  "logoutFailed": "Couldn't log out. Try again.",
+  "@logoutFailed": {
+    "description": "Error after a failed logout."
+  },
+  "saveButton": "Save",
+  "@saveButton": {
+    "description": "Button in a small edit dialog."
   }
 }

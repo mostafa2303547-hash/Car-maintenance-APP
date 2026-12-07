@@ -3,16 +3,145 @@ import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
 import '../../theme/app_tokens.dart';
+import 'app_text_field.dart';
 import 'glass.dart';
 import 'platform.dart';
 
+/// One button of an adaptive dialog.
+class _DialogAction {
+  const _DialogAction(this.label, this.onPressed, {this.kind = _Kind.plain});
+
+  final String label;
+  final VoidCallback onPressed;
+  final _Kind kind;
+}
+
+enum _Kind { plain, main, destructive }
+
+/// - iOS 26: a centred glass alert, radius 28, capsules side by side.
+/// - Android 12+: a `surfaceHigh` dialog, radius 28, text buttons at the
+///   end.
+class _AdaptiveAlert extends StatelessWidget {
+  const _AdaptiveAlert({
+    required this.title,
+    this.message,
+    this.content,
+    required this.actions,
+  });
+
+  final String title;
+  final String? message;
+  final Widget? content;
+  final List<_DialogAction> actions;
+
+  static const _maxWidth = 320.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final textTheme = Theme.of(context).textTheme;
+    if (!context.isCupertino) {
+      return AlertDialog(
+        backgroundColor: c.surfaceHigh,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.xxl),
+        ),
+        title: Text(title),
+        content: content ?? (message == null ? null : Text(message!)),
+        actions: [
+          for (final action in actions)
+            TextButton(
+              style: action.kind == _Kind.destructive
+                  ? TextButton.styleFrom(foregroundColor: c.danger)
+                  : null,
+              onPressed: action.onPressed,
+              child: Text(action.label),
+            ),
+        ],
+      );
+    }
+
+    ButtonStyle capsule(Color background, Color foreground) =>
+        FilledButton.styleFrom(
+          backgroundColor: background,
+          foregroundColor: foreground,
+          minimumSize: const Size.fromHeight(AppSize.touchIos),
+          textStyle: AppText.iosLink,
+          shape: const StadiumBorder(),
+        );
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsetsDirectional.all(AppSpace.s6),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: _maxWidth),
+          child: Material(
+            type: MaterialType.transparency,
+            child: GlassSurface(
+              strong: true,
+              borderRadius: BorderRadius.circular(AppRadius.xxl),
+              padding: const EdgeInsetsDirectional.all(AppSpace.s6),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      style: textTheme.titleLarge,
+                    ),
+                  ),
+                  if (message != null) ...[
+                    const SizedBox(height: AppSpace.s2),
+                    Text(
+                      message!,
+                      textAlign: TextAlign.center,
+                      style: textTheme.bodyMedium?.copyWith(color: c.inkMuted),
+                    ),
+                  ],
+                  if (content != null) ...[
+                    const SizedBox(height: AppSpace.s4),
+                    content!,
+                  ],
+                  const SizedBox(height: AppSpace.s6),
+                  Row(
+                    children: [
+                      for (var i = 0; i < actions.length; i++) ...[
+                        if (i > 0) const SizedBox(width: AppSpace.s3),
+                        Expanded(
+                          child: FilledButton(
+                            style: switch (actions[i].kind) {
+                              _Kind.plain => capsule(c.glassSelect, c.ink),
+                              _Kind.main => capsule(c.brand, c.onBrand),
+                              _Kind.destructive => capsule(
+                                c.dangerSoft,
+                                c.danger,
+                              ),
+                            },
+                            onPressed: actions[i].onPressed,
+                            child: Text(
+                              actions[i].label,
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Asks the user to confirm, usually before deleting something. Returns
-/// true only when they pick [confirmLabel].
-/// - iOS 26: a centred glass alert with two capsules side by side.
-/// - Android 12+: a `surfaceHigh` dialog with text buttons at the end.
-///
-/// When [destructive], the confirm action is red. Cancel is never the
-/// filled one.
+/// true only when they pick [confirmLabel]. When [destructive], the confirm
+/// action is red. Cancel is never the filled one.
 Future<bool> showAppConfirmDialog(
   BuildContext context, {
   required String title,
@@ -26,152 +155,136 @@ Future<bool> showAppConfirmDialog(
   final result = await showDialog<bool>(
     context: context,
     barrierColor: context.colors.scrim,
-    builder: (dialogContext) => context.isCupertino
-        ? _GlassAlert(
-            title: title,
-            message: message,
-            confirmLabel: confirmLabel,
-            cancelLabel: cancel,
-            destructive: destructive,
-          )
-        : _MaterialAlert(
-            title: title,
-            message: message,
-            confirmLabel: confirmLabel,
-            cancelLabel: cancel,
-            destructive: destructive,
-          ),
+    builder: (dialogContext) => _AdaptiveAlert(
+      title: title,
+      message: message,
+      actions: [
+        _DialogAction(cancel, () => Navigator.pop(dialogContext, false)),
+        _DialogAction(
+          confirmLabel,
+          () => Navigator.pop(dialogContext, true),
+          kind: destructive ? _Kind.destructive : _Kind.main,
+        ),
+      ],
+    ),
   );
   return result ?? false;
 }
 
-class _MaterialAlert extends StatelessWidget {
-  const _MaterialAlert({
-    required this.title,
-    required this.message,
-    required this.confirmLabel,
-    required this.cancelLabel,
-    required this.destructive,
-  });
-
-  final String title;
-  final String message;
-  final String confirmLabel;
-  final String cancelLabel;
-  final bool destructive;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return AlertDialog(
-      backgroundColor: c.surfaceHigh,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.xxl),
-      ),
-      title: Text(title),
-      content: Text(message),
+/// A message with one OK button (About, errors that block).
+Future<void> showAppMessageDialog(
+  BuildContext context, {
+  required String title,
+  required String message,
+}) {
+  return showDialog<void>(
+    context: context,
+    barrierColor: context.colors.scrim,
+    builder: (dialogContext) => _AdaptiveAlert(
+      title: title,
+      message: message,
       actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context, false),
-          child: Text(cancelLabel),
-        ),
-        TextButton(
-          style: destructive
-              ? TextButton.styleFrom(foregroundColor: c.danger)
-              : null,
-          onPressed: () => Navigator.pop(context, true),
-          child: Text(confirmLabel),
+        _DialogAction(
+          MaterialLocalizations.of(dialogContext).okButtonLabel,
+          () => Navigator.pop(dialogContext),
+          kind: _Kind.main,
         ),
       ],
-    );
-  }
+    ),
+  );
 }
 
-class _GlassAlert extends StatelessWidget {
-  const _GlassAlert({
+/// Edits one value in a dialog. [onSave] gets the text and returns an
+/// error message to show under the field, or null to close. Returns true
+/// when saved.
+Future<bool> showAppTextDialog(
+  BuildContext context, {
+  required String title,
+  required String label,
+  required String saveLabel,
+  required String? Function(String text) onSave,
+  String initialValue = '',
+  String? helperText,
+  TextInputType? keyboardType,
+}) async {
+  final result = await showDialog<bool>(
+    context: context,
+    barrierColor: context.colors.scrim,
+    builder: (_) => _TextDialog(
+      title: title,
+      label: label,
+      saveLabel: saveLabel,
+      onSave: onSave,
+      initialValue: initialValue,
+      helperText: helperText,
+      keyboardType: keyboardType,
+    ),
+  );
+  return result ?? false;
+}
+
+class _TextDialog extends StatefulWidget {
+  const _TextDialog({
     required this.title,
-    required this.message,
-    required this.confirmLabel,
-    required this.cancelLabel,
-    required this.destructive,
+    required this.label,
+    required this.saveLabel,
+    required this.onSave,
+    required this.initialValue,
+    this.helperText,
+    this.keyboardType,
   });
 
   final String title;
-  final String message;
-  final String confirmLabel;
-  final String cancelLabel;
-  final bool destructive;
+  final String label;
+  final String saveLabel;
+  final String? Function(String text) onSave;
+  final String initialValue;
+  final String? helperText;
+  final TextInputType? keyboardType;
 
-  static const _maxWidth = 320.0;
+  @override
+  State<_TextDialog> createState() => _TextDialogState();
+}
+
+class _TextDialogState extends State<_TextDialog> {
+  late final _text = TextEditingController(text: widget.initialValue);
+  String? _error;
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    final error = widget.onSave(_text.text);
+    if (error == null) {
+      Navigator.pop(context, true);
+    } else {
+      setState(() => _error = error);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
-    final textTheme = Theme.of(context).textTheme;
-    ButtonStyle capsule(Color background, Color foreground) =>
-        FilledButton.styleFrom(
-          backgroundColor: background,
-          foregroundColor: foreground,
-          minimumSize: const Size.fromHeight(AppSize.touchIos),
-          textStyle: AppText.iosLink,
-          shape: const StadiumBorder(),
-        );
-    return Center(
-      child: Padding(
-        padding: const EdgeInsetsDirectional.all(AppSpace.s6),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: _maxWidth),
-          child: Material(
-            type: MaterialType.transparency,
-            child: GlassSurface(
-              strong: true,
-              borderRadius: BorderRadius.circular(AppRadius.xxl),
-              padding: const EdgeInsetsDirectional.all(AppSpace.s6),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      title,
-                      textAlign: TextAlign.center,
-                      style: textTheme.titleLarge,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpace.s2),
-                  Text(
-                    message,
-                    textAlign: TextAlign.center,
-                    style: textTheme.bodyMedium?.copyWith(color: c.inkMuted),
-                  ),
-                  const SizedBox(height: AppSpace.s6),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: FilledButton(
-                          style: capsule(c.glassSelect, c.ink),
-                          onPressed: () => Navigator.pop(context, false),
-                          child: Text(cancelLabel),
-                        ),
-                      ),
-                      const SizedBox(width: AppSpace.s3),
-                      Expanded(
-                        child: FilledButton(
-                          style: destructive
-                              ? capsule(c.dangerSoft, c.danger)
-                              : capsule(c.brand, c.onBrand),
-                          onPressed: () => Navigator.pop(context, true),
-                          child: Text(confirmLabel),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
+    return _AdaptiveAlert(
+      title: widget.title,
+      content: AppTextField(
+        controller: _text,
+        label: widget.label,
+        helperText: widget.helperText,
+        errorText: _error,
+        keyboardType: widget.keyboardType,
+        textInputAction: TextInputAction.done,
+        onSubmitted: (_) => _save(),
       ),
+      actions: [
+        _DialogAction(
+          MaterialLocalizations.of(context).cancelButtonLabel,
+          () => Navigator.pop(context, false),
+        ),
+        _DialogAction(widget.saveLabel, _save, kind: _Kind.main),
+      ],
     );
   }
 }

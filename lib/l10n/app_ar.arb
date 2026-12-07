@@ -112,5 +112,27 @@
   "carDeleteFailed": "تعذّر حذف السيارة. حاول مرة أخرى.",
   "switchCarTooltip": "تبديل السيارة",
   "manageCars": "تعديل السيارات",
-  "selectedCar": "محددة"
+  "selectedCar": "محددة",
+
+  "settingsTitle": "الإعدادات",
+  "profileSubtitle": "اسمك وبريدك الإلكتروني",
+  "editNameTitle": "اسمك",
+  "carsCount": "{count, plural, =0{لا توجد سيارات} =1{سيارة واحدة} =2{سيارتان} few{{count} سيارات} many{{count} سيارة} other{{count} سيارة}}",
+  "weeklyKmTitle": "الكيلومترات في الأسبوع",
+  "notSet": "غير محدد",
+  "languageTitle": "اللغة",
+  "languageNameEn": "English",
+  "languageNameAr": "العربية",
+  "notificationsTitle": "الإشعارات",
+  "notificationsSubtitle": "تذكيرات قبل موعد القطع",
+  "notificationsBlocked": "متوقفة في إعدادات الهاتف",
+  "notificationsBlockedTitle": "الإشعارات متوقفة",
+  "notificationsBlockedMessage": "اسمح بإشعارات عدّاد من إعدادات الهاتف لتصلك التذكيرات.",
+  "openSettingsButton": "فتح الإعدادات",
+  "notificationsDenied": "ستبقى الإشعارات متوقفة.",
+  "aboutTitle": "عن عدّاد",
+  "aboutMessage": "الإصدار {version}. يتابع صيانة سيارتك بالكيلومترات ويذكّرك قبل موعد كل قطعة.",
+  "logoutTitle": "تسجيل الخروج",
+  "logoutFailed": "تعذّر تسجيل الخروج. حاول مرة أخرى.",
+  "saveButton": "حفظ"
 }
