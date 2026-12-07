@@ -7,7 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/category_icon.dart';
-import '../../../core/widgets/section_card.dart';
+import '../../../core/widgets/adaptive/adaptive.dart';
 import '../../../core/widgets/status_chip.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/reminder_source.dart';
@@ -57,7 +57,7 @@ class UpcomingCard extends StatelessWidget {
         ],
       );
     }
-    return SectionCard(
+    return AppSectionCard(
       title: l10n.upcomingTitle,
       action: onSeeAll == null
           ? null

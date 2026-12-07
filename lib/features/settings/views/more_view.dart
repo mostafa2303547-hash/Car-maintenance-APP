@@ -200,116 +200,104 @@ class _MoreBodyState extends State<_MoreBody> {
       onTap: () => _editName(controller),
     );
 
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: ListView(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            AppSpace.s4,
-            AppSpace.s6,
-            AppSpace.s4,
-            AppSpace.s8,
-          ),
+    return AppPage(
+      title: l10n.settingsTitle,
+      children: [
+        if (ios) ...[
+          AppListGroup(children: [profile]),
+          const SizedBox(height: AppSpace.s4),
+        ],
+        AppListGroup(
           children: [
-            AppScreenTitle(title: l10n.settingsTitle),
-            const SizedBox(height: AppSpace.s4),
-            if (ios) ...[
-              AppListGroup(children: [profile]),
-              const SizedBox(height: AppSpace.s4),
-            ],
-            AppListGroup(
-              children: [
-                if (!ios) profile,
-                AppListRow(
-                  leading: tile(Icons.directions_car_rounded),
-                  title: l10n.myCarsTitle,
-                  subtitle: ios ? null : carsCount,
-                  trailing: value('${selected.cars.length}'),
-                  onTap: () => Navigator.pushNamed(context, AppRoutes.carList),
-                ),
-                if (car != null)
-                  AppListRow(
-                    leading: tile(Icons.speed_rounded),
-                    title: l10n.weeklyKmTitle,
-                    subtitle: ios ? null : weekly,
-                    trailing: value(
-                      car.weeklyKm == null
-                          ? l10n.notSet
-                          : formatNumber(car.weeklyKm!, language),
-                    ),
-                    onTap: () => _editWeeklyKm(controller, car.weeklyKm),
-                  ),
-              ],
+            if (!ios) profile,
+            AppListRow(
+              leading: tile(Icons.directions_car_rounded),
+              title: l10n.myCarsTitle,
+              subtitle: ios ? null : carsCount,
+              trailing: value('${selected.cars.length}'),
+              onTap: () => Navigator.pushNamed(context, AppRoutes.carList),
             ),
-            const SizedBox(height: AppSpace.s4),
-            AppListGroup(
-              children: [
-                AppListRow(
-                  leading: tile(Icons.language_rounded),
-                  title: l10n.languageTitle,
-                  subtitle: ios ? null : languageName,
-                  trailing: value(languageName),
-                  onTap: () => _pickLanguage(controller, language),
+            if (car != null)
+              AppListRow(
+                leading: tile(Icons.speed_rounded),
+                title: l10n.weeklyKmTitle,
+                subtitle: ios ? null : weekly,
+                trailing: value(
+                  car.weeklyKm == null
+                      ? l10n.notSet
+                      : formatNumber(car.weeklyKm!, language),
                 ),
-                MergeSemantics(
-                  child: AppListRow(
-                    leading: tile(Icons.notifications_rounded),
-                    title: l10n.notificationsTitle,
-                    subtitle: blocked
-                        ? l10n.notificationsBlocked
-                        : (ios ? null : l10n.notificationsSubtitle),
-                    showChevron: false,
-                    onTap: () => _toggleNotifications(
-                      controller,
-                      !controller.notificationsOn,
-                    ),
-                    trailing: Switch.adaptive(
-                      value: controller.notificationsOn,
-                      activeTrackColor: ios ? c.ok : null,
-                      onChanged: (on) => _toggleNotifications(controller, on),
-                    ),
-                  ),
-                ),
-                AppListRow(
-                  leading: tile(Icons.dark_mode_rounded),
-                  title: l10n.appearanceTitle,
-                  subtitle: ios ? null : appearance,
-                  trailing: value(appearance),
-                  onTap: () => _pickAppearance(controller, themeMode),
-                ),
-              ],
+                onTap: () => _editWeeklyKm(controller, car.weeklyKm),
+              ),
+          ],
+        ),
+        const SizedBox(height: AppSpace.s4),
+        AppListGroup(
+          children: [
+            AppListRow(
+              leading: tile(Icons.language_rounded),
+              title: l10n.languageTitle,
+              subtitle: ios ? null : languageName,
+              trailing: value(languageName),
+              onTap: () => _pickLanguage(controller, language),
             ),
-            const SizedBox(height: AppSpace.s4),
-            AppListGroup(
-              children: [
-                AppListRow(
-                  leading: AppIconImageTile(BrandAssets.appIcon, small: ios),
-                  title: l10n.aboutTitle,
-                  onTap: () => showAppMessageDialog(
-                    context,
-                    icon: const AppIconImageTile(BrandAssets.appIcon, size: 64),
-                    title: l10n.aboutTitle,
-                    message: l10n.aboutMessage(kAppVersion),
-                  ),
+            MergeSemantics(
+              child: AppListRow(
+                leading: tile(Icons.notifications_rounded),
+                title: l10n.notificationsTitle,
+                subtitle: blocked
+                    ? l10n.notificationsBlocked
+                    : (ios ? null : l10n.notificationsSubtitle),
+                showChevron: false,
+                onTap: () => _toggleNotifications(
+                  controller,
+                  !controller.notificationsOn,
                 ),
-                if (kDebugMode)
-                  AppListRow(
-                    leading: tile(Icons.widgets_rounded),
-                    title: l10n.galleryTitle,
-                    onTap: () =>
-                        Navigator.pushNamed(context, AppRoutes.widgetGallery),
-                  ),
-                AppListRow(
-                  leading: tile(Icons.logout_rounded),
-                  title: l10n.logoutTitle,
-                  destructive: true,
-                  onTap: () => _logout(controller),
+                trailing: Switch.adaptive(
+                  value: controller.notificationsOn,
+                  activeTrackColor: ios ? c.ok : null,
+                  onChanged: (on) => _toggleNotifications(controller, on),
                 ),
-              ],
+              ),
+            ),
+            AppListRow(
+              leading: tile(Icons.dark_mode_rounded),
+              title: l10n.appearanceTitle,
+              subtitle: ios ? null : appearance,
+              trailing: value(appearance),
+              onTap: () => _pickAppearance(controller, themeMode),
             ),
           ],
         ),
-      ),
+        const SizedBox(height: AppSpace.s4),
+        AppListGroup(
+          children: [
+            AppListRow(
+              leading: AppIconImageTile(BrandAssets.appIcon, small: ios),
+              title: l10n.aboutTitle,
+              onTap: () => showAppMessageDialog(
+                context,
+                icon: const AppIconImageTile(BrandAssets.appIcon, size: 64),
+                title: l10n.aboutTitle,
+                message: l10n.aboutMessage(kAppVersion),
+              ),
+            ),
+            if (kDebugMode)
+              AppListRow(
+                leading: tile(Icons.widgets_rounded),
+                title: l10n.galleryTitle,
+                onTap: () =>
+                    Navigator.pushNamed(context, AppRoutes.widgetGallery),
+              ),
+            AppListRow(
+              leading: tile(Icons.logout_rounded),
+              title: l10n.logoutTitle,
+              destructive: true,
+              onTap: () => _logout(controller),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

@@ -49,7 +49,7 @@ void main() {
         );
         expect(
           find.text(language == 'en' ? 'Settings' : 'الإعدادات'),
-          findsOneWidget,
+          findsWidgets,
         );
         expect(find.text('Eyad'), findsOneWidget);
         expect(
@@ -99,7 +99,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('العربية').last);
     await tester.pumpAndSettle();
-    expect(find.text('الإعدادات'), findsOneWidget);
+    expect(find.text('الإعدادات'), findsWidgets);
     expect(app.repositories.users.user!.language, 'ar');
   });
 
@@ -145,7 +145,8 @@ void main() {
         w is Image &&
         w.image is AssetImage &&
         (w.image as AssetImage).assetName == BrandAssets.appIcon;
-    await tester.ensureVisible(find.text('About 3addad'));
+    await tester.scrollUntilVisible(find.text('Log out'), 200);
+    await tester.pumpAndSettle();
     expect(find.byWidgetPredicate(isAppIcon), findsOneWidget);
     await tester.tap(find.text('About 3addad'));
     await tester.pumpAndSettle();

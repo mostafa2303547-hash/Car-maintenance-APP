@@ -57,20 +57,17 @@ class _CarList extends StatelessWidget {
 
     void addCar() => Navigator.pushNamed(context, AppRoutes.carForm);
 
-    return AppFormScaffold(
-      horizontalPadding: AppSpace.s4,
-      top: AppFormBar(
-        title: l10n.myCarsTitle,
-        trailing: context.isCupertino
-            ? IconButton(
-                tooltip: l10n.addCar,
-                onPressed: addCar,
-                icon: Icon(Icons.add_rounded, color: c.brandText),
-              )
-            : null,
-      ),
-      form: [
-        const SizedBox(height: AppSpace.s4),
+    return AppPage(
+      title: l10n.myCarsTitle,
+      pushed: true,
+      actions: [
+        AppBarAction(
+          icon: Icons.add_rounded,
+          tooltip: l10n.addCar,
+          onPressed: (_) => addCar(),
+        ),
+      ],
+      children: [
         if (controller.failed) ...[
           AppErrorBanner(message: l10n.carDeleteFailed),
           const SizedBox(height: AppSpace.s4),
@@ -121,14 +118,14 @@ class _CarList extends StatelessWidget {
                 ),
             ],
           ),
-      ],
-      bottom: [
-        if (!context.isCupertino || selected.cars.isEmpty)
+        if (selected.cars.isEmpty) ...[
+          const SizedBox(height: AppSpace.s4),
           AppSecondaryButton(
             label: l10n.addCar,
             icon: const Icon(Icons.add_rounded),
             onPressed: addCar,
           ),
+        ],
       ],
     );
   }

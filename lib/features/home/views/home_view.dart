@@ -70,113 +70,79 @@ class _HomeBody extends StatelessWidget {
     final ios = context.isCupertino;
     final car = controller.car;
 
-    final topRow = Row(
-      children: [
-        if (car != null)
-          AppIconButton(
-            icon: Icons.swap_horiz_rounded,
-            tooltip: l10n.switchCarTooltip,
-            onPressed: () => showCarSwitcher(context),
-          ),
-        const Spacer(),
-        AppIconButton(
-          icon: Icons.add_rounded,
-          tooltip: l10n.addCar,
-          onPressed: () => _addCar(context),
-        ),
-      ],
+    final add = AppBarAction(
+      icon: Icons.add_rounded,
+      tooltip: l10n.addCar,
+      onPressed: (_) => _addCar(context),
     );
 
-    final Widget body;
-    if (controller.isLoading) {
-      body = const Center(child: CircularProgressIndicator.adaptive());
-    } else if (car == null) {
-      body = Center(
-        child: SingleChildScrollView(
-          child: EmptyState(
-            icon: Icons.directions_car_rounded,
-            title: l10n.emptyCarTitle,
-            message: l10n.emptyCarMessage,
-            actionLabel: l10n.addCar,
-            onAction: () => _addCar(context),
-          ),
-        ),
-      );
-    } else {
-      final weeklyKm = car.weeklyKm;
-      body = ListView(
-        padding: EdgeInsetsDirectional.fromSTEB(
-          AppSpace.s4,
-          AppSpace.s2,
-          AppSpace.s4,
-          // Room for the Android scan button over the end of the list.
-          ios ? AppSpace.s8 : AppSize.buttonAndroid + AppSpace.s8,
-        ),
+    if (controller.isLoading || car == null) {
+      return AppPage(
+        title: l10n.navHome,
+        actions: [add],
         children: [
-          topRow,
-          const SizedBox(height: AppSpace.s2),
-          AppScreenTitle(
-            title: car.name,
-            subtitle: weeklyKm == null
-                ? null
-                : l10n.weeklyKmLine(formatNumber(weeklyKm, language)),
-          ),
-          const SizedBox(height: AppSpace.s4),
-          if (controller.error != null) ...[
-            AppErrorBanner(message: l10n.homeLoadFailed),
-            const SizedBox(height: AppSpace.s4),
-          ],
-          OdometerCard(
-            km: car.currentOdometer,
-            lastReadingDate: car.lastReadingDate,
-            daysSinceReading: controller.daysSinceReading,
-            onScan: ios ? () => _scan(context) : null,
-          ),
-          const SizedBox(height: AppSpace.s4),
-          UpcomingCard(
-            reminders: controller.reminders,
-            loaded: controller.remindersLoaded,
-            weeklyKmSet: (weeklyKm ?? 0) > 0,
-            onSeeAll: _canSeeAll
-                ? () => Navigator.pushNamed(context, AppRoutes.reminders)
-                : null,
-          ),
-          const SizedBox(height: AppSpace.s4),
-          LastRepairCard(
-            repair: controller.latestRepair,
-            loaded: controller.repairsLoaded,
-          ),
+          if (controller.isLoading)
+            const Padding(
+              padding: EdgeInsetsDirectional.all(AppSpace.s8),
+              child: Center(child: CircularProgressIndicator.adaptive()),
+            )
+          else
+            EmptyState(
+              icon: Icons.directions_car_rounded,
+              title: l10n.emptyCarTitle,
+              message: l10n.emptyCarMessage,
+              actionLabel: l10n.addCar,
+              onAction: () => _addCar(context),
+            ),
         ],
       );
     }
 
-    return Scaffold(
-      floatingActionButton: !ios && car != null
-          ? FloatingActionButton.extended(
+    final weeklyKm = car.weeklyKm;
+    return AppPage(
+      title: car.name,
+      subtitle: weeklyKm == null
+          ? null
+          : l10n.weeklyKmLine(formatNumber(weeklyKm, language)),
+      leading: AppBarAction(
+        icon: Icons.swap_horiz_rounded,
+        tooltip: l10n.switchCarTooltip,
+        onPressed: (button) => showCarSwitcher(context, from: button),
+      ),
+      actions: [add],
+      floatingActionButton: ios
+          ? null
+          : FloatingActionButton.extended(
               onPressed: () => _scan(context),
               icon: const Icon(Icons.photo_camera_rounded),
               label: Text(l10n.scanOdometer),
-            )
-          : null,
-      body: SafeArea(
-        bottom: false,
-        child: car == null && !controller.isLoading
-            ? Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                      AppSpace.s4,
-                      AppSpace.s2,
-                      AppSpace.s4,
-                      0,
-                    ),
-                    child: topRow,
-                  ),
-                  Expanded(child: body),
-                ],
-              )
-            : body,
-      ),
+            ),
+      children: [
+        if (controller.error != null) ...[
+          AppErrorBanner(message: l10n.homeLoadFailed),
+          const SizedBox(height: AppSpace.s4),
+        ],
+        OdometerCard(
+          km: car.currentOdometer,
+          lastReadingDate: car.lastReadingDate,
+          daysSinceReading: controller.daysSinceReading,
+          onScan: ios ? () => _scan(context) : null,
+        ),
+        const SizedBox(height: AppSpace.s4),
+        UpcomingCard(
+          reminders: controller.reminders,
+          loaded: controller.remindersLoaded,
+          weeklyKmSet: (weeklyKm ?? 0) > 0,
+          onSeeAll: _canSeeAll
+              ? () => Navigator.pushNamed(context, AppRoutes.reminders)
+              : null,
+        ),
+        const SizedBox(height: AppSpace.s4),
+        LastRepairCard(
+          repair: controller.latestRepair,
+          loaded: controller.repairsLoaded,
+        ),
+      ],
     );
   }
 }

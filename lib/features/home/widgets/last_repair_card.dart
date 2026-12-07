@@ -7,7 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/category_icon.dart';
-import '../../../core/widgets/section_card.dart';
+import '../../../core/widgets/adaptive/adaptive.dart';
 import '../../../l10n/app_localizations.dart';
 
 /// Home's "Last repair" card: the newest repair's title, date, odometer and
@@ -68,6 +68,6 @@ class LastRepairCard extends StatelessWidget {
       );
     }
 
-    return SectionCard(title: l10n.lastRepairTitle, child: child);
+    return AppSectionCard(title: l10n.lastRepairTitle, child: child);
   }
 }

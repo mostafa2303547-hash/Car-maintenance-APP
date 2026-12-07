@@ -9,6 +9,7 @@ export 'app_error_banner.dart';
 export 'app_form_bar.dart';
 export 'app_form_scaffold.dart';
 export 'app_list_group.dart';
+export 'app_page.dart';
 export 'app_screen_title.dart';
 export 'app_text_field.dart';
 export 'app_toast.dart';

@@ -54,7 +54,7 @@ void main() {
       initialRoute: AppRoutes.carList,
       cars: [testCar('c1', name: 'Corolla')],
     );
-    await tester.tap(find.widgetWithText(FilledButton, 'Add car'));
+    await tester.tap(find.byTooltip('Add car'));
     await tester.pumpAndSettle();
     final fields = find.byType(TextField);
     await tester.enterText(fields.at(0), 'Elantra');
@@ -114,7 +114,7 @@ void main() {
           testCar('c2', name: 'Elantra'),
         ],
       );
-      expect(find.text('My cars'), findsOneWidget);
+      expect(find.text('My cars'), findsWidgets);
       await tester.tap(find.byTooltip('Delete car').last);
       await tester.pumpAndSettle();
       expect(find.text('Delete Elantra?'), findsOneWidget);
@@ -148,7 +148,7 @@ void main() {
             testCar('c2', name: 'Elantra'),
           ],
         );
-        final context = tester.element(find.byType(AppFormBar));
+        final context = tester.element(find.byType(AppPage));
         showCarSwitcher(context);
         await tester.pumpAndSettle();
         expect(find.byIcon(Icons.check_rounded), findsNWidgets(2));

@@ -88,7 +88,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Toyota Corolla'), findsOneWidget);
+    expect(find.text('Toyota Corolla'), findsWidgets);
     expect(find.text('400 km a week'), findsOneWidget);
     expect(find.text('52,340 km'), findsOneWidget);
     expect(find.text('Due now (200 km over)'), findsOneWidget);
