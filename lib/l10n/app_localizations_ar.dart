@@ -130,4 +130,120 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get galleryEmptyState => 'الحالة الفارغة';
+
+  @override
+  String get errorFieldRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get errorEmailInvalid => 'أدخل بريدًا إلكترونيًا صحيحًا';
+
+  @override
+  String get errorPasswordShort => 'استخدم 6 أحرف على الأقل';
+
+  @override
+  String get errorPasswordsDontMatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get authErrorInvalidEmail => 'عنوان البريد الإلكتروني غير صالح.';
+
+  @override
+  String get authErrorWrongCredentials =>
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+
+  @override
+  String get authErrorEmailInUse => 'يوجد حساب بهذا البريد الإلكتروني بالفعل.';
+
+  @override
+  String get authErrorWeakPassword => 'كلمة المرور ضعيفة جدًا. جرّب كلمة أطول.';
+
+  @override
+  String get authErrorNetwork =>
+      'لا يوجد اتصال بالإنترنت. تحقق منه وحاول مرة أخرى.';
+
+  @override
+  String get authErrorTooManyRequests =>
+      'محاولات كثيرة جدًا. انتظر بضع دقائق ثم حاول مرة أخرى.';
+
+  @override
+  String get authErrorRequiresRecentLogin =>
+      'لحمايتك، سجّل الدخول مرة أخرى ثم أعد المحاولة.';
+
+  @override
+  String get authErrorUnknown => 'حدث خطأ ما. حاول مرة أخرى.';
+
+  @override
+  String get splashTagline => 'صيانة سيارتك في موعدها.';
+
+  @override
+  String get loginTitle => 'مرحبًا بعودتك';
+
+  @override
+  String get loginSubtitle => 'سجّل الدخول لمتابعة صيانة سيارتك.';
+
+  @override
+  String get fieldName => 'الاسم';
+
+  @override
+  String get fieldEmail => 'البريد الإلكتروني';
+
+  @override
+  String get fieldPassword => 'كلمة المرور';
+
+  @override
+  String get fieldConfirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get showPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get hidePassword => 'إخفاء كلمة المرور';
+
+  @override
+  String get loginButton => 'تسجيل الدخول';
+
+  @override
+  String get forgotPasswordLink => 'نسيت كلمة المرور؟';
+
+  @override
+  String get noAccountPrompt => 'ليس لديك حساب؟';
+
+  @override
+  String get createAccountLink => 'إنشاء حساب';
+
+  @override
+  String get signUpTitle => 'أنشئ حسابك';
+
+  @override
+  String get signUpSubtitle =>
+      'أضف سيارتك واحصل على تذكير قبل موعد تغيير كل قطعة.';
+
+  @override
+  String get signUpButton => 'إنشاء حساب';
+
+  @override
+  String get haveAccountPrompt => 'لديك حساب بالفعل؟';
+
+  @override
+  String get loginLink => 'تسجيل الدخول';
+
+  @override
+  String get forgotPasswordTitle => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get forgotPasswordMessage =>
+      'أدخل بريدك الإلكتروني وسنرسل لك رابطًا لتعيين كلمة مرور جديدة.';
+
+  @override
+  String get sendResetLinkButton => 'إرسال رابط إعادة التعيين';
+
+  @override
+  String get resetSentTitle => 'تحقق من بريدك الإلكتروني';
+
+  @override
+  String resetSentMessage(String email) {
+    return 'إذا كان هناك حساب مسجّل بالبريد $email، فقد أرسلنا إليه رابطًا لإعادة تعيين كلمة المرور.';
+  }
+
+  @override
+  String get backToLogin => 'العودة لتسجيل الدخول';
 }

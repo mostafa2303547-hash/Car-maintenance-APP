@@ -337,6 +337,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Empty state'**
   String get galleryEmptyState;
+
+  /// Form field error.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get errorFieldRequired;
+
+  /// Form field error.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get errorEmailInvalid;
+
+  /// Form field error: password shorter than 6 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 6 characters'**
+  String get errorPasswordShort;
+
+  /// Form field error on Confirm password.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords don\'t match'**
+  String get errorPasswordsDontMatch;
+
+  /// Login error.
+  ///
+  /// In en, this message translates to:
+  /// **'This email address is not valid.'**
+  String get authErrorInvalidEmail;
+
+  /// Login error: never says which one is wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email or password.'**
+  String get authErrorWrongCredentials;
+
+  /// Sign up error.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists.'**
+  String get authErrorEmailInUse;
+
+  /// Sign up error.
+  ///
+  /// In en, this message translates to:
+  /// **'This password is too weak. Try a longer one.'**
+  String get authErrorWeakPassword;
+
+  /// Login error.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Check it and try again.'**
+  String get authErrorNetwork;
+
+  /// Login error.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a few minutes and try again.'**
+  String get authErrorTooManyRequests;
+
+  /// Error before a sensitive action such as deleting the account.
+  ///
+  /// In en, this message translates to:
+  /// **'For your security, log in again and retry.'**
+  String get authErrorRequiresRecentLogin;
+
+  /// Any other login error.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get authErrorUnknown;
+
+  /// Under the app name on the splash screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your car\'s maintenance, on time.'**
+  String get splashTagline;
+
+  /// Login screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get loginTitle;
+
+  /// Login screen, under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in to follow your car\'s maintenance.'**
+  String get loginSubtitle;
+
+  /// Text field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get fieldName;
+
+  /// Text field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get fieldEmail;
+
+  /// Text field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get fieldPassword;
+
+  /// Text field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get fieldConfirmPassword;
+
+  /// Tooltip of the eye button in a password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// Tooltip of the eye button in a password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get loginButton;
+
+  /// Link on the Login screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPasswordLink;
+
+  /// Login screen, before the Create account link.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get noAccountPrompt;
+
+  /// Link on the Login screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccountLink;
+
+  /// Sign up screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get signUpTitle;
+
+  /// Sign up screen, under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your car and get a reminder before each part is due.'**
+  String get signUpSubtitle;
+
+  /// Button on the Sign up screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get signUpButton;
+
+  /// Sign up screen, before the Log in link.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get haveAccountPrompt;
+
+  /// Link on the Sign up screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get loginLink;
+
+  /// Forgot password screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get forgotPasswordTitle;
+
+  /// Forgot password screen, under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we\'ll send you a link to set a new password.'**
+  String get forgotPasswordMessage;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset link'**
+  String get sendResetLinkButton;
+
+  /// Shown after asking for a reset link, whether or not the account exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get resetSentTitle;
+
+  /// Shown after asking for a reset link. Never says whether the account exists.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for {email}, we\'ve sent it a link to reset the password.'**
+  String resetSentMessage(String email);
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to log in'**
+  String get backToLogin;
 }
 
 class _AppLocalizationsDelegate

@@ -130,4 +130,121 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get galleryEmptyState => 'Empty state';
+
+  @override
+  String get errorFieldRequired => 'This field is required';
+
+  @override
+  String get errorEmailInvalid => 'Enter a valid email';
+
+  @override
+  String get errorPasswordShort => 'Use at least 6 characters';
+
+  @override
+  String get errorPasswordsDontMatch => 'Passwords don\'t match';
+
+  @override
+  String get authErrorInvalidEmail => 'This email address is not valid.';
+
+  @override
+  String get authErrorWrongCredentials => 'Wrong email or password.';
+
+  @override
+  String get authErrorEmailInUse =>
+      'An account with this email already exists.';
+
+  @override
+  String get authErrorWeakPassword =>
+      'This password is too weak. Try a longer one.';
+
+  @override
+  String get authErrorNetwork =>
+      'No internet connection. Check it and try again.';
+
+  @override
+  String get authErrorTooManyRequests =>
+      'Too many attempts. Wait a few minutes and try again.';
+
+  @override
+  String get authErrorRequiresRecentLogin =>
+      'For your security, log in again and retry.';
+
+  @override
+  String get authErrorUnknown => 'Something went wrong. Try again.';
+
+  @override
+  String get splashTagline => 'Your car\'s maintenance, on time.';
+
+  @override
+  String get loginTitle => 'Welcome back';
+
+  @override
+  String get loginSubtitle => 'Log in to follow your car\'s maintenance.';
+
+  @override
+  String get fieldName => 'Name';
+
+  @override
+  String get fieldEmail => 'Email';
+
+  @override
+  String get fieldPassword => 'Password';
+
+  @override
+  String get fieldConfirmPassword => 'Confirm password';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get loginButton => 'Log in';
+
+  @override
+  String get forgotPasswordLink => 'Forgot password?';
+
+  @override
+  String get noAccountPrompt => 'Don\'t have an account?';
+
+  @override
+  String get createAccountLink => 'Create account';
+
+  @override
+  String get signUpTitle => 'Create your account';
+
+  @override
+  String get signUpSubtitle =>
+      'Add your car and get a reminder before each part is due.';
+
+  @override
+  String get signUpButton => 'Create account';
+
+  @override
+  String get haveAccountPrompt => 'Already have an account?';
+
+  @override
+  String get loginLink => 'Log in';
+
+  @override
+  String get forgotPasswordTitle => 'Reset your password';
+
+  @override
+  String get forgotPasswordMessage =>
+      'Enter your email and we\'ll send you a link to set a new password.';
+
+  @override
+  String get sendResetLinkButton => 'Send reset link';
+
+  @override
+  String get resetSentTitle => 'Check your email';
+
+  @override
+  String resetSentMessage(String email) {
+    return 'If an account exists for $email, we\'ve sent it a link to reset the password.';
+  }
+
+  @override
+  String get backToLogin => 'Back to log in';
 }

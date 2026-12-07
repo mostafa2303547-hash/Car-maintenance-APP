@@ -165,5 +165,156 @@
   "galleryEmptyState": "Empty state",
   "@galleryEmptyState": {
     "description": "Debug builds only: gallery section."
+  },
+
+  "errorFieldRequired": "This field is required",
+  "@errorFieldRequired": {
+    "description": "Form field error."
+  },
+  "errorEmailInvalid": "Enter a valid email",
+  "@errorEmailInvalid": {
+    "description": "Form field error."
+  },
+  "errorPasswordShort": "Use at least 6 characters",
+  "@errorPasswordShort": {
+    "description": "Form field error: password shorter than 6 characters."
+  },
+  "errorPasswordsDontMatch": "Passwords don't match",
+  "@errorPasswordsDontMatch": {
+    "description": "Form field error on Confirm password."
+  },
+  "authErrorInvalidEmail": "This email address is not valid.",
+  "@authErrorInvalidEmail": {
+    "description": "Login error."
+  },
+  "authErrorWrongCredentials": "Wrong email or password.",
+  "@authErrorWrongCredentials": {
+    "description": "Login error: never says which one is wrong."
+  },
+  "authErrorEmailInUse": "An account with this email already exists.",
+  "@authErrorEmailInUse": {
+    "description": "Sign up error."
+  },
+  "authErrorWeakPassword": "This password is too weak. Try a longer one.",
+  "@authErrorWeakPassword": {
+    "description": "Sign up error."
+  },
+  "authErrorNetwork": "No internet connection. Check it and try again.",
+  "@authErrorNetwork": {
+    "description": "Login error."
+  },
+  "authErrorTooManyRequests": "Too many attempts. Wait a few minutes and try again.",
+  "@authErrorTooManyRequests": {
+    "description": "Login error."
+  },
+  "authErrorRequiresRecentLogin": "For your security, log in again and retry.",
+  "@authErrorRequiresRecentLogin": {
+    "description": "Error before a sensitive action such as deleting the account."
+  },
+  "authErrorUnknown": "Something went wrong. Try again.",
+  "@authErrorUnknown": {
+    "description": "Any other login error."
+  },
+  "splashTagline": "Your car's maintenance, on time.",
+  "@splashTagline": {
+    "description": "Under the app name on the splash screen."
+  },
+  "loginTitle": "Welcome back",
+  "@loginTitle": {
+    "description": "Login screen title."
+  },
+  "loginSubtitle": "Log in to follow your car's maintenance.",
+  "@loginSubtitle": {
+    "description": "Login screen, under the title."
+  },
+  "fieldName": "Name",
+  "@fieldName": {
+    "description": "Text field label."
+  },
+  "fieldEmail": "Email",
+  "@fieldEmail": {
+    "description": "Text field label."
+  },
+  "fieldPassword": "Password",
+  "@fieldPassword": {
+    "description": "Text field label."
+  },
+  "fieldConfirmPassword": "Confirm password",
+  "@fieldConfirmPassword": {
+    "description": "Text field label."
+  },
+  "showPassword": "Show password",
+  "@showPassword": {
+    "description": "Tooltip of the eye button in a password field."
+  },
+  "hidePassword": "Hide password",
+  "@hidePassword": {
+    "description": "Tooltip of the eye button in a password field."
+  },
+  "loginButton": "Log in",
+  "@loginButton": {
+    "description": "Button."
+  },
+  "forgotPasswordLink": "Forgot password?",
+  "@forgotPasswordLink": {
+    "description": "Link on the Login screen."
+  },
+  "noAccountPrompt": "Don't have an account?",
+  "@noAccountPrompt": {
+    "description": "Login screen, before the Create account link."
+  },
+  "createAccountLink": "Create account",
+  "@createAccountLink": {
+    "description": "Link on the Login screen."
+  },
+  "signUpTitle": "Create your account",
+  "@signUpTitle": {
+    "description": "Sign up screen title."
+  },
+  "signUpSubtitle": "Add your car and get a reminder before each part is due.",
+  "@signUpSubtitle": {
+    "description": "Sign up screen, under the title."
+  },
+  "signUpButton": "Create account",
+  "@signUpButton": {
+    "description": "Button on the Sign up screen."
+  },
+  "haveAccountPrompt": "Already have an account?",
+  "@haveAccountPrompt": {
+    "description": "Sign up screen, before the Log in link."
+  },
+  "loginLink": "Log in",
+  "@loginLink": {
+    "description": "Link on the Sign up screen."
+  },
+  "forgotPasswordTitle": "Reset your password",
+  "@forgotPasswordTitle": {
+    "description": "Forgot password screen title."
+  },
+  "forgotPasswordMessage": "Enter your email and we'll send you a link to set a new password.",
+  "@forgotPasswordMessage": {
+    "description": "Forgot password screen, under the title."
+  },
+  "sendResetLinkButton": "Send reset link",
+  "@sendResetLinkButton": {
+    "description": "Button."
+  },
+  "resetSentTitle": "Check your email",
+  "@resetSentTitle": {
+    "description": "Shown after asking for a reset link, whether or not the account exists."
+  },
+  "resetSentMessage": "If an account exists for {email}, we've sent it a link to reset the password.",
+  "@resetSentMessage": {
+    "description": "Shown after asking for a reset link. Never says whether the account exists.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "name@example.com"
+      }
+    }
+  },
+  "backToLogin": "Back to log in",
+  "@backToLogin": {
+    "description": "Button."
   }
 }
