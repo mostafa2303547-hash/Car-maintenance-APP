@@ -1,6 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../features/auth/views/forgot_password_view.dart';
+import '../../features/auth/views/login_view.dart';
+import '../../features/auth/views/sign_up_view.dart';
+import '../../features/auth/views/splash_view.dart';
 import '../../features/settings/views/widget_gallery_view.dart';
 import 'main_shell.dart';
 
@@ -41,6 +45,10 @@ abstract final class AppRoutes {
   static const widgetGallery = '/debug/widget-gallery';
 
   static Map<String, WidgetBuilder> get routes => {
+    splash: (_) => const SplashView(),
+    login: (_) => const LoginView(),
+    signUp: (_) => const SignUpView(),
+    forgotPassword: (_) => const ForgotPasswordView(),
     main: (_) => const MainShell(),
     if (kDebugMode) widgetGallery: (_) => const WidgetGalleryView(),
   };

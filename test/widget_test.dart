@@ -1,5 +1,6 @@
 import 'package:car_maintenance/core/controllers/language_controller.dart';
 import 'package:car_maintenance/core/controllers/theme_controller.dart';
+import 'package:car_maintenance/core/routes/app_routes.dart';
 import 'package:car_maintenance/core/routes/main_shell.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/core/widgets/category_icon.dart';
@@ -28,7 +29,7 @@ void main() {
           ),
           ChangeNotifierProvider(create: (_) => ThemeController(prefs)),
         ],
-        child: const MyApp(),
+        child: const MyApp(initialRoute: AppRoutes.main),
       ),
     );
     await tester.pumpAndSettle();
@@ -92,8 +93,9 @@ void main() {
     expect(find.text('No shops yet'), findsOneWidget);
   });
 
-  testWidgets('the gallery switches the theme and the language',
-      (tester) async {
+  testWidgets('the gallery switches the theme and the language', (
+    tester,
+  ) async {
     await pumpApp(tester);
     await tester.tap(find.text('More'));
     await tester.pumpAndSettle();

@@ -1,22 +1,24 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/controllers/auth_controller.dart';
 import 'core/controllers/language_controller.dart';
 import 'core/controllers/theme_controller.dart';
+import 'core/data/repositories.dart';
 import 'core/routes/app_routes.dart';
+import 'core/services/auth_service.dart';
 import 'core/theme/app_theme.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   // Offline mode: keep a copy of the user's data on the phone so the app
   // works without internet and syncs later. Must be set before any read or
   // write.
@@ -34,11 +36,14 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
+        Provider(create: (_) => AuthService(FirebaseAuth.instance)),
+        Provider(create: (_) => Repositories(FirebaseFirestore.instance)),
         ChangeNotifierProvider(
-          create: (_) => LanguageController(
-            prefs,
-            deviceLanguageCode: deviceLanguageCode,
-          ),
+          create: (context) => AuthController(context.read<AuthService>()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              LanguageController(prefs, deviceLanguageCode: deviceLanguageCode),
         ),
         ChangeNotifierProvider(create: (_) => ThemeController(prefs)),
       ],
@@ -48,7 +53,10 @@ Future<void> main() async {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, this.initialRoute = AppRoutes.splash});
+
+  /// The splash in the app; tests can start on another screen.
+  final String initialRoute;
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +74,7 @@ class MyApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: themeMode,
-      initialRoute: AppRoutes.main,
+      initialRoute: initialRoute,
       routes: AppRoutes.routes,
     );
   }
