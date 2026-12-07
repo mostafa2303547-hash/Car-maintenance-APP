@@ -419,4 +419,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveButton => 'Save';
+
+  @override
+  String weeklyKmLine(String km) {
+    return '$km km a week';
+  }
+
+  @override
+  String get odometerCaption => 'ODOMETER';
+
+  @override
+  String get updatedToday => 'Updated today';
+
+  @override
+  String get updatedYesterday => 'Updated yesterday';
+
+  @override
+  String updatedOn(String date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String get scanOdometer => 'Scan odometer';
+
+  @override
+  String get scanComingSoon => 'Scanning isn\'t ready yet.';
+
+  @override
+  String get upcomingTitle => 'Upcoming';
+
+  @override
+  String get noRemindersTitle => 'No reminders yet';
+
+  @override
+  String get noRemindersMessage => 'Add the parts you track in Maintenance.';
+
+  @override
+  String get lastRepairTitle => 'Last repair';
+
+  @override
+  String repairDateKm(String date, String km) {
+    return '$date · $km km';
+  }
+
+  @override
+  String reminderDueInDaysKm(int days, String km) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Due in about $_temp0 ($km km left)';
+  }
+
+  @override
+  String reminderKmLeft(String km) {
+    return '$km km left';
+  }
+
+  @override
+  String reminderDueInDaysTime(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Due in $_temp0 (time limit)';
+  }
+
+  @override
+  String reminderDueNowKm(String km) {
+    return 'Due now ($km km over)';
+  }
+
+  @override
+  String get reminderDueNowTime => 'Due now (time limit passed)';
+
+  @override
+  String get homeLoadFailed =>
+      'Couldn\'t load everything. Check your connection.';
 }

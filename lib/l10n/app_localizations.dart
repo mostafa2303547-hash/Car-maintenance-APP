@@ -853,6 +853,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get saveButton;
+
+  /// Home: the selected car's km per week, under its name.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km a week'**
+  String weeklyKmLine(String km);
+
+  /// Home: small caption on the odometer card.
+  ///
+  /// In en, this message translates to:
+  /// **'ODOMETER'**
+  String get odometerCaption;
+
+  /// Home: the last odometer reading was today.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated today'**
+  String get updatedToday;
+
+  /// Home: the last odometer reading was yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated yesterday'**
+  String get updatedYesterday;
+
+  /// Home: date of the last odometer reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {date}'**
+  String updatedOn(String date);
+
+  /// Home: button that opens the odometer camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan odometer'**
+  String get scanOdometer;
+
+  /// Home: toast while the scan screen is not built yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning isn\'t ready yet.'**
+  String get scanComingSoon;
+
+  /// Home: card with the most urgent part reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get upcomingTitle;
+
+  /// Home: the car has no parts to remind about.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders yet'**
+  String get noRemindersTitle;
+
+  /// Home: how to get reminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the parts you track in Maintenance.'**
+  String get noRemindersMessage;
+
+  /// Home: card with the car's newest repair.
+  ///
+  /// In en, this message translates to:
+  /// **'Last repair'**
+  String get lastRepairTitle;
+
+  /// Home: a repair's date and odometer.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {km} km'**
+  String repairDateKm(String date, String km);
+
+  /// Reminder text when the km limit comes first.
+  ///
+  /// In en, this message translates to:
+  /// **'Due in about {days, plural, =1{1 day} other{{days} days}} ({km} km left)'**
+  String reminderDueInDaysKm(int days, String km);
+
+  /// Reminder text when the km limit comes first and km per week is not set.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km left'**
+  String reminderKmLeft(String km);
+
+  /// Reminder text when the time limit comes first.
+  ///
+  /// In en, this message translates to:
+  /// **'Due in {days, plural, =1{1 day} other{{days} days}} (time limit)'**
+  String reminderDueInDaysTime(int days);
+
+  /// Reminder text when the km limit has passed.
+  ///
+  /// In en, this message translates to:
+  /// **'Due now ({km} km over)'**
+  String reminderDueNowKm(String km);
+
+  /// Reminder text when the time limit has passed.
+  ///
+  /// In en, this message translates to:
+  /// **'Due now (time limit passed)'**
+  String get reminderDueNowTime;
+
+  /// Home: a stream failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load everything. Check your connection.'**
+  String get homeLoadFailed;
 }
 
 class _AppLocalizationsDelegate

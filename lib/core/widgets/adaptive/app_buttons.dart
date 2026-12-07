@@ -224,6 +224,43 @@ class AppBackButton extends StatelessWidget {
   }
 }
 
+/// An icon action in a screen's top row: a glass circle on iOS, a plain
+/// icon button on Android. [tooltip] is also its spoken label.
+class AppIconButton extends StatelessWidget {
+  const AppIconButton({
+    super.key,
+    required this.icon,
+    required this.tooltip,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!context.isCupertino) {
+      return IconButton(
+        tooltip: tooltip,
+        onPressed: onPressed,
+        icon: Icon(icon),
+      );
+    }
+    return Tooltip(
+      message: tooltip,
+      child: _GlassButton(
+        onPressed: onPressed,
+        height: AppSize.touchIos,
+        width: AppSize.touchIos,
+        foreground: context.colors.ink,
+        horizontalPadding: 0,
+        child: Icon(icon, size: AppSize.icon),
+      ),
+    );
+  }
+}
+
 /// A glass capsule that behaves like a button (focus, semantics, tap
 /// target of at least 44).
 class _GlassButton extends StatelessWidget {

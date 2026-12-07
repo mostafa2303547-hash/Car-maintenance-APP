@@ -15,6 +15,7 @@ import 'core/routes/app_routes.dart';
 import 'core/services/auth_service.dart';
 import 'core/services/notification_permission.dart';
 import 'core/theme/app_theme.dart';
+import 'features/home/controllers/reminder_source.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
 
@@ -41,6 +42,8 @@ Future<void> main() async {
         Provider(create: (_) => AuthService(FirebaseAuth.instance)),
         Provider(create: (_) => Repositories(FirebaseFirestore.instance)),
         Provider(create: (_) => const NotificationPermission()),
+        // TODO(3.1): the source built on ReminderCalculator replaces this one.
+        Provider<ReminderSource>(create: (_) => const PendingReminderSource()),
         ChangeNotifierProvider(
           create: (context) => AuthController(context.read<AuthService>()),
         ),

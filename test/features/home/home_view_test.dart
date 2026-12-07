@@ -1,0 +1,162 @@
+import 'package:car_maintenance/core/models/part_status.dart';
+import 'package:car_maintenance/core/models/repair.dart';
+import 'package:car_maintenance/core/theme/app_theme.dart';
+import 'package:car_maintenance/features/cars/views/car_form_view.dart';
+import 'package:car_maintenance/features/home/controllers/reminder_source.dart';
+import 'package:car_maintenance/features/home/views/home_view.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../fakes/fake_reminder_source.dart';
+import '../../helpers/pump_app.dart';
+
+const _reminders = [
+  UpcomingReminder(
+    partId: 'p1',
+    partName: 'Engine oil',
+    category: 'oilFilter',
+    status: PartStatus.due,
+    reason: ReminderReason.km,
+    kmLeft: -200,
+  ),
+  UpcomingReminder(
+    partId: 'p2',
+    partName: 'Front tyres',
+    category: 'tyres',
+    status: PartStatus.approaching,
+    reason: ReminderReason.time,
+    daysLeft: 20,
+  ),
+  UpcomingReminder(
+    partId: 'p3',
+    partName: 'Brake pads',
+    category: 'brakes',
+    status: PartStatus.notYetDue,
+    reason: ReminderReason.km,
+    kmLeft: 3000,
+    daysLeft: 53,
+  ),
+  UpcomingReminder(
+    partId: 'p4',
+    partName: 'Air filter',
+    category: 'motorService',
+    status: PartStatus.notYetDue,
+    reason: ReminderReason.km,
+    kmLeft: 9000,
+    daysLeft: 158,
+  ),
+];
+
+void main() {
+  Future<TestApp> pumpHome(
+    WidgetTester tester, {
+    String language = 'en',
+    TargetPlatform platform = TargetPlatform.android,
+    ThemeData? theme,
+    bool withCar = true,
+    List<UpcomingReminder> reminders = _reminders,
+    double textScale = 1,
+  }) async {
+    final app = await pumpApp(
+      tester,
+      initialRoute: '/home',
+      extraRoutes: {'/home': (_) => const HomeView()},
+      language: language,
+      platform: platform,
+      theme: theme,
+      textScale: textScale,
+      cars: withCar ? [testCar('c1', name: 'Toyota Corolla')] : const [],
+      reminders: FakeReminderSource({'c1': reminders}),
+    );
+    return app;
+  }
+
+  testWidgets('shows the car, odometer, top 3 reminders and last repair', (
+    tester,
+  ) async {
+    final app = await pumpHome(tester);
+    app.repositories.repairs.addRepair(
+      'c1',
+      Repair(
+        id: '',
+        title: 'Brake pads',
+        category: 'brakes',
+        date: DateTime(2026, 11, 12),
+        odometer: 51900,
+        costEgp: 1250,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Toyota Corolla'), findsOneWidget);
+    expect(find.text('400 km a week'), findsOneWidget);
+    expect(find.text('52,340 km'), findsOneWidget);
+    expect(find.text('Due now (200 km over)'), findsOneWidget);
+    expect(find.text('Due in 20 days (time limit)'), findsOneWidget);
+    expect(find.text('Due in about 53 days (3,000 km left)'), findsOneWidget);
+    // Only the 3 most urgent.
+    expect(find.text('Air filter'), findsNothing);
+
+    await tester.scrollUntilVisible(find.text('1,250 EGP'), 200);
+    expect(find.text('Nov 12, 2026 · 51,900 km'), findsOneWidget);
+    // Android: the scan button floats.
+    expect(find.byType(FloatingActionButton), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('empty reminders and repairs say so', (tester) async {
+    await pumpHome(tester, reminders: const []);
+    expect(find.text('No reminders yet'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('No repairs yet'), 200);
+    expect(find.text('No repairs yet'), findsOneWidget);
+  });
+
+  testWidgets('with no cars it offers to add one', (tester) async {
+    await pumpHome(tester, withCar: false);
+    expect(find.text('Add your first car'), findsOneWidget);
+    expect(find.byType(FloatingActionButton), findsNothing);
+    await tester.tap(find.widgetWithText(FilledButton, 'Add car'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CarFormView), findsOneWidget);
+  });
+
+  testWidgets('the swap icon opens the car switcher', (tester) async {
+    await pumpHome(tester);
+    await tester.tap(find.byTooltip('Switch car'));
+    await tester.pumpAndSettle();
+    expect(find.text('Edit cars'), findsOneWidget);
+  });
+
+  testWidgets('iOS: scan sits in the card and says it is not ready', (
+    tester,
+  ) async {
+    await pumpHome(tester, platform: TargetPlatform.iOS);
+    expect(find.byType(FloatingActionButton), findsNothing);
+    await tester.tap(find.text('Scan odometer'));
+    await tester.pump();
+    expect(find.text("Scanning isn't ready yet."), findsOneWidget);
+    await tester.pumpAndSettle(const Duration(seconds: 5));
+  });
+
+  for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+    testWidgets('Arabic, light, 200% text on ${platform.name}: no overflow', (
+      tester,
+    ) async {
+      await pumpHome(
+        tester,
+        language: 'ar',
+        platform: platform,
+        theme: AppTheme.light,
+        textScale: 2,
+      );
+      expect(find.text('العدّاد'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('مستحق الآن (تجاوز 200 كم)'),
+        200,
+      );
+      expect(find.text('القادم'), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('آخر إصلاح'), 200);
+      expect(tester.takeException(), isNull);
+    });
+  }
+}

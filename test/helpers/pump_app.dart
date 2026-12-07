@@ -9,6 +9,7 @@ import 'package:car_maintenance/core/routes/app_routes.dart';
 import 'package:car_maintenance/core/services/auth_service.dart';
 import 'package:car_maintenance/core/services/notification_permission.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
+import 'package:car_maintenance/features/home/controllers/reminder_source.dart';
 import 'package:car_maintenance/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -55,6 +56,7 @@ Future<TestApp> pumpApp(
   List<SingleChildWidget> providers = const [],
   Map<String, Object> prefsValues = const {},
   FakeNotificationPermission? notificationPermission,
+  ReminderSource reminders = const PendingReminderSource(),
   Map<String, WidgetBuilder> extraRoutes = const {},
 }) async {
   final routes = {...AppRoutes.routes, ...extraRoutes};
@@ -83,6 +85,7 @@ Future<TestApp> pumpApp(
         Provider<AuthService>.value(value: auth),
         Provider<Repositories>.value(value: repositories),
         Provider<NotificationPermission>.value(value: permission),
+        Provider<ReminderSource>.value(value: reminders),
         ChangeNotifierProvider(create: (_) => AuthController(auth)),
         ChangeNotifierProvider(
           create: (_) =>

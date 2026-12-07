@@ -420,4 +420,88 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get saveButton => 'حفظ';
+
+  @override
+  String weeklyKmLine(String km) {
+    return '$km كم في الأسبوع';
+  }
+
+  @override
+  String get odometerCaption => 'العدّاد';
+
+  @override
+  String get updatedToday => 'تم التحديث اليوم';
+
+  @override
+  String get updatedYesterday => 'تم التحديث أمس';
+
+  @override
+  String updatedOn(String date) {
+    return 'آخر تحديث $date';
+  }
+
+  @override
+  String get scanOdometer => 'مسح العدّاد';
+
+  @override
+  String get scanComingSoon => 'المسح غير متاح بعد.';
+
+  @override
+  String get upcomingTitle => 'القادم';
+
+  @override
+  String get noRemindersTitle => 'لا توجد تذكيرات بعد';
+
+  @override
+  String get noRemindersMessage => 'أضف القطع التي تتابعها من الصيانة.';
+
+  @override
+  String get lastRepairTitle => 'آخر إصلاح';
+
+  @override
+  String repairDateKm(String date, String km) {
+    return '$date · $km كم';
+  }
+
+  @override
+  String reminderDueInDaysKm(int days, String km) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يومًا',
+      few: '$days أيام',
+      two: 'يومين',
+      one: 'يوم واحد',
+    );
+    return 'مستحق خلال $_temp0 تقريبًا (متبقٍ $km كم)';
+  }
+
+  @override
+  String reminderKmLeft(String km) {
+    return 'متبقٍ $km كم';
+  }
+
+  @override
+  String reminderDueInDaysTime(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يومًا',
+      few: '$days أيام',
+      two: 'يومين',
+      one: 'يوم واحد',
+    );
+    return 'مستحق خلال $_temp0 (حد المدة)';
+  }
+
+  @override
+  String reminderDueNowKm(String km) {
+    return 'مستحق الآن (تجاوز $km كم)';
+  }
+
+  @override
+  String get reminderDueNowTime => 'مستحق الآن (انتهت المدة)';
+
+  @override
+  String get homeLoadFailed => 'تعذّر تحميل كل البيانات. تحقّق من الاتصال.';
 }

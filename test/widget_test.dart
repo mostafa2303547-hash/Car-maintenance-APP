@@ -8,6 +8,7 @@ import 'package:car_maintenance/core/services/auth_service.dart';
 import 'package:car_maintenance/core/services/notification_permission.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/core/widgets/category_icon.dart';
+import 'package:car_maintenance/features/home/controllers/reminder_source.dart';
 import 'package:car_maintenance/features/settings/views/widget_gallery_view.dart';
 import 'package:car_maintenance/l10n/app_localizations.dart';
 import 'package:car_maintenance/main.dart';
@@ -34,6 +35,7 @@ void main() {
       Provider<NotificationPermission>.value(
         value: FakeNotificationPermission(),
       ),
+      Provider<ReminderSource>.value(value: const PendingReminderSource()),
       ChangeNotifierProvider(
         create: (_) =>
             SelectedCarController(auth, repositories.car, repositories.user),

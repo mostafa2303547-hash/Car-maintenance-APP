@@ -554,5 +554,128 @@
   "saveButton": "Save",
   "@saveButton": {
     "description": "Button in a small edit dialog."
+  },
+
+  "weeklyKmLine": "{km} km a week",
+  "@weeklyKmLine": {
+    "description": "Home: the selected car's km per week, under its name.",
+    "placeholders": {
+      "km": {
+        "type": "String",
+        "example": "400"
+      }
+    }
+  },
+  "odometerCaption": "ODOMETER",
+  "@odometerCaption": {
+    "description": "Home: small caption on the odometer card."
+  },
+  "updatedToday": "Updated today",
+  "@updatedToday": {
+    "description": "Home: the last odometer reading was today."
+  },
+  "updatedYesterday": "Updated yesterday",
+  "@updatedYesterday": {
+    "description": "Home: the last odometer reading was yesterday."
+  },
+  "updatedOn": "Updated {date}",
+  "@updatedOn": {
+    "description": "Home: date of the last odometer reading.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Dec 4, 2026"
+      }
+    }
+  },
+  "scanOdometer": "Scan odometer",
+  "@scanOdometer": {
+    "description": "Home: button that opens the odometer camera."
+  },
+  "scanComingSoon": "Scanning isn't ready yet.",
+  "@scanComingSoon": {
+    "description": "Home: toast while the scan screen is not built yet."
+  },
+  "upcomingTitle": "Upcoming",
+  "@upcomingTitle": {
+    "description": "Home: card with the most urgent part reminders."
+  },
+  "noRemindersTitle": "No reminders yet",
+  "@noRemindersTitle": {
+    "description": "Home: the car has no parts to remind about."
+  },
+  "noRemindersMessage": "Add the parts you track in Maintenance.",
+  "@noRemindersMessage": {
+    "description": "Home: how to get reminders."
+  },
+  "lastRepairTitle": "Last repair",
+  "@lastRepairTitle": {
+    "description": "Home: card with the car's newest repair."
+  },
+  "repairDateKm": "{date} · {km} km",
+  "@repairDateKm": {
+    "description": "Home: a repair's date and odometer.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Nov 12, 2026"
+      },
+      "km": {
+        "type": "String",
+        "example": "51,900"
+      }
+    }
+  },
+  "reminderDueInDaysKm": "Due in about {days, plural, =1{1 day} other{{days} days}} ({km} km left)",
+  "@reminderDueInDaysKm": {
+    "description": "Reminder text when the km limit comes first.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "53"
+      },
+      "km": {
+        "type": "String",
+        "example": "3,000"
+      }
+    }
+  },
+  "reminderKmLeft": "{km} km left",
+  "@reminderKmLeft": {
+    "description": "Reminder text when the km limit comes first and km per week is not set.",
+    "placeholders": {
+      "km": {
+        "type": "String",
+        "example": "3,000"
+      }
+    }
+  },
+  "reminderDueInDaysTime": "Due in {days, plural, =1{1 day} other{{days} days}} (time limit)",
+  "@reminderDueInDaysTime": {
+    "description": "Reminder text when the time limit comes first.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "reminderDueNowKm": "Due now ({km} km over)",
+  "@reminderDueNowKm": {
+    "description": "Reminder text when the km limit has passed.",
+    "placeholders": {
+      "km": {
+        "type": "String",
+        "example": "200"
+      }
+    }
+  },
+  "reminderDueNowTime": "Due now (time limit passed)",
+  "@reminderDueNowTime": {
+    "description": "Reminder text when the time limit has passed."
+  },
+  "homeLoadFailed": "Couldn't load everything. Check your connection.",
+  "@homeLoadFailed": {
+    "description": "Home: a stream failed."
   }
 }
