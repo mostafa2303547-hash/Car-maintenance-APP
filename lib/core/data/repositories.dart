@@ -1,0 +1,21 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+import 'car_repository.dart';
+import 'firestore_store.dart';
+import 'user_repository.dart';
+
+/// Builds a signed-in user's repositories. Provided in main.dart, so
+/// controllers that only learn the uid at run time (sign up, splash) can
+/// take `repositories.user` or `repositories.car` as a factory.
+class Repositories {
+  Repositories(this._firestore);
+
+  final FirebaseFirestore _firestore;
+
+  FirestoreStore _store(String uid) =>
+      FirestoreStore(firestore: _firestore, uid: uid);
+
+  UserRepository user(String uid) => UserRepository(_store(uid));
+
+  CarRepository car(String uid) => CarRepository(_store(uid));
+}
