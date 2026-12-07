@@ -162,7 +162,7 @@ class AuthSubmitButton extends StatelessWidget {
         child: isLoading
             ? const SizedBox.square(
                 dimension: AppSize.iconSmall,
-                child: CircularProgressIndicator(strokeWidth: 2),
+                child: CircularProgressIndicator.adaptive(strokeWidth: 2),
               )
             : Text(label),
       ),

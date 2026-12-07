@@ -90,6 +90,14 @@ void main() {
     expect(notified, 1);
   });
 
+  test('an auth stream that ends without a state goes to Login', () async {
+    final controller = controllerWith();
+    final done = controller.start();
+    await auth.close();
+    await done;
+    expect(controller.route, SplashRoute.login);
+  });
+
   test('start runs only once', () async {
     final controller = controllerWith();
     final first = controller.start();

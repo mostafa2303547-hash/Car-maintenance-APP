@@ -44,7 +44,13 @@ class SplashController extends ChangeNotifier {
   }
 
   Future<SplashRoute> _decide() async {
-    final uid = await _authService.authStateChanges().first;
+    final String? uid;
+    try {
+      uid = await _authService.authStateChanges().first;
+    } catch (_) {
+      // No sign-in state could be read: ask the user to log in.
+      return SplashRoute.login;
+    }
     if (uid == null) return SplashRoute.login;
     try {
       // Comes from the phone's copy first, so this works offline.

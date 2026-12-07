@@ -86,7 +86,7 @@ class _SplashBodyState extends State<_SplashBody> {
                 const SizedBox(height: AppSpace.s8),
                 const SizedBox.square(
                   dimension: AppSize.icon,
-                  child: CircularProgressIndicator(strokeWidth: 2),
+                  child: CircularProgressIndicator.adaptive(strokeWidth: 2),
                 ),
               ],
             ),
