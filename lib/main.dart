@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/controllers/auth_controller.dart';
 import 'core/controllers/language_controller.dart';
+import 'core/controllers/selected_car_controller.dart';
 import 'core/controllers/theme_controller.dart';
 import 'core/data/repositories.dart';
 import 'core/routes/app_routes.dart';
@@ -40,6 +41,16 @@ Future<void> main() async {
         Provider(create: (_) => Repositories(FirebaseFirestore.instance)),
         ChangeNotifierProvider(
           create: (context) => AuthController(context.read<AuthService>()),
+        ),
+        ChangeNotifierProvider(
+          create: (context) {
+            final repositories = context.read<Repositories>();
+            return SelectedCarController(
+              context.read<AuthService>(),
+              repositories.car,
+              repositories.user,
+            );
+          },
         ),
         ChangeNotifierProvider(
           create: (_) =>
