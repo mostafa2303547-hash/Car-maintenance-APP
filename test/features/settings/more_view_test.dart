@@ -1,6 +1,7 @@
 import 'package:car_maintenance/core/controllers/theme_controller.dart';
 import 'package:car_maintenance/core/services/notification_permission.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
+import 'package:car_maintenance/core/widgets/brand_wordmark.dart';
 import 'package:car_maintenance/features/settings/views/more_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -134,5 +135,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(app.auth.calls, contains('signOut'));
     expect(find.text('Welcome back'), findsOneWidget);
+  });
+
+  testWidgets('About shows the 3addad app icon in the row and the dialog', (
+    tester,
+  ) async {
+    await pumpMore(tester);
+    bool isAppIcon(Widget w) =>
+        w is Image &&
+        w.image is AssetImage &&
+        (w.image as AssetImage).assetName == BrandAssets.appIcon;
+    await tester.ensureVisible(find.text('About 3addad'));
+    expect(find.byWidgetPredicate(isAppIcon), findsOneWidget);
+    await tester.tap(find.text('About 3addad'));
+    await tester.pumpAndSettle();
+    expect(find.byWidgetPredicate(isAppIcon), findsNWidgets(2));
   });
 }

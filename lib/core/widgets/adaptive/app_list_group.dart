@@ -134,6 +134,35 @@ class AppListRow extends StatelessWidget {
   }
 }
 
+/// The app icon in a row's tile spot, rounded like an app icon and the
+/// same size as [AppIconTile]. Decorative: the row's title says what it is.
+class AppIconImageTile extends StatelessWidget {
+  const AppIconImageTile(
+    this.asset, {
+    super.key,
+    this.small = false,
+    this.size,
+  });
+
+  final String asset;
+  final bool small;
+
+  /// Overrides the tile size, e.g. a larger icon in a dialog.
+  final double? size;
+
+  @override
+  Widget build(BuildContext context) {
+    final side = size ?? (small ? 32.0 : AppSize.iconTile);
+    // An app icon's corners are about 22% of its side.
+    return ExcludeSemantics(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(side * 0.225),
+        child: Image.asset(asset, width: side, height: side, fit: BoxFit.cover),
+      ),
+    );
+  }
+}
+
 /// The rounded tile behind a row's icon: `brandSoft` with a `brandText`
 /// icon. Smaller (32) in iOS lists.
 class AppIconTile extends StatelessWidget {

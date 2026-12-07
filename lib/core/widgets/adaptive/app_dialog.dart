@@ -26,9 +26,12 @@ class _AdaptiveAlert extends StatelessWidget {
     required this.title,
     this.message,
     this.content,
+    this.icon,
     required this.actions,
   });
 
+  /// Shown above the title, such as the app icon in About.
+  final Widget? icon;
   final String title;
   final String? message;
   final Widget? content;
@@ -42,6 +45,7 @@ class _AdaptiveAlert extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     if (!context.isCupertino) {
       return AlertDialog(
+        icon: icon,
         backgroundColor: c.surfaceHigh,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.xxl),
@@ -84,6 +88,10 @@ class _AdaptiveAlert extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  if (icon != null) ...[
+                    Center(child: icon),
+                    const SizedBox(height: AppSpace.s4),
+                  ],
                   Semantics(
                     header: true,
                     child: Text(
@@ -176,11 +184,13 @@ Future<void> showAppMessageDialog(
   BuildContext context, {
   required String title,
   required String message,
+  Widget? icon,
 }) {
   return showDialog<void>(
     context: context,
     barrierColor: context.colors.scrim,
     builder: (dialogContext) => _AdaptiveAlert(
+      icon: icon,
       title: title,
       message: message,
       actions: [

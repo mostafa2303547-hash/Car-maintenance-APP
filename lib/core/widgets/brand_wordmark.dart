@@ -9,6 +9,10 @@ abstract final class BrandAssets {
   static const splashThree = 'assets/brand/splash-3.png';
   static const splashAddadDark = 'assets/brand/splash-addad-dark.png';
   static const splashAddadLight = 'assets/brand/splash-addad-light.png';
+
+  /// The 3addad app icon, for About. The launcher icon is set separately
+  /// (assets/icon/).
+  static const appIcon = 'assets/brand/app-icon.png';
 }
 
 /// The full "3addad" wordmark in the current theme's version. It is a logo,

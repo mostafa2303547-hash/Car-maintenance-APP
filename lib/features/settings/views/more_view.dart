@@ -14,6 +14,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/adaptive/adaptive.dart';
+import '../../../core/widgets/brand_wordmark.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../cars/widgets/car_messages.dart';
 import '../app_info.dart';
@@ -282,10 +283,11 @@ class _MoreBodyState extends State<_MoreBody> {
             AppListGroup(
               children: [
                 AppListRow(
-                  leading: tile(Icons.info_rounded),
+                  leading: AppIconImageTile(BrandAssets.appIcon, small: ios),
                   title: l10n.aboutTitle,
                   onTap: () => showAppMessageDialog(
                     context,
+                    icon: const AppIconImageTile(BrandAssets.appIcon, size: 64),
                     title: l10n.aboutTitle,
                     message: l10n.aboutMessage(kAppVersion),
                   ),
