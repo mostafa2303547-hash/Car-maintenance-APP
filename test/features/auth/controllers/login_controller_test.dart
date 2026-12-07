@@ -76,4 +76,26 @@ void main() {
     expect(await first, isTrue);
     expect(auth.calls, ['signIn']);
   });
+
+  test(
+    'leaving a field checks it, but an untouched empty field stays quiet',
+    () {
+      var notified = 0;
+      controller.addListener(() => notified++);
+      controller.checkEmail('');
+      controller.checkPassword('');
+      expect(controller.emailError, isNull);
+      expect(controller.passwordError, isNull);
+      expect(notified, 0);
+
+      controller.checkEmail('a@');
+      expect(controller.emailError, errorEmailInvalid);
+      controller.checkEmail('a@b.com');
+      expect(controller.emailError, isNull);
+      // Login accepts any non-empty password (old accounts may be shorter).
+      controller.checkPassword('123');
+      expect(controller.passwordError, isNull);
+      expect(notified, 2);
+    },
+  );
 }

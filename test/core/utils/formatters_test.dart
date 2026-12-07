@@ -22,4 +22,12 @@ void main() {
     expect(formatEgp(250, 'en'), '250 EGP');
     expect(formatEgp(250, 'ar'), '250 ج.م.');
   });
+
+  test('countdowns are m:ss', () {
+    expect(formatCountdown(60), '1:00');
+    expect(formatCountdown(42), '0:42');
+    expect(formatCountdown(5), '0:05');
+    expect(formatCountdown(0), '0:00');
+    expect(formatCountdown(-3), '0:00');
+  });
 }

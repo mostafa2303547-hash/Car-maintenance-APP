@@ -22,9 +22,10 @@ void main() {
   });
 
   group('validatePassword', () {
-    test('needs at least 6 characters', () {
-      expect(validatePassword('12345'), errorPasswordShort);
-      expect(validatePassword('123456'), isNull);
+    test('needs at least 8 characters', () {
+      expect(kMinPasswordLength, 8);
+      expect(validatePassword('1234567'), errorPasswordShort);
+      expect(validatePassword('12345678'), isNull);
     });
 
     test('is required', () {

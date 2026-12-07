@@ -16,7 +16,7 @@ void main() {
   late SignUpController controller;
 
   setUp(() {
-    auth = FakeAuthService(users: {'taken@b.com': 'secret1'});
+    auth = FakeAuthService(users: {'taken@b.com': 'secret12'});
     users = FakeUserRepository();
     repositoryUids = [];
     controller = SignUpController(auth, (uid) {
@@ -30,7 +30,7 @@ void main() {
   Future<bool> submit({
     String name = 'Eyad',
     String email = 'new@b.com',
-    String password = 'secret1',
+    String password = 'secret12',
     String? confirm,
     String languageCode = 'ar',
   }) {
@@ -96,5 +96,27 @@ void main() {
     expect(await first, isTrue);
     expect(auth.calls, ['signUp']);
     expect(users.savedUsers, hasLength(1));
+  });
+
+  test('a 7-character password is too short', () async {
+    expect(await submit(password: 'secret1'), isFalse);
+    expect(controller.passwordError, errorPasswordShort);
+    expect(auth.calls, isEmpty);
+  });
+
+  test('leaving fields checks them one by one', () {
+    controller.checkName('');
+    expect(controller.nameError, isNull);
+    controller.checkEmail('bad');
+    expect(controller.emailError, errorEmailInvalid);
+    controller.checkPassword('short', '');
+    expect(controller.passwordError, errorPasswordShort);
+    expect(controller.confirmError, isNull);
+    controller.checkConfirm('short', 'other');
+    expect(controller.confirmError, errorPasswordsDontMatch);
+    // Fixing the password to match clears the confirm error too.
+    controller.checkPassword('other123', 'other123');
+    expect(controller.passwordError, isNull);
+    expect(controller.confirmError, isNull);
   });
 }

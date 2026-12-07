@@ -36,6 +36,53 @@ class SignUpController extends ChangeNotifier {
   String? get passwordError => _passwordError;
   String? get confirmError => _confirmError;
 
+  /// Field checks when the user leaves a field.
+  void checkName(String name) {
+    _update(
+      () => _nameError = errorOnLeave(name, _nameError, validateName(name)),
+    );
+  }
+
+  void checkEmail(String email) {
+    _update(
+      () =>
+          _emailError = errorOnLeave(email, _emailError, validateEmail(email)),
+    );
+  }
+
+  /// Also rechecks Confirm password once it has been filled in, so a fixed
+  /// mismatch clears.
+  void checkPassword(String password, String confirm) {
+    _update(() {
+      _passwordError = errorOnLeave(
+        password,
+        _passwordError,
+        validatePassword(password),
+      );
+      if (confirm.isNotEmpty) {
+        _confirmError = validateConfirmPassword(password, confirm);
+      }
+    });
+  }
+
+  void checkConfirm(String password, String confirm) {
+    _update(
+      () => _confirmError = errorOnLeave(
+        confirm,
+        _confirmError,
+        validateConfirmPassword(password, confirm),
+      ),
+    );
+  }
+
+  void _update(void Function() change) {
+    final before = (_nameError, _emailError, _passwordError, _confirmError);
+    change();
+    if (before != (_nameError, _emailError, _passwordError, _confirmError)) {
+      notifyListeners();
+    }
+  }
+
   /// [languageCode] is the app's current language, saved on the profile.
   /// Returns true when the account was created. Does nothing while a sign
   /// up is running.

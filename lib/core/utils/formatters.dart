@@ -28,3 +28,12 @@ String formatEgp(double amount, String languageCode) {
   ).format(amount);
   return '$number ${_egpSymbols[languageCode] ?? _egpSymbols['en']}';
 }
+
+/// A short countdown, minutes and two-digit seconds: `0:42`, `1:05`.
+/// Western digits in both languages.
+String formatCountdown(int seconds) {
+  final safe = seconds < 0 ? 0 : seconds;
+  final minutes = safe ~/ 60;
+  final rest = (safe % 60).toString().padLeft(2, '0');
+  return '$minutes:$rest';
+}
