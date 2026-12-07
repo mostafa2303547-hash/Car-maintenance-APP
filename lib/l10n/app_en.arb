@@ -241,6 +241,10 @@
   "@fieldEmail": {
     "description": "Text field label."
   },
+  "emailHint": "name@example.com",
+  "@emailHint": {
+    "description": "Hint inside the empty Email field. Keep it as an example address."
+  },
   "fieldPassword": "Password",
   "@fieldPassword": {
     "description": "Text field label."

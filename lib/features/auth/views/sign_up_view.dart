@@ -104,6 +104,7 @@ class _SignUpFormState extends State<_SignUpForm> {
                 controller: _email,
                 focusNode: _emailFocus,
                 label: l10n.fieldEmail,
+                hintText: l10n.emailHint,
                 errorText: l10n.fieldError(controller.emailError),
                 keyboardType: TextInputType.emailAddress,
                 autocorrect: false,

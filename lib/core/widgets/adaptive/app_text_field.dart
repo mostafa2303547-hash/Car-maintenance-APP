@@ -130,6 +130,8 @@ class _AppTextFieldState extends State<AppTextField> {
 
     final decoration = InputDecoration(
       labelText: ios ? null : widget.label,
+      // Android: the label always sits on the border, the hint inside.
+      floatingLabelBehavior: ios ? null : FloatingLabelBehavior.always,
       hintText: widget.hintText,
       helperText: widget.helperText,
       errorText: widget.errorText,

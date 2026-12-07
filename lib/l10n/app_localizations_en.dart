@@ -190,6 +190,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldEmail => 'Email';
 
   @override
+  String get emailHint => 'name@example.com';
+
+  @override
   String get fieldPassword => 'Password';
 
   @override

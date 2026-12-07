@@ -64,6 +64,7 @@
   "loginSubtitle": "سجّل الدخول لمتابعة صيانة سيارتك.",
   "fieldName": "اسم المستخدم",
   "fieldEmail": "البريد الإلكتروني",
+  "emailHint": "name@example.com",
   "fieldPassword": "كلمة المرور",
   "fieldConfirmPassword": "تأكيد كلمة المرور",
   "passwordHelper": "{count} أحرف على الأقل.",

@@ -189,6 +189,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fieldEmail => 'البريد الإلكتروني';
 
   @override
+  String get emailHint => 'name@example.com';
+
+  @override
   String get fieldPassword => 'كلمة المرور';
 
   @override

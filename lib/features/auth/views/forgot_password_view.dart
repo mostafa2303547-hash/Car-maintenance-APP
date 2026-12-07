@@ -83,6 +83,7 @@ class _ForgotPasswordFormState extends State<_ForgotPasswordForm> {
         AppTextField(
           controller: _email,
           label: l10n.fieldEmail,
+          hintText: l10n.emailHint,
           errorText: l10n.fieldError(controller.emailError),
           keyboardType: TextInputType.emailAddress,
           autocorrect: false,

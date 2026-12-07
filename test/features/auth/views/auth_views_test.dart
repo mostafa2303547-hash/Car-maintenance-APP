@@ -367,4 +367,35 @@ void main() {
     expect(find.text('Use at least 8 characters.'), findsOneWidget);
     expect(auth.calls, isEmpty);
   });
+
+  for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+    for (final language in ['en', 'ar']) {
+      testWidgets(
+        'Forgot password? lines up with the fields (${platform.name}, $language)',
+        (tester) async {
+          await pumpAuth(tester, language: language, platform: platform);
+          final field = tester.getRect(find.byType(TextField).first);
+          final link = tester.getRect(find.byType(AppTextButton).first);
+          // Android puts it on the start side, iOS on the end side.
+          final onLeft =
+              (platform == TargetPlatform.android) == (language == 'en');
+          onLeft
+              ? expect(link.left, field.left)
+              : expect(link.right, field.right);
+        },
+      );
+    }
+  }
+
+  testWidgets('Android fields keep the label on the border with a hint', (
+    tester,
+  ) async {
+    await pumpAuth(tester);
+    final email = tester.widget<TextField>(find.byType(TextField).first);
+    expect(
+      email.decoration!.floatingLabelBehavior,
+      FloatingLabelBehavior.always,
+    );
+    expect(find.text('name@example.com'), findsOneWidget);
+  });
 }

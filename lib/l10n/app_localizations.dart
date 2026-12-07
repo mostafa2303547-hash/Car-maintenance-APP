@@ -440,6 +440,12 @@ abstract class AppLocalizations {
   /// **'Email'**
   String get fieldEmail;
 
+  /// Hint inside the empty Email field. Keep it as an example address.
+  ///
+  /// In en, this message translates to:
+  /// **'name@example.com'**
+  String get emailHint;
+
   /// Text field label.
   ///
   /// In en, this message translates to:

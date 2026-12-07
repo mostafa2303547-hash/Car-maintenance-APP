@@ -89,6 +89,7 @@ class _LoginFormState extends State<_LoginForm> {
               AppTextField(
                 controller: _email,
                 label: l10n.fieldEmail,
+                hintText: l10n.emailHint,
                 errorText: l10n.fieldError(controller.emailError),
                 keyboardType: TextInputType.emailAddress,
                 autocorrect: false,
@@ -117,6 +118,7 @@ class _LoginFormState extends State<_LoginForm> {
               ? AlignmentDirectional.centerEnd
               : AlignmentDirectional.centerStart,
           child: AppTextButton(
+            inline: true,
             label: l10n.forgotPasswordLink,
             onPressed: () => Navigator.pushNamed(
               context,

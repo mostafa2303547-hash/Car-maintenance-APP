@@ -116,10 +116,15 @@ class AppTextButton extends StatelessWidget {
     super.key,
     required this.label,
     required this.onPressed,
+    this.inline = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
+
+  /// No side padding, so the text lines up with the fields above it. The
+  /// tap target keeps its full height.
+  final bool inline;
 
   @override
   Widget build(BuildContext context) {
@@ -127,7 +132,8 @@ class AppTextButton extends StatelessWidget {
     final touch = ios ? AppSize.touchIos : AppSize.touch;
     return TextButton(
       style: TextButton.styleFrom(
-        minimumSize: Size(touch, touch),
+        minimumSize: Size(inline ? 0 : touch, touch),
+        padding: inline ? EdgeInsets.zero : null,
         textStyle: ios ? AppText.iosLink : null,
         shape: const StadiumBorder(),
       ),
