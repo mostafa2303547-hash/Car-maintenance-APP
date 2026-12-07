@@ -11,7 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// language: English).
 class LanguageController extends ChangeNotifier {
   LanguageController(this._prefs, {required String deviceLanguageCode})
-      : _languageCode = _initialLanguage(_prefs, deviceLanguageCode);
+    : _languageCode = _initialLanguage(_prefs, deviceLanguageCode);
 
   static const supportedLanguageCodes = ['en', 'ar'];
   static const _prefsKey = 'languageCode';

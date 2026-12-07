@@ -259,4 +259,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resendLink => 'Resend link';
+
+  @override
+  String get carFormAddTitle => 'Add car';
+
+  @override
+  String get carFormEditTitle => 'Edit car';
+
+  @override
+  String get carFormIntro =>
+      '3addad uses these to tell you when each part is due.';
+
+  @override
+  String get fieldCarName => 'Car name and model';
+
+  @override
+  String get fieldOdometer => 'Current odometer (km)';
+
+  @override
+  String get fieldWeeklyKm => 'Average km per week';
+
+  @override
+  String get weeklyKmHelper => 'Used to predict the date each part is due.';
+
+  @override
+  String get odometerReadOnlyHelper =>
+      'Changes only when you save a new reading.';
+
+  @override
+  String get saveCarButton => 'Save car';
+
+  @override
+  String get saveTooltip => 'Save';
+
+  @override
+  String get carSaved => 'Car saved';
+
+  @override
+  String get errorWholeKm => 'Enter a whole number of km.';
+
+  @override
+  String get errorOdometerRange => 'Enter 0 to 999,999 km.';
+
+  @override
+  String get errorWeeklyKmRange => 'Enter 0 to 5,000 km.';
+
+  @override
+  String get myCarsTitle => 'My cars';
+
+  @override
+  String kmValue(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get editCarTooltip => 'Edit car';
+
+  @override
+  String get deleteCarTooltip => 'Delete car';
+
+  @override
+  String deleteCarTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteCarMessage =>
+      'Its parts, readings and repairs are deleted too. This can\'t be undone.';
+
+  @override
+  String get deleteButton => 'Delete';
+
+  @override
+  String get carDeleted => 'Car deleted';
+
+  @override
+  String get carDeleteFailed => 'Couldn\'t delete the car. Try again.';
+
+  @override
+  String get switchCarTooltip => 'Switch car';
+
+  @override
+  String get manageCars => 'Edit cars';
+
+  @override
+  String get selectedCar => 'Selected';
 }

@@ -35,6 +35,7 @@ class AppTextField extends StatefulWidget {
     this.obscurable = false,
     this.autocorrect = true,
     this.textCapitalization = TextCapitalization.none,
+    this.readOnly = false,
   });
 
   final TextEditingController controller;
@@ -54,6 +55,9 @@ class AppTextField extends StatefulWidget {
   final bool obscurable;
   final bool autocorrect;
   final TextCapitalization textCapitalization;
+
+  /// Shown but not editable (muted text, no focus).
+  final bool readOnly;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -159,7 +163,10 @@ class _AppTextFieldState extends State<AppTextField> {
       enableSuggestions: !widget.obscurable,
       obscureText: widget.obscurable && _obscured,
       textCapitalization: widget.textCapitalization,
-      style: ios ? AppText.iosBody.copyWith(color: c.ink) : null,
+      readOnly: widget.readOnly,
+      canRequestFocus: !widget.readOnly,
+      style: (ios ? AppText.iosBody : Theme.of(context).textTheme.bodyLarge)
+          ?.copyWith(color: widget.readOnly ? c.inkMuted : c.ink),
       onEditingComplete: widget.nextFocus == null
           ? null
           : () => widget.nextFocus!.requestFocus(),

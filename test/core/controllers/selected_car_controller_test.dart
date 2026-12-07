@@ -72,9 +72,17 @@ void main() {
     controller.select('b');
     expect(controller.selectedCar?.id, 'b');
     expect(users.user!.selectedCarId, 'b');
-    // An unknown id is ignored.
-    controller.select('zzz');
-    expect(controller.selectedCar?.id, 'b');
+  });
+
+  test('a car that was just added is selected when it arrives', () async {
+    await signIn();
+    // The fake emits the new car at once; select it before the event lands.
+    final id = cars.addCar(car(''));
+    controller.select(id);
+    expect(users.user!.selectedCarId, id);
+    await pumpEventQueue();
+    expect(controller.selectedCar?.id, id);
+    expect(users.user!.selectedCarId, id);
   });
 
   test('deleting the selected car falls back to the first one', () async {

@@ -42,6 +42,7 @@ class SelectedCarController extends ChangeNotifier {
   List<Car> _cars = const [];
   String? _selectedId;
   String? _savedId;
+  String? _pendingId;
   bool _carsLoaded = false;
   bool _userLoaded = false;
   Object? _error;
@@ -66,10 +67,16 @@ class SelectedCarController extends ChangeNotifier {
   /// Why the cars could not be read, if they could not.
   Object? get error => _error;
 
-  /// Shows [carId] on every screen and saves the choice.
+  /// Shows [carId] on every screen and saves the choice. A car that was
+  /// just added and has not arrived in [cars] yet is selected as soon as it
+  /// does.
   void select(String carId) {
-    if (!_cars.any((car) => car.id == carId)) return;
-    _selectedId = carId;
+    if (_cars.any((car) => car.id == carId)) {
+      _selectedId = carId;
+      _pendingId = null;
+    } else {
+      _pendingId = carId;
+    }
     _save(carId);
     notifyListeners();
   }
@@ -82,6 +89,7 @@ class SelectedCarController extends ChangeNotifier {
     _cars = const [];
     _selectedId = null;
     _savedId = null;
+    _pendingId = null;
     _carsLoaded = false;
     _userLoaded = false;
     _error = null;
@@ -122,6 +130,10 @@ class SelectedCarController extends ChangeNotifier {
 
   void _resolve() {
     bool exists(String? id) => id != null && _cars.any((car) => car.id == id);
+    if (exists(_pendingId)) {
+      _savedId = _pendingId;
+      _pendingId = null;
+    }
     final next = exists(_savedId)
         ? _savedId
         : exists(_selectedId)
@@ -130,7 +142,9 @@ class SelectedCarController extends ChangeNotifier {
     _selectedId = next;
     // Save only once both have loaded, so a slow user document does not
     // overwrite the saved choice with the first car.
-    if (_carsLoaded && _userLoaded && next != _savedId) _save(next);
+    if (_carsLoaded && _userLoaded && _pendingId == null && next != _savedId) {
+      _save(next);
+    }
     notifyListeners();
   }
 

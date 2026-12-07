@@ -571,6 +571,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resend link'**
   String get resendLink;
+
+  /// Car form title when adding a car.
+  ///
+  /// In en, this message translates to:
+  /// **'Add car'**
+  String get carFormAddTitle;
+
+  /// Car form title when editing a car.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit car'**
+  String get carFormEditTitle;
+
+  /// Car form, under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'3addad uses these to tell you when each part is due.'**
+  String get carFormIntro;
+
+  /// Text field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Car name and model'**
+  String get fieldCarName;
+
+  /// Text field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Current odometer (km)'**
+  String get fieldOdometer;
+
+  /// Text field label. Optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Average km per week'**
+  String get fieldWeeklyKm;
+
+  /// Helper under Average km per week.
+  ///
+  /// In en, this message translates to:
+  /// **'Used to predict the date each part is due.'**
+  String get weeklyKmHelper;
+
+  /// Helper under the read-only odometer when editing a car.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes only when you save a new reading.'**
+  String get odometerReadOnlyHelper;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save car'**
+  String get saveCarButton;
+
+  /// Tooltip of the iOS check button in a form's top bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveTooltip;
+
+  /// Toast after saving a car.
+  ///
+  /// In en, this message translates to:
+  /// **'Car saved'**
+  String get carSaved;
+
+  /// Form field error.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of km.'**
+  String get errorWholeKm;
+
+  /// Form field error on the odometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 0 to 999,999 km.'**
+  String get errorOdometerRange;
+
+  /// Form field error on Average km per week.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 0 to 5,000 km.'**
+  String get errorWeeklyKmRange;
+
+  /// Car list and car switcher title.
+  ///
+  /// In en, this message translates to:
+  /// **'My cars'**
+  String get myCarsTitle;
+
+  /// A distance. km is already formatted, for example 52,340.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String kmValue(String km);
+
+  /// Tooltip of the edit button on a car row.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit car'**
+  String get editCarTooltip;
+
+  /// Tooltip of the delete button on a car row.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete car'**
+  String get deleteCarTooltip;
+
+  /// Confirm dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteCarTitle(String name);
+
+  /// Confirm dialog body when deleting a car.
+  ///
+  /// In en, this message translates to:
+  /// **'Its parts, readings and repairs are deleted too. This can\'t be undone.'**
+  String get deleteCarMessage;
+
+  /// Destructive button in a confirm dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteButton;
+
+  /// Toast after deleting a car.
+  ///
+  /// In en, this message translates to:
+  /// **'Car deleted'**
+  String get carDeleted;
+
+  /// Error after a failed delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete the car. Try again.'**
+  String get carDeleteFailed;
+
+  /// Tooltip of the car switcher button.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch car'**
+  String get switchCarTooltip;
+
+  /// Car switcher: opens My cars to edit or delete cars.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit cars'**
+  String get manageCars;
+
+  /// Screen reader label of the check on the selected car.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get selectedCar;
 }
 
 class _AppLocalizationsDelegate

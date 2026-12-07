@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import 'car_repository.dart';
 import 'firestore_store.dart';
+import 'repair_repository.dart';
 import 'user_repository.dart';
 
 /// Builds a signed-in user's repositories. Provided in main.dart, so
@@ -18,4 +19,6 @@ class Repositories {
   UserRepository user(String uid) => UserRepository(_store(uid));
 
   CarRepository car(String uid) => CarRepository(_store(uid));
+
+  RepairRepository repair(String uid) => RepairRepository(_store(uid));
 }

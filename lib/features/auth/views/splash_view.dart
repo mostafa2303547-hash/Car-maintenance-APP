@@ -9,6 +9,7 @@ import '../../../core/services/auth_service.dart';
 import '../../../core/widgets/adaptive/adaptive.dart';
 import '../../../core/widgets/brand_wordmark.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../cars/views/car_form_view.dart';
 import '../controllers/splash_controller.dart';
 
 /// The first screen: the 3addad logo while the sign-in state and the cars
@@ -170,10 +171,15 @@ class _SplashBodyState extends State<_SplashBody>
   void _goTo(SplashRoute route) {
     final name = switch (route) {
       SplashRoute.login => AppRoutes.login,
-      // TODO(2.3): go to the car form ("Add your first car") once it exists.
-      SplashRoute.addFirstCar => AppRoutes.main,
+      SplashRoute.addFirstCar => AppRoutes.carForm,
       SplashRoute.home => AppRoutes.main,
     };
-    Navigator.pushReplacementNamed(context, name);
+    Navigator.pushReplacementNamed(
+      context,
+      name,
+      arguments: route == SplashRoute.addFirstCar
+          ? const CarFormArgs(firstCar: true)
+          : null,
+    );
   }
 }

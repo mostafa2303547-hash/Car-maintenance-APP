@@ -340,5 +340,122 @@
   "resendLink": "Resend link",
   "@resendLink": {
     "description": "Button: sends the reset link again."
+  },
+
+  "carFormAddTitle": "Add car",
+  "@carFormAddTitle": {
+    "description": "Car form title when adding a car."
+  },
+  "carFormEditTitle": "Edit car",
+  "@carFormEditTitle": {
+    "description": "Car form title when editing a car."
+  },
+  "carFormIntro": "3addad uses these to tell you when each part is due.",
+  "@carFormIntro": {
+    "description": "Car form, under the title."
+  },
+  "fieldCarName": "Car name and model",
+  "@fieldCarName": {
+    "description": "Text field label."
+  },
+  "fieldOdometer": "Current odometer (km)",
+  "@fieldOdometer": {
+    "description": "Text field label."
+  },
+  "fieldWeeklyKm": "Average km per week",
+  "@fieldWeeklyKm": {
+    "description": "Text field label. Optional."
+  },
+  "weeklyKmHelper": "Used to predict the date each part is due.",
+  "@weeklyKmHelper": {
+    "description": "Helper under Average km per week."
+  },
+  "odometerReadOnlyHelper": "Changes only when you save a new reading.",
+  "@odometerReadOnlyHelper": {
+    "description": "Helper under the read-only odometer when editing a car."
+  },
+  "saveCarButton": "Save car",
+  "@saveCarButton": {
+    "description": "Button."
+  },
+  "saveTooltip": "Save",
+  "@saveTooltip": {
+    "description": "Tooltip of the iOS check button in a form's top bar."
+  },
+  "carSaved": "Car saved",
+  "@carSaved": {
+    "description": "Toast after saving a car."
+  },
+  "errorWholeKm": "Enter a whole number of km.",
+  "@errorWholeKm": {
+    "description": "Form field error."
+  },
+  "errorOdometerRange": "Enter 0 to 999,999 km.",
+  "@errorOdometerRange": {
+    "description": "Form field error on the odometer."
+  },
+  "errorWeeklyKmRange": "Enter 0 to 5,000 km.",
+  "@errorWeeklyKmRange": {
+    "description": "Form field error on Average km per week."
+  },
+  "myCarsTitle": "My cars",
+  "@myCarsTitle": {
+    "description": "Car list and car switcher title."
+  },
+  "kmValue": "{km} km",
+  "@kmValue": {
+    "description": "A distance. km is already formatted, for example 52,340.",
+    "placeholders": {
+      "km": {
+        "type": "String",
+        "example": "52,340"
+      }
+    }
+  },
+  "editCarTooltip": "Edit car",
+  "@editCarTooltip": {
+    "description": "Tooltip of the edit button on a car row."
+  },
+  "deleteCarTooltip": "Delete car",
+  "@deleteCarTooltip": {
+    "description": "Tooltip of the delete button on a car row."
+  },
+  "deleteCarTitle": "Delete {name}?",
+  "@deleteCarTitle": {
+    "description": "Confirm dialog title.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Toyota Corolla"
+      }
+    }
+  },
+  "deleteCarMessage": "Its parts, readings and repairs are deleted too. This can't be undone.",
+  "@deleteCarMessage": {
+    "description": "Confirm dialog body when deleting a car."
+  },
+  "deleteButton": "Delete",
+  "@deleteButton": {
+    "description": "Destructive button in a confirm dialog."
+  },
+  "carDeleted": "Car deleted",
+  "@carDeleted": {
+    "description": "Toast after deleting a car."
+  },
+  "carDeleteFailed": "Couldn't delete the car. Try again.",
+  "@carDeleteFailed": {
+    "description": "Error after a failed delete."
+  },
+  "switchCarTooltip": "Switch car",
+  "@switchCarTooltip": {
+    "description": "Tooltip of the car switcher button."
+  },
+  "manageCars": "Edit cars",
+  "@manageCars": {
+    "description": "Car switcher: opens My cars to edit or delete cars."
+  },
+  "selectedCar": "Selected",
+  "@selectedCar": {
+    "description": "Screen reader label of the check on the selected car."
   }
 }

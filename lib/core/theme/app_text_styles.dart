@@ -86,6 +86,14 @@ abstract final class AppText {
     fontWeight: FontWeight.w700,
   );
 
+  /// iOS 26: centred title in a glass top bar and sheet titles.
+  static const iosInlineTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 17,
+    height: 24 / 17,
+    fontWeight: FontWeight.w600,
+  );
+
   /// iOS 26: list rows, field input and the subtitle under a large title.
   static const iosBody = TextStyle(
     fontFamily: fontFamily,

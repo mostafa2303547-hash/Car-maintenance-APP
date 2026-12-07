@@ -54,8 +54,7 @@ void main() {
 
   test('the choice is remembered after a restart', () async {
     final prefs = await prefsWith({});
-    await LanguageController(prefs, deviceLanguageCode: 'en')
-        .setLanguage('ar');
+    await LanguageController(prefs, deviceLanguageCode: 'en').setLanguage('ar');
 
     // A new controller with the same storage acts like reopening the app.
     final afterRestart = LanguageController(prefs, deviceLanguageCode: 'en');

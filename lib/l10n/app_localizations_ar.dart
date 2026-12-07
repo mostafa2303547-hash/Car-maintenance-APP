@@ -259,4 +259,87 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get resendLink => 'إعادة إرسال الرابط';
+
+  @override
+  String get carFormAddTitle => 'إضافة سيارة';
+
+  @override
+  String get carFormEditTitle => 'تعديل السيارة';
+
+  @override
+  String get carFormIntro => 'يستخدم عدّاد هذه البيانات ليخبرك بموعد كل قطعة.';
+
+  @override
+  String get fieldCarName => 'اسم السيارة وطرازها';
+
+  @override
+  String get fieldOdometer => 'قراءة العداد الحالية (كم)';
+
+  @override
+  String get fieldWeeklyKm => 'متوسط الكيلومترات في الأسبوع';
+
+  @override
+  String get weeklyKmHelper => 'يُستخدم لتوقّع موعد كل قطعة.';
+
+  @override
+  String get odometerReadOnlyHelper => 'يتغير فقط عند حفظ قراءة جديدة.';
+
+  @override
+  String get saveCarButton => 'حفظ السيارة';
+
+  @override
+  String get saveTooltip => 'حفظ';
+
+  @override
+  String get carSaved => 'تم حفظ السيارة';
+
+  @override
+  String get errorWholeKm => 'أدخل عددًا صحيحًا من الكيلومترات.';
+
+  @override
+  String get errorOdometerRange => 'أدخل من 0 إلى 999,999 كم.';
+
+  @override
+  String get errorWeeklyKmRange => 'أدخل من 0 إلى 5,000 كم.';
+
+  @override
+  String get myCarsTitle => 'سياراتي';
+
+  @override
+  String kmValue(String km) {
+    return '$km كم';
+  }
+
+  @override
+  String get editCarTooltip => 'تعديل السيارة';
+
+  @override
+  String get deleteCarTooltip => 'حذف السيارة';
+
+  @override
+  String deleteCarTitle(String name) {
+    return 'حذف $name؟';
+  }
+
+  @override
+  String get deleteCarMessage =>
+      'ستُحذف قطعها وقراءاتها وإصلاحاتها أيضًا. لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get deleteButton => 'حذف';
+
+  @override
+  String get carDeleted => 'تم حذف السيارة';
+
+  @override
+  String get carDeleteFailed => 'تعذّر حذف السيارة. حاول مرة أخرى.';
+
+  @override
+  String get switchCarTooltip => 'تبديل السيارة';
+
+  @override
+  String get manageCars => 'تعديل السيارات';
+
+  @override
+  String get selectedCar => 'محددة';
 }

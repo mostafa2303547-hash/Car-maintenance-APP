@@ -44,6 +44,9 @@ abstract final class AppRadius {
   /// Dialogs and iOS alerts (radius-2xl).
   static const double xxl = 28;
 
+  /// iOS 26 floating sheets, concentric with the phone corner (radius-3xl).
+  static const double xxxl = 36;
+
   /// Pills, and every main button on both platforms.
   static const double full = 999;
 }

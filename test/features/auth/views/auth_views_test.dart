@@ -1,8 +1,8 @@
 import 'package:car_maintenance/core/controllers/language_controller.dart';
+import 'package:car_maintenance/core/controllers/selected_car_controller.dart';
+import 'package:car_maintenance/core/models/car.dart';
 import 'package:car_maintenance/core/controllers/theme_controller.dart';
-import 'package:car_maintenance/core/data/car_repository.dart';
 import 'package:car_maintenance/core/data/repositories.dart';
-import 'package:car_maintenance/core/data/user_repository.dart';
 import 'package:car_maintenance/core/routes/app_routes.dart';
 import 'package:car_maintenance/core/services/auth_service.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
@@ -15,20 +15,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../fakes/fake_auth_service.dart';
-import '../../../fakes/fake_car_repository.dart';
-import '../../../fakes/fake_user_repository.dart';
-
-/// [Repositories] that hand out the in-memory fakes.
-class FakeRepositories implements Repositories {
-  final users = FakeUserRepository();
-  final cars = FakeCarRepository();
-
-  @override
-  UserRepository user(String uid) => users;
-
-  @override
-  CarRepository car(String uid) => cars;
-}
+import '../../../fakes/fake_repositories.dart';
 
 void main() {
   late FakeAuthService auth;
@@ -61,6 +48,13 @@ void main() {
         providers: [
           Provider<AuthService>.value(value: auth),
           Provider<Repositories>.value(value: repositories),
+          ChangeNotifierProvider(
+            create: (_) => SelectedCarController(
+              auth,
+              repositories.car,
+              repositories.user,
+            ),
+          ),
           ChangeNotifierProvider(
             create: (_) =>
                 LanguageController(prefs, deviceLanguageCode: language),
@@ -166,6 +160,15 @@ void main() {
   testWidgets('a successful login goes through the splash to Home', (
     tester,
   ) async {
+    repositories.cars.cars.add(
+      Car(
+        id: 'c1',
+        name: 'Corolla',
+        currentOdometer: 52340,
+        lastReadingDate: DateTime(2026, 12, 1),
+        createdAt: DateTime(2026, 1, 1),
+      ),
+    );
     await pumpAuth(tester);
     await tester.enterText(find.byType(TextField).at(0), 'a@b.com');
     await tester.enterText(find.byType(TextField).at(1), 'secret1');
@@ -192,6 +195,16 @@ void main() {
     expect(saved.name, 'إياد');
     expect(saved.email, 'new@b.com');
     expect(saved.language, 'ar');
+
+    // A new account has no car: "Add your first car", then Home.
+    expect(find.text('أضف سيارتك الأولى'), findsOneWidget);
+    expect(find.byType(AppBackButton), findsNothing);
+    final carFields = find.byType(TextField);
+    await tester.enterText(carFields.at(0), 'تويوتا كورولا');
+    await tester.enterText(carFields.at(1), '٥٢٣٤٠');
+    await tester.tap(find.widgetWithText(FilledButton, 'حفظ السيارة'));
+    await tester.pumpAndSettle();
+    expect(repositories.cars.cars.single.currentOdometer, 52340);
     expect(find.text('HOME'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

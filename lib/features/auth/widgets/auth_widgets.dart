@@ -2,12 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
-import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/adaptive/adaptive.dart';
 
 /// The frame every auth screen shares: [top] (logo and language, or the
 /// back button), the form, then [bottom] pushed to the foot of the screen
-/// (the main button and the switch link). Scrolls when the keyboard is up.
+/// (the main button and the switch link).
 class AuthScaffold extends StatelessWidget {
   const AuthScaffold({
     super.key,
@@ -20,45 +19,9 @@ class AuthScaffold extends StatelessWidget {
   final List<Widget> form;
   final List<Widget> bottom;
 
-  static const _maxWidth = 480.0;
-
   @override
   Widget build(BuildContext context) {
-    final ios = context.isCupertino;
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: _maxWidth),
-            child: CustomScrollView(
-              slivers: [
-                SliverPadding(
-                  padding: EdgeInsetsDirectional.fromSTEB(
-                    AppSpace.s6,
-                    ios ? AppSpace.s4 : AppSpace.s3,
-                    AppSpace.s6,
-                    AppSpace.s6,
-                  ),
-                  sliver: SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        top,
-                        ...form,
-                        const Spacer(),
-                        const SizedBox(height: AppSpace.s6),
-                        ...bottom,
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
+    return AppFormScaffold(top: top, form: form, bottom: bottom);
   }
 }
 
