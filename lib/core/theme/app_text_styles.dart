@@ -74,4 +74,63 @@ abstract final class AppText {
       ),
     ).apply(fontFamily: fontFamily, bodyColor: ink, displayColor: ink);
   }
+
+  // Platform titles and sizes. Only the adaptive widgets in
+  // core/widgets/adaptive read these; screens use those widgets.
+
+  /// iOS 26: large title at the top of a screen.
+  static const iosLargeTitle = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 34,
+    height: 44 / 34,
+    fontWeight: FontWeight.w700,
+  );
+
+  /// iOS 26: list rows, field input and the subtitle under a large title.
+  static const iosBody = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 17,
+    height: 26 / 17,
+    fontWeight: FontWeight.w400,
+  );
+
+  /// iOS 26: the label above a text field.
+  static const iosFieldLabel = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 13,
+    height: 18 / 13,
+    fontWeight: FontWeight.w600,
+  );
+
+  /// iOS 26: capsule button labels.
+  static const iosButton = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 17,
+    height: 22 / 17,
+    fontWeight: FontWeight.w600,
+  );
+
+  /// iOS 26: text buttons and links.
+  static const iosLink = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 15,
+    height: 20 / 15,
+    fontWeight: FontWeight.w600,
+  );
+
+  /// Android 12+: title of a screen (large flexible top bar).
+  static const m3HeadlineLarge = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 28,
+    height: 36 / 28,
+    fontWeight: FontWeight.w700,
+  );
+
+  /// Android 12+: main button labels.
+  static const m3Button = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 16,
+    height: 24 / 16,
+    fontWeight: FontWeight.w600,
+  );
 }

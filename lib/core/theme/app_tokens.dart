@@ -41,14 +41,27 @@ abstract final class AppRadius {
   /// Dialogs and the top corners of bottom sheets.
   static const double xl = 24;
 
-  /// Pills.
+  /// Dialogs and iOS alerts (radius-2xl).
+  static const double xxl = 28;
+
+  /// Pills, and every main button on both platforms.
   static const double full = 999;
 }
 
 /// Fixed sizes.
 abstract final class AppSize {
-  /// Minimum tap target; button and text field height.
+  /// Minimum tap target; button and text field height. Android and the
+  /// app-wide default.
   static const double touch = 48;
+
+  /// Minimum tap target on iOS.
+  static const double touchIos = 44;
+
+  /// Height of the iOS 26 capsule buttons.
+  static const double buttonIos = 50;
+
+  /// Height of the Android Material 3 Expressive medium buttons.
+  static const double buttonAndroid = 56;
 
   /// Icons in bars and rows.
   static const double icon = 24;
@@ -61,4 +74,14 @@ abstract final class AppSize {
 
   /// Bottom navigation bar height, before the safe area.
   static const double nav = 72;
+}
+
+/// Backdrop blur behind iOS 26 glass (Flutter sigma, about half the CSS
+/// blur radius).
+abstract final class AppBlur {
+  /// Bars, toasts, buttons (blur-glass, 24px).
+  static const double glass = 12;
+
+  /// Sheets and alerts over busier content (blur-glass-strong, 40px).
+  static const double glassStrong = 20;
 }

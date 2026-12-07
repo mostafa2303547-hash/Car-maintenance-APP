@@ -29,6 +29,10 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.neutral,
     required this.neutralSoft,
     required this.scrim,
+    required this.glassFill,
+    required this.glassStroke,
+    required this.glassSelect,
+    required this.glassShadow,
   });
 
   /// Page background behind every screen (Flutter: colorScheme.surface, Scaffold).
@@ -100,6 +104,19 @@ class AppColors extends ThemeExtension<AppColors> {
   /// Behind dialogs and bottom sheets.
   final Color scrim;
 
+  /// iOS 26 only. Liquid Glass tint, always with a backdrop blur
+  /// (AppBlur.glass) behind it.
+  final Color glassFill;
+
+  /// iOS 26 only. 1px edge highlight that makes glass read as a solid object.
+  final Color glassStroke;
+
+  /// iOS 26 only. The pill behind the selected item on glass.
+  final Color glassSelect;
+
+  /// iOS 26 only. Shadow under every glass element (0 8 32).
+  final Color glassShadow;
+
   /// Dark theme (main).
   static const dark = AppColors(
     bg: Color(0xFF0E1522),
@@ -125,6 +142,10 @@ class AppColors extends ThemeExtension<AppColors> {
     neutral: Color(0xFF9AA8C0),
     neutralSoft: Color(0xFF222D44),
     scrim: Color(0xA3040812),
+    glassFill: Color(0x8C182134),
+    glassStroke: Color(0x1FFFFFFF),
+    glassSelect: Color(0x1AFFFFFF),
+    glassShadow: Color(0x66000000),
   );
 
   /// Light theme (option).
@@ -152,6 +173,10 @@ class AppColors extends ThemeExtension<AppColors> {
     neutral: Color(0xFF56627A),
     neutralSoft: Color(0xFFEEF2F8),
     scrim: Color(0x660F1B33),
+    glassFill: Color(0x9EFFFFFF),
+    glassStroke: Color(0xB3FFFFFF),
+    glassSelect: Color(0x0F0F1B33),
+    glassShadow: Color(0x1F0F1B33),
   );
 
   @override
@@ -179,6 +204,10 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? neutral,
     Color? neutralSoft,
     Color? scrim,
+    Color? glassFill,
+    Color? glassStroke,
+    Color? glassSelect,
+    Color? glassShadow,
   }) {
     return AppColors(
       bg: bg ?? this.bg,
@@ -204,6 +233,10 @@ class AppColors extends ThemeExtension<AppColors> {
       neutral: neutral ?? this.neutral,
       neutralSoft: neutralSoft ?? this.neutralSoft,
       scrim: scrim ?? this.scrim,
+      glassFill: glassFill ?? this.glassFill,
+      glassStroke: glassStroke ?? this.glassStroke,
+      glassSelect: glassSelect ?? this.glassSelect,
+      glassShadow: glassShadow ?? this.glassShadow,
     );
   }
 
@@ -234,6 +267,10 @@ class AppColors extends ThemeExtension<AppColors> {
       neutral: Color.lerp(neutral, other.neutral, t)!,
       neutralSoft: Color.lerp(neutralSoft, other.neutralSoft, t)!,
       scrim: Color.lerp(scrim, other.scrim, t)!,
+      glassFill: Color.lerp(glassFill, other.glassFill, t)!,
+      glassStroke: Color.lerp(glassStroke, other.glassStroke, t)!,
+      glassSelect: Color.lerp(glassSelect, other.glassSelect, t)!,
+      glassShadow: Color.lerp(glassShadow, other.glassShadow, t)!,
     );
   }
 }
