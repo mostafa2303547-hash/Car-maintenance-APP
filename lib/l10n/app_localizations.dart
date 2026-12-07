@@ -341,25 +341,25 @@ abstract class AppLocalizations {
   /// Form field error.
   ///
   /// In en, this message translates to:
-  /// **'This field is required'**
+  /// **'This field is required.'**
   String get errorFieldRequired;
 
   /// Form field error.
   ///
   /// In en, this message translates to:
-  /// **'Enter a valid email'**
+  /// **'Enter a valid email address.'**
   String get errorEmailInvalid;
 
-  /// Form field error: password shorter than 6 characters.
+  /// Form field error: the password is too short.
   ///
   /// In en, this message translates to:
-  /// **'Use at least 6 characters'**
-  String get errorPasswordShort;
+  /// **'Use at least {count} characters.'**
+  String errorPasswordShort(int count);
 
   /// Form field error on Confirm password.
   ///
   /// In en, this message translates to:
-  /// **'Passwords don\'t match'**
+  /// **'Passwords don\'t match.'**
   String get errorPasswordsDontMatch;
 
   /// Login error.
@@ -410,11 +410,11 @@ abstract class AppLocalizations {
   /// **'Something went wrong. Try again.'**
   String get authErrorUnknown;
 
-  /// Under the app name on the splash screen.
+  /// The brand name shown as the logo on the splash and Login screens. Read out by screen readers.
   ///
   /// In en, this message translates to:
-  /// **'Your car\'s maintenance, on time.'**
-  String get splashTagline;
+  /// **'3addad'**
+  String get brandName;
 
   /// Login screen title.
   ///
@@ -425,13 +425,13 @@ abstract class AppLocalizations {
   /// Login screen, under the title.
   ///
   /// In en, this message translates to:
-  /// **'Log in to follow your car\'s maintenance.'**
+  /// **'Log in to see your car\'s maintenance.'**
   String get loginSubtitle;
 
   /// Text field label.
   ///
   /// In en, this message translates to:
-  /// **'Name'**
+  /// **'Username'**
   String get fieldName;
 
   /// Text field label.
@@ -451,6 +451,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm password'**
   String get fieldConfirmPassword;
+
+  /// Helper text under the Password field on Sign up.
+  ///
+  /// In en, this message translates to:
+  /// **'At least {count} characters.'**
+  String passwordHelper(int count);
 
   /// Tooltip of the eye button in a password field.
   ///
@@ -479,7 +485,7 @@ abstract class AppLocalizations {
   /// Login screen, before the Create account link.
   ///
   /// In en, this message translates to:
-  /// **'Don\'t have an account?'**
+  /// **'New to 3addad?'**
   String get noAccountPrompt;
 
   /// Link on the Login screen.
@@ -491,13 +497,13 @@ abstract class AppLocalizations {
   /// Sign up screen title.
   ///
   /// In en, this message translates to:
-  /// **'Create your account'**
+  /// **'Create account'**
   String get signUpTitle;
 
   /// Sign up screen, under the title.
   ///
   /// In en, this message translates to:
-  /// **'Add your car and get a reminder before each part is due.'**
+  /// **'Then add your first car.'**
   String get signUpSubtitle;
 
   /// Button on the Sign up screen.
@@ -521,7 +527,7 @@ abstract class AppLocalizations {
   /// Forgot password screen title.
   ///
   /// In en, this message translates to:
-  /// **'Reset your password'**
+  /// **'Reset password'**
   String get forgotPasswordTitle;
 
   /// Forgot password screen, under the title.
@@ -536,23 +542,29 @@ abstract class AppLocalizations {
   /// **'Send reset link'**
   String get sendResetLinkButton;
 
-  /// Shown after asking for a reset link, whether or not the account exists.
+  /// Toast after asking for a reset link, whether or not the account exists.
   ///
   /// In en, this message translates to:
-  /// **'Check your email'**
-  String get resetSentTitle;
+  /// **'Link sent. Check your email.'**
+  String get resetLinkSent;
 
-  /// Shown after asking for a reset link. Never says whether the account exists.
+  /// Forgot password screen, after a link was sent.
   ///
   /// In en, this message translates to:
-  /// **'If an account exists for {email}, we\'ve sent it a link to reset the password.'**
-  String resetSentMessage(String email);
+  /// **'Didn\'t get the email? Check your spam folder.'**
+  String get resetSpamHint;
 
-  /// Button.
+  /// Disabled button while the user waits before asking for another link.
   ///
   /// In en, this message translates to:
-  /// **'Back to log in'**
-  String get backToLogin;
+  /// **'Resend link in {time}'**
+  String resendLinkIn(String time);
+
+  /// Button: sends the reset link again.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend link'**
+  String get resendLink;
 }
 
 class _AppLocalizationsDelegate

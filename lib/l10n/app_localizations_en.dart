@@ -132,16 +132,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get galleryEmptyState => 'Empty state';
 
   @override
-  String get errorFieldRequired => 'This field is required';
+  String get errorFieldRequired => 'This field is required.';
 
   @override
-  String get errorEmailInvalid => 'Enter a valid email';
+  String get errorEmailInvalid => 'Enter a valid email address.';
 
   @override
-  String get errorPasswordShort => 'Use at least 6 characters';
+  String errorPasswordShort(int count) {
+    return 'Use at least $count characters.';
+  }
 
   @override
-  String get errorPasswordsDontMatch => 'Passwords don\'t match';
+  String get errorPasswordsDontMatch => 'Passwords don\'t match.';
 
   @override
   String get authErrorInvalidEmail => 'This email address is not valid.';
@@ -173,16 +175,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authErrorUnknown => 'Something went wrong. Try again.';
 
   @override
-  String get splashTagline => 'Your car\'s maintenance, on time.';
+  String get brandName => '3addad';
 
   @override
   String get loginTitle => 'Welcome back';
 
   @override
-  String get loginSubtitle => 'Log in to follow your car\'s maintenance.';
+  String get loginSubtitle => 'Log in to see your car\'s maintenance.';
 
   @override
-  String get fieldName => 'Name';
+  String get fieldName => 'Username';
 
   @override
   String get fieldEmail => 'Email';
@@ -192,6 +194,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fieldConfirmPassword => 'Confirm password';
+
+  @override
+  String passwordHelper(int count) {
+    return 'At least $count characters.';
+  }
 
   @override
   String get showPassword => 'Show password';
@@ -206,17 +213,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get forgotPasswordLink => 'Forgot password?';
 
   @override
-  String get noAccountPrompt => 'Don\'t have an account?';
+  String get noAccountPrompt => 'New to 3addad?';
 
   @override
   String get createAccountLink => 'Create account';
 
   @override
-  String get signUpTitle => 'Create your account';
+  String get signUpTitle => 'Create account';
 
   @override
-  String get signUpSubtitle =>
-      'Add your car and get a reminder before each part is due.';
+  String get signUpSubtitle => 'Then add your first car.';
 
   @override
   String get signUpButton => 'Create account';
@@ -228,7 +234,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginLink => 'Log in';
 
   @override
-  String get forgotPasswordTitle => 'Reset your password';
+  String get forgotPasswordTitle => 'Reset password';
 
   @override
   String get forgotPasswordMessage =>
@@ -238,13 +244,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sendResetLinkButton => 'Send reset link';
 
   @override
-  String get resetSentTitle => 'Check your email';
+  String get resetLinkSent => 'Link sent. Check your email.';
 
   @override
-  String resetSentMessage(String email) {
-    return 'If an account exists for $email, we\'ve sent it a link to reset the password.';
+  String get resetSpamHint => 'Didn\'t get the email? Check your spam folder.';
+
+  @override
+  String resendLinkIn(String time) {
+    return 'Resend link in $time';
   }
 
   @override
-  String get backToLogin => 'Back to log in';
+  String get resendLink => 'Resend link';
 }

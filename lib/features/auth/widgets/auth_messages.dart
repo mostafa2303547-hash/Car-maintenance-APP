@@ -11,7 +11,7 @@ extension AuthMessages on AppLocalizations {
       null => null,
       keys.errorFieldRequired => errorFieldRequired,
       keys.errorEmailInvalid => errorEmailInvalid,
-      keys.errorPasswordShort => errorPasswordShort,
+      keys.errorPasswordShort => errorPasswordShort(keys.kMinPasswordLength),
       keys.errorPasswordsDontMatch => errorPasswordsDontMatch,
       _ => authErrorUnknown,
     };

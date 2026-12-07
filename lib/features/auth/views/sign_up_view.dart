@@ -6,8 +6,10 @@ import '../../../core/data/repositories.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/services/auth_service.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/widgets/adaptive/adaptive.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/sign_up_controller.dart';
+import '../validators.dart';
 import '../widgets/auth_messages.dart';
 import '../widgets/auth_widgets.dart';
 
@@ -38,6 +40,9 @@ class _SignUpFormState extends State<_SignUpForm> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   final _confirm = TextEditingController();
+  final _emailFocus = FocusNode();
+  final _passwordFocus = FocusNode();
+  final _confirmFocus = FocusNode();
 
   @override
   void dispose() {
@@ -45,6 +50,9 @@ class _SignUpFormState extends State<_SignUpForm> {
     _email.dispose();
     _password.dispose();
     _confirm.dispose();
+    _emailFocus.dispose();
+    _passwordFocus.dispose();
+    _confirmFocus.dispose();
     super.dispose();
   }
 
@@ -70,63 +78,81 @@ class _SignUpFormState extends State<_SignUpForm> {
     final error = controller.error;
 
     return AuthScaffold(
-      showBack: true,
-      children: [
-        AuthHeader(title: l10n.signUpTitle, subtitle: l10n.signUpSubtitle),
+      top: const Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: AppBackButton(),
+      ),
+      form: [
+        const SizedBox(height: AppSpace.s3),
+        AppScreenTitle(title: l10n.signUpTitle, subtitle: l10n.signUpSubtitle),
+        const SizedBox(height: AppSpace.s6),
         AutofillGroup(
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              TextField(
+              AppTextField(
                 controller: _name,
-                textCapitalization: TextCapitalization.words,
-                textInputAction: TextInputAction.next,
+                label: l10n.fieldName,
+                errorText: l10n.fieldError(controller.nameError),
+                autocorrect: false,
                 autofillHints: const [AutofillHints.name],
-                decoration: InputDecoration(
-                  labelText: l10n.fieldName,
-                  errorText: l10n.fieldError(controller.nameError),
-                  prefixIcon: const Icon(Icons.person_rounded),
-                ),
+                nextFocus: _emailFocus,
+                onFocusLost: () => controller.checkName(_name.text),
               ),
               const SizedBox(height: AppSpace.s4),
-              TextField(
+              AppTextField(
                 controller: _email,
+                focusNode: _emailFocus,
+                label: l10n.fieldEmail,
+                errorText: l10n.fieldError(controller.emailError),
                 keyboardType: TextInputType.emailAddress,
                 autocorrect: false,
-                textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.email],
-                decoration: InputDecoration(
-                  labelText: l10n.fieldEmail,
-                  errorText: l10n.fieldError(controller.emailError),
-                  prefixIcon: const Icon(Icons.email_rounded),
-                ),
+                nextFocus: _passwordFocus,
+                onFocusLost: () => controller.checkEmail(_email.text),
               ),
               const SizedBox(height: AppSpace.s4),
-              PasswordField(
+              AppTextField(
                 controller: _password,
+                focusNode: _passwordFocus,
                 label: l10n.fieldPassword,
+                helperText: l10n.passwordHelper(kMinPasswordLength),
                 errorText: l10n.fieldError(controller.passwordError),
+                obscurable: true,
                 autofillHints: const [AutofillHints.newPassword],
+                nextFocus: _confirmFocus,
+                onFocusLost: () =>
+                    controller.checkPassword(_password.text, _confirm.text),
               ),
               const SizedBox(height: AppSpace.s4),
-              PasswordField(
+              AppTextField(
                 controller: _confirm,
+                focusNode: _confirmFocus,
                 label: l10n.fieldConfirmPassword,
                 errorText: l10n.fieldError(controller.confirmError),
+                obscurable: true,
                 autofillHints: const [AutofillHints.newPassword],
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _submit(),
+                onFocusLost: () =>
+                    controller.checkConfirm(_password.text, _confirm.text),
               ),
             ],
           ),
         ),
-        const SizedBox(height: AppSpace.s6),
-        if (error != null) AuthErrorBanner(message: l10n.authFailure(error)),
-        AuthSubmitButton(
+      ],
+      bottom: [
+        if (error != null) ...[
+          AppErrorBanner(message: l10n.authFailure(error)),
+          const SizedBox(height: AppSpace.s4),
+        ],
+        AppPrimaryButton(
           label: l10n.signUpButton,
           isLoading: controller.isLoading,
           onPressed: _submit,
         ),
-        const SizedBox(height: AppSpace.s4),
+        // TODO(2.2b): "or" divider and "Continue with Google" go here.
+        const SizedBox(height: AppSpace.s2),
         AuthSwitchLink(
           prompt: l10n.haveAccountPrompt,
           action: l10n.loginLink,

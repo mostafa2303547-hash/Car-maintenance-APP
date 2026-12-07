@@ -6,6 +6,7 @@ import 'package:car_maintenance/core/data/user_repository.dart';
 import 'package:car_maintenance/core/routes/app_routes.dart';
 import 'package:car_maintenance/core/services/auth_service.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
+import 'package:car_maintenance/core/widgets/adaptive/adaptive.dart';
 import 'package:car_maintenance/features/auth/views/login_view.dart';
 import 'package:car_maintenance/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -47,6 +48,8 @@ void main() {
     String language = 'en',
     String initialRoute = AppRoutes.login,
     ThemeData? theme,
+    TargetPlatform platform = TargetPlatform.android,
+    double textScale = 1,
   }) async {
     tester.view.physicalSize = const Size(360, 690);
     tester.view.devicePixelRatio = 1;
@@ -67,7 +70,12 @@ void main() {
         child: Builder(
           builder: (context) => MaterialApp(
             locale: context.watch<LanguageController>().locale,
-            theme: theme ?? AppTheme.dark,
+            theme: (theme ?? AppTheme.dark).copyWith(platform: platform),
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(textScale)),
+              child: child!,
+            ),
             supportedLocales: AppLocalizations.supportedLocales,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             initialRoute: initialRoute,
@@ -79,7 +87,7 @@ void main() {
         ),
       ),
     );
-    // The splash spinner never settles.
+    // The splash waits for the first auth state, which the test sends.
     if (initialRoute == AppRoutes.splash) {
       await tester.pump();
     } else {
@@ -132,7 +140,7 @@ void main() {
     await pumpAuth(tester);
     await tester.tap(find.widgetWithText(FilledButton, 'Log in'));
     await tester.pumpAndSettle();
-    expect(find.text('This field is required'), findsNWidgets(2));
+    expect(find.text('This field is required.'), findsNWidgets(2));
     expect(auth.calls, isEmpty);
   });
 
@@ -175,8 +183,8 @@ void main() {
     final fields = find.byType(TextField);
     await tester.enterText(fields.at(0), 'إياد');
     await tester.enterText(fields.at(1), 'new@b.com');
-    await tester.enterText(fields.at(2), 'secret1');
-    await tester.enterText(fields.at(3), 'secret1');
+    await tester.enterText(fields.at(2), 'secret12');
+    await tester.enterText(fields.at(3), 'secret12');
     await tester.tap(find.widgetWithText(FilledButton, 'إنشاء حساب'));
     await finishThroughSplash(tester, 'new@b.com');
 
@@ -195,8 +203,8 @@ void main() {
     final fields = find.byType(TextField);
     await tester.enterText(fields.at(0), 'Eyad');
     await tester.enterText(fields.at(1), 'a@b.com');
-    await tester.enterText(fields.at(2), 'secret1');
-    await tester.enterText(fields.at(3), 'secret1');
+    await tester.enterText(fields.at(2), 'secret12');
+    await tester.enterText(fields.at(3), 'secret12');
     await tester.tap(find.widgetWithText(FilledButton, 'Create account'));
     await tester.pumpAndSettle();
     expect(
@@ -215,19 +223,148 @@ void main() {
     // The email typed on Login is filled in.
     expect(find.text('nobody@b.com'), findsOneWidget);
     await tester.tap(find.widgetWithText(FilledButton, 'Send reset link'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Link sent. Check your email.'), findsOneWidget);
+    expect(
+      find.text("Didn't get the email? Check your spam folder."),
+      findsOneWidget,
+    );
+    expect(find.text('Resend link in 1:00'), findsOneWidget);
+
+    // Resend is enabled after 60 seconds.
+    await tester.pump(const Duration(seconds: 18));
+    expect(find.text('Resend link in 0:42'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 42));
     await tester.pumpAndSettle();
-    expect(find.text('Check your email'), findsOneWidget);
-    await tester.tap(find.text('Back to log in'));
+    expect(find.text('Resend link'), findsOneWidget);
+    await tester.tap(find.text('Resend link'));
+    await tester.pump();
+    expect(find.text('Resend link in 1:00'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     expect(find.byType(LoginView), findsOneWidget);
   });
 
   testWidgets('the splash sends a signed-out user to Login', (tester) async {
     await pumpAuth(tester, initialRoute: AppRoutes.splash);
-    expect(find.text('MyCar'), findsOneWidget);
+    expect(find.bySemanticsLabel('3addad'), findsOneWidget);
     auth.emitAuthState(null);
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
     expect(find.byType(LoginView), findsOneWidget);
+  });
+
+  for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
+    for (final language in ['en', 'ar']) {
+      testWidgets('Login renders on ${platform.name} in $language', (
+        tester,
+      ) async {
+        await pumpAuth(tester, language: language, platform: platform);
+        expect(find.byType(LoginView), findsOneWidget);
+        expect(
+          find.text(language == 'en' ? 'Welcome back' : 'مرحبًا بعودتك'),
+          findsOneWidget,
+        );
+        expect(
+          find.bySemanticsLabel(language == 'en' ? '3addad' : 'عدّاد'),
+          findsOneWidget,
+        );
+        expect(
+          find.byType(GlassSurface),
+          platform == TargetPlatform.iOS ? findsWidgets : findsNothing,
+        );
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
+  testWidgets('Login fits in Arabic on iOS in light at 200% text', (
+    tester,
+  ) async {
+    await pumpAuth(
+      tester,
+      language: 'ar',
+      platform: TargetPlatform.iOS,
+      theme: AppTheme.light,
+      textScale: 2,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Sign up and Forgot password fit on iOS in Arabic at 200%', (
+    tester,
+  ) async {
+    await pumpAuth(
+      tester,
+      language: 'ar',
+      platform: TargetPlatform.iOS,
+      textScale: 2,
+    );
+    await tester.ensureVisible(find.text('إنشاء حساب'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('إنشاء حساب'));
+    await tester.pumpAndSettle();
+    expect(find.text('8 أحرف على الأقل.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byType(AppBackButton));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('نسيت كلمة المرور؟'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('نسيت كلمة المرور؟'));
+    await tester.pumpAndSettle();
+    expect(find.text('إعادة تعيين كلمة المرور'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('leaving the email field shows its error; Next moves on', (
+    tester,
+  ) async {
+    await pumpAuth(tester);
+    await tester.tap(find.byType(TextField).at(0));
+    await tester.enterText(find.byType(TextField).at(0), 'not-an-email');
+    await tester.pump();
+    expect(find.text('Enter a valid email address.'), findsNothing);
+    await tester.testTextInput.receiveAction(TextInputAction.next);
+    await tester.pump();
+    final password = tester.widget<TextField>(find.byType(TextField).at(1));
+    expect(password.focusNode!.hasFocus, isTrue);
+    expect(find.text('Enter a valid email address.'), findsOneWidget);
+  });
+
+  testWidgets('on iOS the reset toast is glass and goes after 3 seconds', (
+    tester,
+  ) async {
+    await pumpAuth(tester, platform: TargetPlatform.iOS);
+    await tester.enterText(find.byType(TextField).at(0), 'a@b.com');
+    await tester.tap(find.text('Forgot password?'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Send reset link'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Link sent. Check your email.'), findsOneWidget);
+    expect(find.byType(SnackBar), findsNothing);
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('Link sent. Check your email.'), findsNothing);
+  });
+
+  testWidgets('Sign up shows the 8-character helper and rejects 7', (
+    tester,
+  ) async {
+    await pumpAuth(tester);
+    await tester.tap(find.text('Create account'));
+    await tester.pumpAndSettle();
+    expect(find.text('At least 8 characters.'), findsOneWidget);
+    final fields = find.byType(TextField);
+    await tester.enterText(fields.at(0), 'eyad');
+    await tester.enterText(fields.at(1), 'new@b.com');
+    await tester.enterText(fields.at(2), 'secret1');
+    await tester.enterText(fields.at(3), 'secret1');
+    await tester.tap(find.widgetWithText(FilledButton, 'Create account'));
+    await tester.pumpAndSettle();
+    expect(find.text('Use at least 8 characters.'), findsOneWidget);
+    expect(auth.calls, isEmpty);
   });
 }

@@ -1,54 +1,59 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
-import '../../../core/controllers/language_controller.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_tokens.dart';
-import '../../../l10n/app_localizations.dart';
+import '../../../core/widgets/adaptive/adaptive.dart';
 
-/// The frame every auth screen shares: a language switch at the top, then a
-/// scrolling column within the screen gutter.
+/// The frame every auth screen shares: [top] (logo and language, or the
+/// back button), the form, then [bottom] pushed to the foot of the screen
+/// (the main button and the switch link). Scrolls when the keyboard is up.
 class AuthScaffold extends StatelessWidget {
   const AuthScaffold({
     super.key,
-    required this.children,
-    this.showBack = false,
+    required this.top,
+    required this.form,
+    this.bottom = const [],
   });
 
-  final List<Widget> children;
-
-  /// Adds the back arrow (Sign up and Forgot password).
-  final bool showBack;
+  final Widget top;
+  final List<Widget> form;
+  final List<Widget> bottom;
 
   static const _maxWidth = 480.0;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final ios = context.isCupertino;
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: showBack,
-        actions: [
-          TextButton.icon(
-            onPressed: () => context.read<LanguageController>().toggle(),
-            icon: const Icon(Icons.language_rounded),
-            label: Text(l10n.otherLanguageName),
-          ),
-          const SizedBox(width: AppSpace.s2),
-        ],
-      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: _maxWidth),
-            child: ListView(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                AppSpace.s4,
-                AppSpace.s2,
-                AppSpace.s4,
-                AppSpace.s8,
-              ),
-              children: children,
+            child: CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: EdgeInsetsDirectional.fromSTEB(
+                    AppSpace.s6,
+                    ios ? AppSpace.s4 : AppSpace.s3,
+                    AppSpace.s6,
+                    AppSpace.s6,
+                  ),
+                  sliver: SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        top,
+                        ...form,
+                        const Spacer(),
+                        const SizedBox(height: AppSpace.s6),
+                        ...bottom,
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -57,153 +62,7 @@ class AuthScaffold extends StatelessWidget {
   }
 }
 
-/// Screen title with one muted line under it.
-class AuthHeader extends StatelessWidget {
-  const AuthHeader({super.key, required this.title, required this.subtitle});
-
-  final String title;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(bottom: AppSpace.s6),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: textTheme.headlineMedium),
-          const SizedBox(height: AppSpace.s2),
-          Text(
-            subtitle,
-            style: textTheme.bodyMedium?.copyWith(
-              color: context.colors.inkMuted,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// A password field with a show/hide eye button.
-class PasswordField extends StatefulWidget {
-  const PasswordField({
-    super.key,
-    required this.controller,
-    required this.label,
-    this.errorText,
-    this.textInputAction = TextInputAction.next,
-    this.onSubmitted,
-    this.autofillHints = const [AutofillHints.password],
-  });
-
-  final TextEditingController controller;
-  final String label;
-  final String? errorText;
-  final TextInputAction textInputAction;
-  final ValueChanged<String>? onSubmitted;
-  final Iterable<String> autofillHints;
-
-  @override
-  State<PasswordField> createState() => _PasswordFieldState();
-}
-
-class _PasswordFieldState extends State<PasswordField> {
-  bool _obscured = true;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return TextField(
-      controller: widget.controller,
-      obscureText: _obscured,
-      autocorrect: false,
-      enableSuggestions: false,
-      textInputAction: widget.textInputAction,
-      onSubmitted: widget.onSubmitted,
-      autofillHints: widget.autofillHints,
-      decoration: InputDecoration(
-        labelText: widget.label,
-        errorText: widget.errorText,
-        prefixIcon: const Icon(Icons.lock_rounded),
-        suffixIcon: IconButton(
-          tooltip: _obscured ? l10n.showPassword : l10n.hidePassword,
-          icon: Icon(
-            _obscured ? Icons.visibility_rounded : Icons.visibility_off_rounded,
-          ),
-          onPressed: () => setState(() => _obscured = !_obscured),
-        ),
-      ),
-    );
-  }
-}
-
-/// A full-width filled button that shows a spinner and is disabled while
-/// [isLoading].
-class AuthSubmitButton extends StatelessWidget {
-  const AuthSubmitButton({
-    super.key,
-    required this.label,
-    required this.isLoading,
-    required this.onPressed,
-  });
-
-  final String label;
-  final bool isLoading;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: FilledButton(
-        onPressed: isLoading ? null : onPressed,
-        child: isLoading
-            ? const SizedBox.square(
-                dimension: AppSize.iconSmall,
-                child: CircularProgressIndicator.adaptive(strokeWidth: 2),
-              )
-            : Text(label),
-      ),
-    );
-  }
-}
-
-/// The failure message above the submit button, with an icon.
-class AuthErrorBanner extends StatelessWidget {
-  const AuthErrorBanner({super.key, required this.message});
-
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return Container(
-      margin: const EdgeInsetsDirectional.only(bottom: AppSpace.s4),
-      padding: const EdgeInsetsDirectional.all(AppSpace.s3),
-      decoration: BoxDecoration(
-        color: c.dangerSoft,
-        borderRadius: BorderRadius.circular(AppRadius.md),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.error_rounded, color: c.danger, size: AppSize.iconSmall),
-          const SizedBox(width: AppSpace.s2),
-          Expanded(
-            child: Text(
-              message,
-              style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(color: c.danger),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// "Don't have an account? Create account" style line.
+/// "New to 3addad? Create account": a muted prompt and a link, centred.
 class AuthSwitchLink extends StatelessWidget {
   const AuthSwitchLink({
     super.key,
@@ -218,12 +77,19 @@ class AuthSwitchLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ios = context.isCupertino;
+    final style =
+        (ios ? AppText.iosLink : Theme.of(context).textTheme.bodyMedium)
+            ?.copyWith(
+              color: context.colors.inkMuted,
+              fontWeight: FontWeight.w400,
+            );
     return Wrap(
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Text(prompt, style: Theme.of(context).textTheme.bodyMedium),
-        TextButton(onPressed: onPressed, child: Text(action)),
+        Text(prompt, style: style),
+        AppTextButton(label: action, onPressed: onPressed),
       ],
     );
   }

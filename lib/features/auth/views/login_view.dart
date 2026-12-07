@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/controllers/language_controller.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/services/auth_service.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/widgets/adaptive/adaptive.dart';
+import '../../../core/widgets/brand_wordmark.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/login_controller.dart';
 import '../widgets/auth_messages.dart';
@@ -31,11 +34,13 @@ class _LoginForm extends StatefulWidget {
 class _LoginFormState extends State<_LoginForm> {
   final _email = TextEditingController();
   final _password = TextEditingController();
+  final _passwordFocus = FocusNode();
 
   @override
   void dispose() {
     _email.dispose();
     _password.dispose();
+    _passwordFocus.dispose();
     super.dispose();
   }
 
@@ -55,60 +60,95 @@ class _LoginFormState extends State<_LoginForm> {
     final l10n = AppLocalizations.of(context)!;
     final controller = context.watch<LoginController>();
     final error = controller.error;
+    final ios = context.isCupertino;
 
     return AuthScaffold(
-      children: [
-        AuthHeader(title: l10n.loginTitle, subtitle: l10n.loginSubtitle),
+      // Wraps to two lines at large text sizes.
+      top: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: AppSpace.s3,
+        runSpacing: AppSpace.s3,
+        children: [
+          const BrandWordmark(),
+          AppPillButton(
+            icon: Icons.language_rounded,
+            label: l10n.otherLanguageName,
+            onPressed: () => context.read<LanguageController>().toggle(),
+          ),
+        ],
+      ),
+      form: [
+        SizedBox(height: ios ? AppSpace.s6 : AppSpace.s4),
+        AppScreenTitle(title: l10n.loginTitle, subtitle: l10n.loginSubtitle),
+        const SizedBox(height: AppSpace.s6),
         AutofillGroup(
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              TextField(
+              AppTextField(
                 controller: _email,
+                label: l10n.fieldEmail,
+                errorText: l10n.fieldError(controller.emailError),
                 keyboardType: TextInputType.emailAddress,
                 autocorrect: false,
-                textInputAction: TextInputAction.next,
                 autofillHints: const [AutofillHints.email],
-                decoration: InputDecoration(
-                  labelText: l10n.fieldEmail,
-                  errorText: l10n.fieldError(controller.emailError),
-                  prefixIcon: const Icon(Icons.email_rounded),
-                ),
+                nextFocus: _passwordFocus,
+                onFocusLost: () => controller.checkEmail(_email.text),
               ),
               const SizedBox(height: AppSpace.s4),
-              PasswordField(
+              AppTextField(
                 controller: _password,
+                focusNode: _passwordFocus,
                 label: l10n.fieldPassword,
                 errorText: l10n.fieldError(controller.passwordError),
+                obscurable: true,
+                autofillHints: const [AutofillHints.password],
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _submit(),
+                onFocusLost: () => controller.checkPassword(_password.text),
               ),
             ],
           ),
         ),
+        const SizedBox(height: AppSpace.s2),
         Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: TextButton(
+          alignment: ios
+              ? AlignmentDirectional.centerEnd
+              : AlignmentDirectional.centerStart,
+          child: AppTextButton(
+            label: l10n.forgotPasswordLink,
             onPressed: () => Navigator.pushNamed(
               context,
               AppRoutes.forgotPassword,
               arguments: _email.text.trim(),
             ),
-            child: Text(l10n.forgotPasswordLink),
           ),
         ),
-        const SizedBox(height: AppSpace.s4),
-        if (error != null) AuthErrorBanner(message: l10n.authFailure(error)),
-        AuthSubmitButton(
+      ],
+      bottom: [
+        if (error != null) ...[
+          AppErrorBanner(message: l10n.authFailure(error)),
+          const SizedBox(height: AppSpace.s4),
+        ],
+        AppPrimaryButton(
           label: l10n.loginButton,
           isLoading: controller.isLoading,
           onPressed: _submit,
         ),
-        const SizedBox(height: AppSpace.s4),
-        AuthSwitchLink(
-          prompt: l10n.noAccountPrompt,
-          action: l10n.createAccountLink,
-          onPressed: () => Navigator.pushNamed(context, AppRoutes.signUp),
-        ),
+        // TODO(2.2b): "or" divider and "Continue with Google" go here.
+        const SizedBox(height: AppSpace.s2),
+        if (ios)
+          AuthSwitchLink(
+            prompt: l10n.noAccountPrompt,
+            action: l10n.createAccountLink,
+            onPressed: () => Navigator.pushNamed(context, AppRoutes.signUp),
+          )
+        else
+          AppTextButton(
+            label: l10n.createAccountLink,
+            onPressed: () => Navigator.pushNamed(context, AppRoutes.signUp),
+          ),
       ],
     );
   }

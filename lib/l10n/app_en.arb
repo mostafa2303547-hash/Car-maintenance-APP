@@ -167,19 +167,25 @@
     "description": "Debug builds only: gallery section."
   },
 
-  "errorFieldRequired": "This field is required",
+  "errorFieldRequired": "This field is required.",
   "@errorFieldRequired": {
     "description": "Form field error."
   },
-  "errorEmailInvalid": "Enter a valid email",
+  "errorEmailInvalid": "Enter a valid email address.",
   "@errorEmailInvalid": {
     "description": "Form field error."
   },
-  "errorPasswordShort": "Use at least 6 characters",
+  "errorPasswordShort": "Use at least {count} characters.",
   "@errorPasswordShort": {
-    "description": "Form field error: password shorter than 6 characters."
+    "description": "Form field error: the password is too short.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "8"
+      }
+    }
   },
-  "errorPasswordsDontMatch": "Passwords don't match",
+  "errorPasswordsDontMatch": "Passwords don't match.",
   "@errorPasswordsDontMatch": {
     "description": "Form field error on Confirm password."
   },
@@ -215,19 +221,19 @@
   "@authErrorUnknown": {
     "description": "Any other login error."
   },
-  "splashTagline": "Your car's maintenance, on time.",
-  "@splashTagline": {
-    "description": "Under the app name on the splash screen."
+  "brandName": "3addad",
+  "@brandName": {
+    "description": "The brand name shown as the logo on the splash and Login screens. Read out by screen readers."
   },
   "loginTitle": "Welcome back",
   "@loginTitle": {
     "description": "Login screen title."
   },
-  "loginSubtitle": "Log in to follow your car's maintenance.",
+  "loginSubtitle": "Log in to see your car's maintenance.",
   "@loginSubtitle": {
     "description": "Login screen, under the title."
   },
-  "fieldName": "Name",
+  "fieldName": "Username",
   "@fieldName": {
     "description": "Text field label."
   },
@@ -242,6 +248,16 @@
   "fieldConfirmPassword": "Confirm password",
   "@fieldConfirmPassword": {
     "description": "Text field label."
+  },
+  "passwordHelper": "At least {count} characters.",
+  "@passwordHelper": {
+    "description": "Helper text under the Password field on Sign up.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "8"
+      }
+    }
   },
   "showPassword": "Show password",
   "@showPassword": {
@@ -259,7 +275,7 @@
   "@forgotPasswordLink": {
     "description": "Link on the Login screen."
   },
-  "noAccountPrompt": "Don't have an account?",
+  "noAccountPrompt": "New to 3addad?",
   "@noAccountPrompt": {
     "description": "Login screen, before the Create account link."
   },
@@ -267,11 +283,11 @@
   "@createAccountLink": {
     "description": "Link on the Login screen."
   },
-  "signUpTitle": "Create your account",
+  "signUpTitle": "Create account",
   "@signUpTitle": {
     "description": "Sign up screen title."
   },
-  "signUpSubtitle": "Add your car and get a reminder before each part is due.",
+  "signUpSubtitle": "Then add your first car.",
   "@signUpSubtitle": {
     "description": "Sign up screen, under the title."
   },
@@ -287,7 +303,7 @@
   "@loginLink": {
     "description": "Link on the Sign up screen."
   },
-  "forgotPasswordTitle": "Reset your password",
+  "forgotPasswordTitle": "Reset password",
   "@forgotPasswordTitle": {
     "description": "Forgot password screen title."
   },
@@ -299,22 +315,26 @@
   "@sendResetLinkButton": {
     "description": "Button."
   },
-  "resetSentTitle": "Check your email",
-  "@resetSentTitle": {
-    "description": "Shown after asking for a reset link, whether or not the account exists."
+  "resetLinkSent": "Link sent. Check your email.",
+  "@resetLinkSent": {
+    "description": "Toast after asking for a reset link, whether or not the account exists."
   },
-  "resetSentMessage": "If an account exists for {email}, we've sent it a link to reset the password.",
-  "@resetSentMessage": {
-    "description": "Shown after asking for a reset link. Never says whether the account exists.",
+  "resetSpamHint": "Didn't get the email? Check your spam folder.",
+  "@resetSpamHint": {
+    "description": "Forgot password screen, after a link was sent."
+  },
+  "resendLinkIn": "Resend link in {time}",
+  "@resendLinkIn": {
+    "description": "Disabled button while the user waits before asking for another link.",
     "placeholders": {
-      "email": {
+      "time": {
         "type": "String",
-        "example": "name@example.com"
+        "example": "0:42"
       }
     }
   },
-  "backToLogin": "Back to log in",
-  "@backToLogin": {
-    "description": "Button."
+  "resendLink": "Resend link",
+  "@resendLink": {
+    "description": "Button: sends the reset link again."
   }
 }

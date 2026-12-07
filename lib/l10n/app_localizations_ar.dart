@@ -132,16 +132,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get galleryEmptyState => 'الحالة الفارغة';
 
   @override
-  String get errorFieldRequired => 'هذا الحقل مطلوب';
+  String get errorFieldRequired => 'هذا الحقل مطلوب.';
 
   @override
-  String get errorEmailInvalid => 'أدخل بريدًا إلكترونيًا صحيحًا';
+  String get errorEmailInvalid => 'أدخل عنوان بريد إلكتروني صحيحًا.';
 
   @override
-  String get errorPasswordShort => 'استخدم 6 أحرف على الأقل';
+  String errorPasswordShort(int count) {
+    return 'استخدم $count أحرف على الأقل.';
+  }
 
   @override
-  String get errorPasswordsDontMatch => 'كلمتا المرور غير متطابقتين';
+  String get errorPasswordsDontMatch => 'كلمتا المرور غير متطابقتين.';
 
   @override
   String get authErrorInvalidEmail => 'عنوان البريد الإلكتروني غير صالح.';
@@ -172,7 +174,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authErrorUnknown => 'حدث خطأ ما. حاول مرة أخرى.';
 
   @override
-  String get splashTagline => 'صيانة سيارتك في موعدها.';
+  String get brandName => 'عدّاد';
 
   @override
   String get loginTitle => 'مرحبًا بعودتك';
@@ -181,7 +183,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginSubtitle => 'سجّل الدخول لمتابعة صيانة سيارتك.';
 
   @override
-  String get fieldName => 'الاسم';
+  String get fieldName => 'اسم المستخدم';
 
   @override
   String get fieldEmail => 'البريد الإلكتروني';
@@ -191,6 +193,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fieldConfirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String passwordHelper(int count) {
+    return '$count أحرف على الأقل.';
+  }
 
   @override
   String get showPassword => 'إظهار كلمة المرور';
@@ -205,17 +212,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get forgotPasswordLink => 'نسيت كلمة المرور؟';
 
   @override
-  String get noAccountPrompt => 'ليس لديك حساب؟';
+  String get noAccountPrompt => 'جديد على عدّاد؟';
 
   @override
   String get createAccountLink => 'إنشاء حساب';
 
   @override
-  String get signUpTitle => 'أنشئ حسابك';
+  String get signUpTitle => 'إنشاء حساب';
 
   @override
-  String get signUpSubtitle =>
-      'أضف سيارتك واحصل على تذكير قبل موعد تغيير كل قطعة.';
+  String get signUpSubtitle => 'ثم أضف سيارتك الأولى.';
 
   @override
   String get signUpButton => 'إنشاء حساب';
@@ -237,13 +243,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sendResetLinkButton => 'إرسال رابط إعادة التعيين';
 
   @override
-  String get resetSentTitle => 'تحقق من بريدك الإلكتروني';
+  String get resetLinkSent => 'تم إرسال الرابط. تحقق من بريدك.';
 
   @override
-  String resetSentMessage(String email) {
-    return 'إذا كان هناك حساب مسجّل بالبريد $email، فقد أرسلنا إليه رابطًا لإعادة تعيين كلمة المرور.';
+  String get resetSpamHint =>
+      'لم يصلك البريد؟ تحقق من مجلد الرسائل غير المرغوب فيها.';
+
+  @override
+  String resendLinkIn(String time) {
+    return 'إعادة الإرسال بعد $time';
   }
 
   @override
-  String get backToLogin => 'العودة لتسجيل الدخول';
+  String get resendLink => 'إعادة إرسال الرابط';
 }

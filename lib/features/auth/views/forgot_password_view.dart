@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/services/auth_service.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
-import '../../../core/widgets/empty_state.dart';
+import '../../../core/utils/formatters.dart';
+import '../../../core/widgets/adaptive/adaptive.dart';
 import '../../../l10n/app_localizations.dart';
-import '../controllers/auth_form_status.dart';
 import '../controllers/forgot_password_controller.dart';
 import '../widgets/auth_messages.dart';
 import '../widgets/auth_widgets.dart';
@@ -50,9 +51,14 @@ class _ForgotPasswordFormState extends State<_ForgotPasswordForm> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     FocusScope.of(context).unfocus();
-    context.read<ForgotPasswordController>().submit(_email.text);
+    final sent = await context.read<ForgotPasswordController>().submit(
+      _email.text,
+    );
+    if (!sent || !mounted) return;
+    // The same message whether or not the account exists.
+    showAppToast(context, AppLocalizations.of(context)!.resetLinkSent);
   }
 
   @override
@@ -60,50 +66,59 @@ class _ForgotPasswordFormState extends State<_ForgotPasswordForm> {
     final l10n = AppLocalizations.of(context)!;
     final controller = context.watch<ForgotPasswordController>();
     final error = controller.error;
-
-    if (controller.status == AuthFormStatus.success) {
-      // The same message whether or not the account exists.
-      return AuthScaffold(
-        showBack: true,
-        children: [
-          EmptyState(
-            icon: Icons.mark_email_read_rounded,
-            title: l10n.resetSentTitle,
-            message: l10n.resetSentMessage(_email.text.trim()),
-            actionLabel: l10n.backToLogin,
-            onAction: () => Navigator.pop(context),
-          ),
-        ],
-      );
-    }
+    final secondsLeft = controller.resendSecondsLeft;
 
     return AuthScaffold(
-      showBack: true,
-      children: [
-        AuthHeader(
+      top: const Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: AppBackButton(),
+      ),
+      form: [
+        const SizedBox(height: AppSpace.s3),
+        AppScreenTitle(
           title: l10n.forgotPasswordTitle,
           subtitle: l10n.forgotPasswordMessage,
         ),
-        TextField(
+        const SizedBox(height: AppSpace.s6),
+        AppTextField(
           controller: _email,
+          label: l10n.fieldEmail,
+          errorText: l10n.fieldError(controller.emailError),
           keyboardType: TextInputType.emailAddress,
           autocorrect: false,
-          textInputAction: TextInputAction.done,
           autofillHints: const [AutofillHints.email],
+          textInputAction: TextInputAction.done,
           onSubmitted: (_) => _submit(),
-          decoration: InputDecoration(
-            labelText: l10n.fieldEmail,
-            errorText: l10n.fieldError(controller.emailError),
-            prefixIcon: const Icon(Icons.email_rounded),
-          ),
+          onFocusLost: () => controller.checkEmail(_email.text),
         ),
         const SizedBox(height: AppSpace.s6),
-        if (error != null) AuthErrorBanner(message: l10n.authFailure(error)),
-        AuthSubmitButton(
-          label: l10n.sendResetLinkButton,
-          isLoading: controller.isLoading,
-          onPressed: _submit,
-        ),
+        if (error != null) ...[
+          AppErrorBanner(message: l10n.authFailure(error)),
+          const SizedBox(height: AppSpace.s4),
+        ],
+        if (!controller.linkSent)
+          AppPrimaryButton(
+            label: l10n.sendResetLinkButton,
+            isLoading: controller.isLoading,
+            onPressed: _submit,
+          )
+        else ...[
+          Text(
+            l10n.resetSpamHint,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: context.colors.inkMuted),
+          ),
+          const SizedBox(height: AppSpace.s1),
+          Center(
+            child: AppTextButton(
+              label: secondsLeft > 0
+                  ? l10n.resendLinkIn(formatCountdown(secondsLeft))
+                  : l10n.resendLink,
+              onPressed: controller.canSend ? _submit : null,
+            ),
+          ),
+        ],
       ],
     );
   }
