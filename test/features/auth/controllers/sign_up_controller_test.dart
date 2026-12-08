@@ -31,7 +31,7 @@ void main() {
   Future<bool> submit({
     String name = 'Eyad',
     String email = 'new@b.com',
-    String password = 'secret12',
+    String password = 'Secret12!',
     String? confirm,
     String languageCode = 'ar',
   }) {
@@ -116,7 +116,7 @@ void main() {
     controller.checkConfirm('short', 'other');
     expect(controller.confirmError, errorPasswordsDontMatch);
     // Fixing the password to match clears the confirm error too.
-    controller.checkPassword('other123', 'other123');
+    controller.checkPassword('Other123!', 'Other123!');
     expect(controller.passwordError, isNull);
     expect(controller.confirmError, isNull);
   });
@@ -135,13 +135,36 @@ void main() {
     expect(controller.passwordError, errorPasswordHasEmail);
   });
 
+  test('each missing kind of character blocks sign up', () async {
+    for (final password in [
+      'secret12!', // no uppercase
+      'SECRET12!', // no lowercase
+      'Secretss!', // no number
+      'Secret123', // no symbol
+    ]) {
+      expect(await submit(password: password), isFalse, reason: password);
+      expect(controller.passwordError, errorPasswordMix, reason: password);
+      expect(controller.flagMissingKinds, isTrue);
+    }
+    expect(auth.calls, isEmpty);
+    expect(users.savedUsers, isEmpty);
+  });
+
+  test('all four kinds pass and clear the flagged checklist', () async {
+    controller.checkPassword('secret12!', '');
+    expect(controller.flagMissingKinds, isTrue);
+    controller.checkPassword('Secret12!', '');
+    expect(controller.flagMissingKinds, isFalse);
+    expect(await submit(password: 'Secret12!'), isTrue);
+  });
+
   test('the strength meter follows each change and clears when empty', () {
     var notified = 0;
     controller.addListener(() => notified++);
     expect(controller.strength, isNull);
     controller.passwordChanged('aaaaaaaa');
     expect(controller.strength!.strength.name, 'weak');
-    controller.passwordChanged('blue tiger river sea');
+    controller.passwordChanged('Blue tiger river 7');
     expect(controller.strength!.strength.name, 'strong');
     controller.passwordChanged('');
     expect(controller.strength, isNull);

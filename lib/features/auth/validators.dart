@@ -13,6 +13,7 @@ const errorPasswordRepeated = 'errorPasswordRepeated';
 const errorPasswordSequence = 'errorPasswordSequence';
 const errorPasswordHasEmail = 'errorPasswordHasEmail';
 const errorPasswordCharacters = 'errorPasswordCharacters';
+const errorPasswordMix = 'errorPasswordMix';
 
 /// The shortest password allowed on sign up: 8, the minimum NIST
 /// recommends (Firebase itself accepts 6). Also shown in the helper text.
@@ -36,15 +37,17 @@ String? validateEmail(String? email) {
 /// and spaces (printable ASCII), [kMinPasswordLength] to
 /// [kMaxPasswordLength] characters. Arabic letters and digits are refused:
 /// the same password must be typed on any keyboard, and Firebase's reset
-/// page and other devices may not offer the Arabic layout. A mix of
-/// character kinds is suggested by the strength meter, never required
-/// (NIST SP 800-63B, OWASP).
+/// page and other devices may not offer the Arabic layout. It must have
+/// all four [PasswordCharKind]s: an uppercase and a lowercase English
+/// letter, a digit and a symbol (the team's rule; a space counts as a
+/// symbol).
 ///
 /// Refused, in this order: empty, too short, too long, other characters,
 /// a password in [commonPasswords] (lowercase, compared ignoring case), one
 /// repeated character, a straight run of letters or digits ("abcdefgh",
-/// "87654321"), and one that contains the name part of [email] (before
-/// the @, when it has 3 or more characters).
+/// "87654321"), one that contains the name part of [email] (before the @,
+/// when it has 3 or more characters), and last one missing a kind of
+/// character, so the more specific message shows first.
 String? validatePassword(
   String? password, {
   String email = '',
@@ -62,7 +65,31 @@ String? validatePassword(
   if (isStraightSequence(lower)) return errorPasswordSequence;
   final name = emailName(email);
   if (name.length >= 3 && lower.contains(name)) return errorPasswordHasEmail;
+  if (passwordKinds(value).length < PasswordCharKind.values.length) {
+    return errorPasswordMix;
+  }
   return null;
+}
+
+/// The kinds of character a sign-up password must mix.
+enum PasswordCharKind { uppercase, lowercase, number, symbol }
+
+/// The kinds of character [password] has. Anything that is not an English
+/// letter or a digit counts as a symbol, the space included.
+Set<PasswordCharKind> passwordKinds(String password) {
+  final kinds = <PasswordCharKind>{};
+  for (final c in password.codeUnits) {
+    if (c >= 0x41 && c <= 0x5a) {
+      kinds.add(PasswordCharKind.uppercase);
+    } else if (c >= 0x61 && c <= 0x7a) {
+      kinds.add(PasswordCharKind.lowercase);
+    } else if (_isAsciiDigit(c)) {
+      kinds.add(PasswordCharKind.number);
+    } else {
+      kinds.add(PasswordCharKind.symbol);
+    }
+  }
+  return kinds;
 }
 
 /// True when every character is printable ASCII: English letters, digits,

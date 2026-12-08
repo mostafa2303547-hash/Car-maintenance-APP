@@ -187,7 +187,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String passwordHelper(int min, int max) {
-    return 'من $min إلى $max حرفًا: حروف إنجليزية وأرقام ورموز مثل !@#\$% ومسافات.';
+    return 'من $min إلى $max حرفًا إنجليزيًا: حرف كبير وصغير ورقم ورمز مثل !@#\$%.';
   }
 
   @override
@@ -198,6 +198,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errorPasswordCharacters =>
       'استخدم حروفًا إنجليزية وأرقامًا ورموزًا ومسافات فقط.';
+
+  @override
+  String get errorPasswordMix =>
+      'استخدم حرفًا كبيرًا وحرفًا صغيرًا ورقمًا ورمزًا واحدًا على الأقل.';
 
   @override
   String get errorPasswordCommon =>
@@ -230,7 +234,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get passwordStrengthStrong => 'قوية';
 
   @override
-  String get passwordMixTip => 'المزج يجعلها أقوى (اختياري):';
+  String get passwordMixTip => 'يجب أن تحتوي على:';
 
   @override
   String get passwordMixUppercase => 'حرف كبير A-Z';
