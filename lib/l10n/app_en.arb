@@ -150,22 +150,6 @@
     "description": "Appearance option: follow the phone's setting."
   },
 
-  "galleryTitle": "Widget gallery",
-  "@galleryTitle": {
-    "description": "Debug builds only: screen showing every shared widget."
-  },
-  "galleryStatusChips": "Status chips",
-  "@galleryStatusChips": {
-    "description": "Debug builds only: gallery section."
-  },
-  "galleryCategoryIcons": "Category icons",
-  "@galleryCategoryIcons": {
-    "description": "Debug builds only: gallery section."
-  },
-  "galleryEmptyState": "Empty state",
-  "@galleryEmptyState": {
-    "description": "Debug builds only: gallery section."
-  },
 
   "errorFieldRequired": "This field is required.",
   "@errorFieldRequired": {

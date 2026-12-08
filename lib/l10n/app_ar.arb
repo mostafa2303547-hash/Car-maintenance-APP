@@ -42,10 +42,6 @@
   "themeLight": "فاتح",
   "themeSystem": "تلقائي",
 
-  "galleryTitle": "معرض العناصر",
-  "galleryStatusChips": "شارات الحالة",
-  "galleryCategoryIcons": "أيقونات الفئات",
-  "galleryEmptyState": "الحالة الفارغة",
 
   "errorFieldRequired": "هذا الحقل مطلوب.",
   "errorEmailInvalid": "أدخل عنوان بريد إلكتروني صحيحًا.",

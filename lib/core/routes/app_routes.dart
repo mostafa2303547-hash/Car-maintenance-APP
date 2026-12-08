@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../features/auth/views/forgot_password_view.dart';
@@ -7,7 +6,6 @@ import '../../features/auth/views/sign_up_view.dart';
 import '../../features/auth/views/splash_view.dart';
 import '../../features/cars/views/car_form_view.dart';
 import '../../features/cars/views/car_list_view.dart';
-import '../../features/settings/views/widget_gallery_view.dart';
 import 'main_shell.dart';
 
 /// Route names for Navigator.pushNamed. Register a screen's builder in
@@ -43,9 +41,6 @@ abstract final class AppRoutes {
   static const spendingInsights = '/repairs/insights';
   static const shopForm = '/shops/form';
 
-  /// Debug builds only: every shared widget in dark and light.
-  static const widgetGallery = '/debug/widget-gallery';
-
   static Map<String, WidgetBuilder> get routes => {
     splash: (_) => const SplashView(),
     login: (_) => const LoginView(),
@@ -54,6 +49,5 @@ abstract final class AppRoutes {
     main: (_) => const MainShell(),
     carList: (_) => const CarListView(),
     carForm: (_) => const CarFormView(),
-    if (kDebugMode) widgetGallery: (_) => const WidgetGalleryView(),
   };
 }

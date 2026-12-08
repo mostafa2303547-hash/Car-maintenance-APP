@@ -314,30 +314,6 @@ abstract class AppLocalizations {
   /// **'System'**
   String get themeSystem;
 
-  /// Debug builds only: screen showing every shared widget.
-  ///
-  /// In en, this message translates to:
-  /// **'Widget gallery'**
-  String get galleryTitle;
-
-  /// Debug builds only: gallery section.
-  ///
-  /// In en, this message translates to:
-  /// **'Status chips'**
-  String get galleryStatusChips;
-
-  /// Debug builds only: gallery section.
-  ///
-  /// In en, this message translates to:
-  /// **'Category icons'**
-  String get galleryCategoryIcons;
-
-  /// Debug builds only: gallery section.
-  ///
-  /// In en, this message translates to:
-  /// **'Empty state'**
-  String get galleryEmptyState;
-
   /// Form field error.
   ///
   /// In en, this message translates to:

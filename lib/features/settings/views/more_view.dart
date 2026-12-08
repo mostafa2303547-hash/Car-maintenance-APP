@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -282,13 +281,6 @@ class _MoreBodyState extends State<_MoreBody> {
                 message: l10n.aboutMessage(kAppVersion),
               ),
             ),
-            if (kDebugMode)
-              AppListRow(
-                leading: tile(Icons.widgets_rounded),
-                title: l10n.galleryTitle,
-                onTap: () =>
-                    Navigator.pushNamed(context, AppRoutes.widgetGallery),
-              ),
             AppListRow(
               leading: tile(Icons.logout_rounded),
               title: l10n.logoutTitle,

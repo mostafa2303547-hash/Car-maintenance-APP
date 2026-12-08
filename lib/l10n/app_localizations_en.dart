@@ -120,18 +120,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeSystem => 'System';
 
   @override
-  String get galleryTitle => 'Widget gallery';
-
-  @override
-  String get galleryStatusChips => 'Status chips';
-
-  @override
-  String get galleryCategoryIcons => 'Category icons';
-
-  @override
-  String get galleryEmptyState => 'Empty state';
-
-  @override
   String get errorFieldRequired => 'This field is required.';
 
   @override

@@ -120,18 +120,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get themeSystem => 'تلقائي';
 
   @override
-  String get galleryTitle => 'معرض العناصر';
-
-  @override
-  String get galleryStatusChips => 'شارات الحالة';
-
-  @override
-  String get galleryCategoryIcons => 'أيقونات الفئات';
-
-  @override
-  String get galleryEmptyState => 'الحالة الفارغة';
-
-  @override
   String get errorFieldRequired => 'هذا الحقل مطلوب.';
 
   @override
