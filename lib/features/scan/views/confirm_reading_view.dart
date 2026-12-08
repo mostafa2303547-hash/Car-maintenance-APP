@@ -1,101 +1,155 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../../core/controllers/language_controller.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_tokens.dart';
-import '../../../core/models/odometer_reading.dart';
+import '../../../core/utils/formatters.dart';
+import '../../../core/widgets/adaptive/adaptive.dart';
 import '../../../l10n/app_localizations.dart';
+import '../controllers/scan_controller.dart';
+import '../widgets/scan_messages.dart';
 
-class ReadingInput {
-  const ReadingInput({required this.value, required this.source});
-
-  final int value;
-  final ReadingSource source;
-}
-
+/// The number read from the photo, which the user can correct, or an empty
+/// field for "Type it manually". Pushed by [ScanView] with its
+/// [ScanController]; pops with true once the reading is saved.
 class ConfirmReadingView extends StatefulWidget {
-  const ConfirmReadingView({super.key, this.image, this.detectedNumber});
-
-  final File? image;
-  final String? detectedNumber;
+  const ConfirmReadingView({super.key});
 
   @override
   State<ConfirmReadingView> createState() => _ConfirmReadingViewState();
 }
 
 class _ConfirmReadingViewState extends State<ConfirmReadingView> {
-  late final TextEditingController _numberController;
-  String? _error;
+  final _reading = TextEditingController();
+  bool _filled = false;
 
   @override
-  void initState() {
-    super.initState();
-    _numberController = TextEditingController(
-      text: widget.detectedNumber ?? '',
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_filled) return;
+    _filled = true;
+    final detected = int.tryParse(
+      context.read<ScanController>().detectedNumber ?? '',
     );
-  }
-
-  void _confirm() {
-    final value = int.tryParse(_numberController.text.trim());
-    if (value == null || value < 0) {
-      setState(() => _error = AppLocalizations.of(context)!.readingInvalid);
-      return;
-    }
-
-    Navigator.pop(
-      context,
-      ReadingInput(
-        value: value,
-        source: widget.image == null
-            ? ReadingSource.manual
-            : ReadingSource.camera,
-      ),
-    );
+    if (detected == null) return;
+    final language = context.read<LanguageController>().languageCode;
+    _reading.text = formatNumber(detected, language);
   }
 
   @override
   void dispose() {
-    _numberController.dispose();
+    _reading.dispose();
     super.dispose();
+  }
+
+  Future<void> _save() async {
+    FocusScope.of(context).unfocus();
+    final controller = context.read<ScanController>();
+    var result = controller.save(_reading.text);
+    if (result == ReadingSaveResult.needsConfirm) {
+      final l10n = AppLocalizations.of(context)!;
+      final sure = await showAppConfirmDialog(
+        context,
+        title: l10n.readingWarningTitle,
+        message: l10n.readingWarningMessage,
+        confirmLabel: l10n.saveAnyway,
+      );
+      if (!sure || !mounted) return;
+      result = controller.save(_reading.text, confirmed: true);
+    }
+    if (result == ReadingSaveResult.saved && mounted) {
+      Navigator.pop(context, true);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.confirmReadingTitle)),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpace.s4),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (widget.image != null) ...[
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(AppRadius.lg),
-                  child: Image.file(
-                    widget.image!,
-                    height: 220,
-                    fit: BoxFit.contain,
-                  ),
-                ),
-                const SizedBox(height: AppSpace.s4),
-              ],
-              TextField(
-                controller: _numberController,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: l10n.odometerReadingLabel,
-                  suffixText: 'km',
-                  errorText: _error,
-                ),
+    final controller = context.watch<ScanController>();
+    final language = context.watch<LanguageController>().languageCode;
+    final ios = context.isCupertino;
+    final photo = controller.photoPath;
+    final currentKm = formatNumber(controller.car.currentOdometer, language);
+
+    return AppFormScaffold(
+      horizontalPadding: AppSpace.s4,
+      top: AppFormBar(
+        title: photo == null
+            ? l10n.manualReadingTitle
+            : l10n.confirmReadingTitle,
+        onSave: _save,
+        saveTooltip: l10n.saveTooltip,
+      ),
+      form: [
+        const SizedBox(height: AppSpace.s4),
+        Padding(
+          padding: const EdgeInsetsDirectional.symmetric(
+            horizontal: AppSpace.s2,
+          ),
+          child: Text(
+            photo == null ? l10n.manualReadingIntro : l10n.confirmReadingIntro,
+            style:
+                (ios ? AppText.iosBody : Theme.of(context).textTheme.bodyLarge)
+                    ?.copyWith(color: context.colors.inkMuted),
+          ),
+        ),
+        const SizedBox(height: AppSpace.s6),
+        if (photo != null) ...[
+          _Photo(path: photo),
+          const SizedBox(height: AppSpace.s4),
+        ],
+        if (controller.issue == ScanIssue.noNumber) ...[
+          AppErrorBanner(message: l10n.scanIssue(ScanIssue.noNumber)),
+          const SizedBox(height: AppSpace.s4),
+        ],
+        AppTextField(
+          controller: _reading,
+          label: l10n.odometerReadingLabel,
+          helperText: l10n.readingCurrentHelper(currentKm),
+          errorText: l10n.readingFieldError(controller.readingError, currentKm),
+          keyboardType: TextInputType.number,
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) => _save(),
+          onFocusLost: () => controller.checkReading(_reading.text),
+        ),
+      ],
+      bottom: [
+        AppPrimaryButton(label: l10n.saveReadingButton, onPressed: _save),
+      ],
+    );
+  }
+}
+
+/// The photo being read. It stays on the phone and is never uploaded.
+class _Photo extends StatelessWidget {
+  const _Photo({required this.path});
+
+  final String path;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadius.xl),
+      child: AspectRatio(
+        aspectRatio: 4 / 3,
+        child: ColoredBox(
+          color: c.surfaceHigh,
+          child: Image.file(
+            File(path),
+            fit: BoxFit.cover,
+            excludeFromSemantics: true,
+            errorBuilder: (_, _, _) => Center(
+              child: Icon(
+                Icons.image_not_supported_rounded,
+                color: c.inkMuted,
+                size: AppSize.iconTile,
               ),
-              const SizedBox(height: AppSpace.s4),
-              FilledButton(
-                onPressed: _confirm,
-                child: Text(l10n.confirmReadingButton),
-              ),
-            ],
+            ),
           ),
         ),
       ),

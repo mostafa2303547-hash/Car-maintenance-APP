@@ -1,121 +1,201 @@
-import 'dart:io';
-
 import 'package:flutter/foundation.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 import '../../../core/data/car_repository.dart';
 import '../../../core/models/car.dart';
 import '../../../core/models/odometer_reading.dart';
-import '../../../core/services/ocr_service.dart';
+import '../../cars/car_form_validator.dart';
+import 'odometer_scanner.dart';
 import 'odometer_validator.dart';
 
+/// Why the scan screen shows a message instead of going on.
+enum ScanIssue {
+  /// The camera was refused; asking again may work.
+  cameraDenied,
+
+  /// The camera is off in the phone's settings.
+  cameraBlocked,
+
+  /// The photo was read but no number was found. The confirm screen still
+  /// opens, empty, so the user can type it.
+  noNumber,
+
+  /// The camera, the gallery or the reader failed.
+  failed,
+}
+
+/// The result of [ScanController.save].
+enum ReadingSaveResult {
+  saved,
+
+  /// Much higher than expected: the view asks, then calls [ScanController.save]
+  /// again with `confirmed: true`.
+  needsConfirm,
+
+  /// Not saved; [ScanController.readingError] says why.
+  invalid,
+}
+
+/// ARB key: the reading is lower than the car's current odometer.
+const readingErrorLower = 'readingLowerThan';
+
+/// The Scan odometer screen and its confirm screen: takes or picks a photo,
+/// reads the number on the phone, checks the reading and saves it.
 class ScanController extends ChangeNotifier {
   ScanController({
     required this.car,
     required CarRepository carRepository,
-    OcrService? ocrService,
-    ImagePicker? imagePicker,
-  }) : _carRepository = carRepository,
-       _ocrService = ocrService ?? OcrService(),
-       _imagePicker = imagePicker ?? ImagePicker();
+    required this._scanner,
+    DateTime Function()? clock,
+  }) : _cars = carRepository,
+       _clock = clock ?? DateTime.now;
 
+  /// The selected car when the screen opened.
   final Car car;
-  final CarRepository _carRepository;
-  final OcrService _ocrService;
-  final ImagePicker _imagePicker;
+  final CarRepository _cars;
+  final OdometerScanner _scanner;
+  final DateTime Function() _clock;
 
-  File? selectedImage;
+  /// The photo being confirmed; null for manual entry.
+  String? photoPath;
+
+  /// The number read from [photoPath], or null.
   String? detectedNumber;
-  bool isLoading = false;
-  bool permissionDenied = false;
-  String? error;
 
-  Future<void> takePhoto() async {
-    permissionDenied = false;
-    error = null;
-    selectedImage = null;
-    detectedNumber = null;
+  bool isBusy = false;
+  ScanIssue? issue;
 
+  /// ARB key of the reading field's error, or null.
+  String? readingError;
+
+  bool _disposed = false;
+
+  /// Asks for the camera, takes a photo and reads it. Returns true when a
+  /// photo is ready for the confirm screen.
+  Future<bool> takePhoto() async {
+    if (isBusy) return false;
+    _start();
     try {
-      final permission = await Permission.camera.request();
-      if (!permission.isGranted) {
-        permissionDenied = true;
-        notifyListeners();
-        return;
+      final access = await _scanner.requestCamera();
+      if (access != CameraAccess.granted) {
+        issue = access == CameraAccess.blocked
+            ? ScanIssue.cameraBlocked
+            : ScanIssue.cameraDenied;
+        return false;
       }
-      await _pickImage(ImageSource.camera);
+      return await _readPhoto(fromCamera: true);
     } catch (_) {
-      error = 'scanFailed';
-      notifyListeners();
-    }
-  }
-
-  Future<void> pickFromGallery() async {
-    permissionDenied = false;
-    error = null;
-    // image_picker uses Android's system Photo Picker. No broad storage
-    // permission is needed for the selected photo.
-    await _pickImage(ImageSource.gallery);
-  }
-
-  Future<void> _pickImage(ImageSource source) async {
-    selectedImage = null;
-    detectedNumber = null;
-    try {
-      isLoading = true;
-      notifyListeners();
-
-      final picked = await _imagePicker.pickImage(source: source);
-      if (picked == null) return;
-
-      selectedImage = File(picked.path);
-      detectedNumber = await _ocrService.readOdometer(selectedImage!);
-      if (detectedNumber == null) {
-        error = 'noNumber';
-      }
-    } catch (_) {
-      error = 'scanFailed';
+      issue = ScanIssue.failed;
+      return false;
     } finally {
-      isLoading = false;
-      notifyListeners();
+      _finish();
     }
   }
 
-  OdometerValidation validateReading(int value, DateTime now) {
-    return OdometerValidator.validate(
+  /// Picks a photo from the gallery and reads it. Returns true when a photo
+  /// is ready for the confirm screen.
+  Future<bool> pickFromGallery() async {
+    if (isBusy) return false;
+    _start();
+    try {
+      return await _readPhoto(fromCamera: false);
+    } catch (_) {
+      issue = ScanIssue.failed;
+      return false;
+    } finally {
+      _finish();
+    }
+  }
+
+  /// "Type it manually": the confirm screen without a photo.
+  void startManualEntry() {
+    photoPath = null;
+    detectedNumber = null;
+    issue = null;
+    readingError = null;
+    notifyListeners();
+  }
+
+  Future<void> openSettings() => _scanner.openSettings();
+
+  /// Checks [text] and saves it as the car's new reading. A reading much
+  /// higher than expected needs [confirmed].
+  ReadingSaveResult save(String text, {bool confirmed = false}) {
+    final error = validateOdometer(text);
+    if (error != null) return _invalid(error);
+    final value = parseKm(text)!;
+
+    final check = OdometerValidator.validate(
       currentOdometer: car.currentOdometer,
       newReading: value,
       weeklyKm: car.weeklyKm,
       lastReadingDate: car.lastReadingDate,
-      now: now,
+      now: _clock(),
     );
-  }
-
-  /// Returns lower, warning, or saved. The view asks the user before calling
-  /// again with [allowWarning] when the result is warning.
-  String saveReading({
-    required int value,
-    required ReadingSource source,
-    bool allowWarning = false,
-  }) {
-    final validation = validateReading(value, DateTime.now());
-    if (validation == OdometerValidation.lower) return 'lower';
-    if (validation == OdometerValidation.warning && !allowWarning) {
-      return 'warning';
+    if (check == OdometerValidation.lower) return _invalid(readingErrorLower);
+    if (check == OdometerValidation.warning && !confirmed) {
+      _setReadingError(null);
+      return ReadingSaveResult.needsConfirm;
     }
 
     try {
-      _carRepository.addReading(car, value, source);
-      return 'saved';
+      _cars.addReading(
+        car,
+        value,
+        photoPath == null ? ReadingSource.manual : ReadingSource.camera,
+      );
     } on ArgumentError {
-      return 'lower';
+      return _invalid(readingErrorLower);
     }
+    _setReadingError(null);
+    return ReadingSaveResult.saved;
+  }
+
+  /// Checks the field when the user leaves it, without saving.
+  void checkReading(String text) {
+    final error = validateOdometer(text);
+    if (error != null) return _setReadingError(error);
+    final value = parseKm(text)!;
+    _setReadingError(value < car.currentOdometer ? readingErrorLower : null);
+  }
+
+  Future<bool> _readPhoto({required bool fromCamera}) async {
+    final path = await _scanner.pickPhoto(fromCamera: fromCamera);
+    if (path == null) return false;
+    photoPath = path;
+    detectedNumber = await _scanner.readNumber(path);
+    if (detectedNumber == null) issue = ScanIssue.noNumber;
+    return true;
+  }
+
+  void _start() {
+    isBusy = true;
+    issue = null;
+    readingError = null;
+    photoPath = null;
+    detectedNumber = null;
+    notifyListeners();
+  }
+
+  void _finish() {
+    isBusy = false;
+    if (!_disposed) notifyListeners();
+  }
+
+  ReadingSaveResult _invalid(String key) {
+    _setReadingError(key);
+    return ReadingSaveResult.invalid;
+  }
+
+  void _setReadingError(String? key) {
+    if (readingError == key) return;
+    readingError = key;
+    notifyListeners();
   }
 
   @override
   void dispose() {
-    _ocrService.dispose();
+    _disposed = true;
+    _scanner.dispose();
     super.dispose();
   }
 }

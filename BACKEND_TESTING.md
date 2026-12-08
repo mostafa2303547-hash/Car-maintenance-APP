@@ -21,6 +21,7 @@ flutter analyze
 ```bash
 flutter test test/features/scan/controllers/odometer_validator_test.dart
 flutter test test/features/scan/controllers/scan_controller_test.dart
+flutter test test/features/scan/scan_views_test.dart
 flutter test test/core/services/ocr_service_test.dart
 flutter test test/core/services/reminder_calculator_test.dart
 flutter test test/core/services/reminder_scheduler_test.dart
@@ -42,21 +43,6 @@ These are unit tests for backend/business logic. They do not connect to the live
 
 Copy the complete terminal output, especially the first error and the test name. Do not edit Firebase configuration or production data to make a unit test pass.
 
-## Temporary Odometer UI Test Screen
+## Trying the odometer screens
 
-In debug mode (`flutter run`), the app opens the temporary **Odometer UI Test** screen.
-
-- It uses a temporary in-memory `TestCarRepository` with a sample Toyota Corolla.
-- The starting odometer is 120,000 km.
-- Manual entries, camera/gallery OCR results, validation, warning confirmation, and reading history can be exercised from the UI.
-- The temporary repository does **not** write readings to Firebase. Its data is reset when the app restarts or when **Reset test data** is tapped.
-- Release builds continue to open the regular app home. The temporary screen and route are registered only in debug mode.
-
-To try it:
-
-```bash
-flutter pub get
-flutter run
-```
-
-Tap **Open odometer feature**. Test a lower reading (for example, 119000), a normal higher reading (for example, 120300), and a very high reading (for example, 130000) to see rejection, normal save, and warning confirmation. Camera and gallery OCR require a physical device or a supported emulator and a clear odometer photo.
+The temporary Odometer UI Test screen is gone: Scan odometer now opens from Home (the floating button on Android, the button in the odometer card on iPhone) for the selected car, after signing in. Test a lower reading (it is refused under the field), a normal higher reading (saved, Home says so) and a much higher one (asks first). Widget tests for the same cases are in `test/features/scan/scan_views_test.dart`.

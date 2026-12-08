@@ -676,10 +676,6 @@
   "@scanOdometer": {
     "description": "Home: button that opens the odometer camera."
   },
-  "scanComingSoon": "Scanning isn't ready yet.",
-  "@scanComingSoon": {
-    "description": "Home: toast while the scan screen is not built yet."
-  },
   "upcomingTitle": "Upcoming",
   "@upcomingTitle": {
     "description": "Home: card with the most urgent part reminders."
@@ -765,31 +761,59 @@
 
   "scanOdometerTitle": "Scan odometer",
   "cameraPermissionDenied": "Camera permission was denied. Allow camera access in Settings to take a photo.",
-  "openSettings": "Open settings",
   "takePhoto": "Take photo",
   "chooseFromGallery": "Choose from gallery",
   "typeManually": "Type it manually",
   "confirmReadingTitle": "Confirm odometer reading",
   "odometerReadingLabel": "Odometer reading",
-  "confirmReadingButton": "Confirm reading",
-  "readingInvalid": "Enter a valid number of kilometres.",
-  "readingLowerError": "The reading cannot be lower than the car's current odometer.",
   "readingWarningTitle": "Check this reading",
   "readingWarningMessage": "This reading is much higher than expected. Do you want to save it anyway?",
-  "cancel": "Cancel",
   "saveAnyway": "Save anyway",
   "readingSaved": "Odometer reading saved.",
   "odometerNumberNotFound": "We could not detect the odometer number. You can correct it or type it manually.",
   "scanFailed": "Could not read this photo. Try another photo or enter the number manually.",
-  "sendTestNotification": "Send test notification",
-  "pendingNotificationsTitle": "Pending notifications",
-  "noPendingNotifications": "No pending notifications.",
-  "close": "Close",
   "notificationChannelName": "Maintenance reminders",
   "notificationChannelDescription": "Car maintenance notifications",
-  "testNotificationTitle": "Test notifications",
-  "testNotificationBody": "Maintenance notifications are working.",
   "maintenanceReminderTitle": "Car maintenance reminder",
   "maintenanceDueText": "maintenance is due",
-  "maintenanceApproachingText": "maintenance is approaching"
+  "maintenanceApproachingText": "maintenance is approaching",
+
+  "scanIntro": "Take a clear photo of the odometer. The photo stays on your phone; only the number is saved.",
+  "@scanIntro": {
+    "description": "Scan: the line under the title."
+  },
+  "scanCurrentReading": "Current reading",
+  "@scanCurrentReading": {
+    "description": "Scan: caption above the car's current odometer."
+  },
+  "manualReadingTitle": "Enter reading",
+  "@manualReadingTitle": {
+    "description": "Confirm screen title when there is no photo (Type it manually)."
+  },
+  "confirmReadingIntro": "Check the number we read and correct it if needed.",
+  "@confirmReadingIntro": {
+    "description": "Confirm screen: the line under the title, with a photo."
+  },
+  "manualReadingIntro": "Type the number on your odometer.",
+  "@manualReadingIntro": {
+    "description": "Confirm screen: the line under the title, without a photo."
+  },
+  "saveReadingButton": "Save reading",
+  "@saveReadingButton": {
+    "description": "Confirm screen: the main button."
+  },
+  "readingCurrentHelper": "Current: {km} km",
+  "@readingCurrentHelper": {
+    "description": "Confirm screen: helper under the reading field.",
+    "placeholders": {
+      "km": { "type": "String" }
+    }
+  },
+  "readingLowerThan": "Can't be lower than the current reading ({km} km).",
+  "@readingLowerThan": {
+    "description": "Confirm screen: the reading is lower than the car's odometer.",
+    "placeholders": {
+      "km": { "type": "String" }
+    }
+  }
 }

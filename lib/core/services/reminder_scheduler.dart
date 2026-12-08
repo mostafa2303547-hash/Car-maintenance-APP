@@ -32,16 +32,12 @@ class ReminderCandidate {
 /// App-wide listener. Screens never call this class.
 class ReminderScheduler {
   ReminderScheduler({
-    required FirebaseAuth auth,
-    required FirebaseFirestore firestore,
-    required NotificationService notifications,
-    required LanguageController languageController,
+    required this._auth,
+    required this._firestore,
+    required this._notifications,
+    required this._languageController,
     DateTime Function()? clock,
-  }) : _auth = auth,
-       _firestore = firestore,
-       _notifications = notifications,
-       _languageController = languageController,
-       _clock = clock ?? DateTime.now;
+  }) : _clock = clock ?? DateTime.now;
 
   final FirebaseAuth _auth;
   final FirebaseFirestore _firestore;
@@ -78,10 +74,7 @@ class ReminderScheduler {
 
     if (firebaseUser == null) return;
 
-    final store = FirestoreStore(
-      firestore: _firestore,
-      uid: firebaseUser.uid,
-    );
+    final store = FirestoreStore(firestore: _firestore, uid: firebaseUser.uid);
     final userRepository = UserRepository(store);
     final carRepository = CarRepository(store);
     final partRepository = PartRepository(store);
@@ -99,11 +92,7 @@ class ReminderScheduler {
     });
   }
 
-  void _updateCars(
-    List<Car> cars,
-    PartRepository repository,
-    int generation,
-  ) {
+  void _updateCars(List<Car> cars, PartRepository repository, int generation) {
     final currentIds = cars.map((car) => car.id).toSet();
     final removedIds = _partSubscriptions.keys
         .where((id) => !currentIds.contains(id))
@@ -121,7 +110,9 @@ class ReminderScheduler {
 
     for (final car in cars) {
       if (_partSubscriptions.containsKey(car.id)) continue;
-      _partSubscriptions[car.id] = repository.watchParts(car.id).listen((parts) {
+      _partSubscriptions[car.id] = repository.watchParts(car.id).listen((
+        parts,
+      ) {
         if (generation != _sessionGeneration) return;
         _parts[car.id] = parts;
         _refreshReminders();
@@ -171,7 +162,8 @@ class ReminderScheduler {
       await _notifications.schedule(
         id: candidate.id,
         title: l10n.maintenanceReminderTitle,
-        body: '${candidate.partName}: ${candidate.isDueDate ? l10n.maintenanceDueText : l10n.maintenanceApproachingText}',
+        body:
+            '${candidate.partName}: ${candidate.isDueDate ? l10n.maintenanceDueText : l10n.maintenanceApproachingText}',
         date: candidate.date,
         isArabic: isArabic,
         channelName: l10n.notificationChannelName,
@@ -194,10 +186,7 @@ class ReminderScheduler {
     final candidates = <ReminderCandidate>[];
     for (final car in cars) {
       for (final part in partsByCar[car.id] ?? const <Part>[]) {
-        final dates = ReminderCalculator.calculate(
-          car: car,
-          part: part,
-        );
+        final dates = ReminderCalculator.calculate(car: car, part: part);
         final notifyDate = dates.notifyDate;
         final dueDate = dates.dueDate;
 
@@ -241,10 +230,9 @@ class ReminderScheduler {
     required DateTime now,
     int limit = 60,
   }) {
-    final upcoming = candidates
-        .where((candidate) => candidate.date.isAfter(now))
-        .toList()
-      ..sort((a, b) => a.date.compareTo(b.date));
+    final upcoming =
+        candidates.where((candidate) => candidate.date.isAfter(now)).toList()
+          ..sort((a, b) => a.date.compareTo(b.date));
     return upcoming.take(limit).toList();
   }
 

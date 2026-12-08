@@ -992,12 +992,6 @@ abstract class AppLocalizations {
   /// **'Scan odometer'**
   String get scanOdometer;
 
-  /// Home: toast while the scan screen is not built yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Scanning isn\'t ready yet.'**
-  String get scanComingSoon;
-
   /// Home: card with the most urgent part reminders.
   ///
   /// In en, this message translates to:
@@ -1076,12 +1070,6 @@ abstract class AppLocalizations {
   /// **'Camera permission was denied. Allow camera access in Settings to take a photo.'**
   String get cameraPermissionDenied;
 
-  /// No description provided for @openSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Open settings'**
-  String get openSettings;
-
   /// No description provided for @takePhoto.
   ///
   /// In en, this message translates to:
@@ -1112,24 +1100,6 @@ abstract class AppLocalizations {
   /// **'Odometer reading'**
   String get odometerReadingLabel;
 
-  /// No description provided for @confirmReadingButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm reading'**
-  String get confirmReadingButton;
-
-  /// No description provided for @readingInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid number of kilometres.'**
-  String get readingInvalid;
-
-  /// No description provided for @readingLowerError.
-  ///
-  /// In en, this message translates to:
-  /// **'The reading cannot be lower than the car\'s current odometer.'**
-  String get readingLowerError;
-
   /// No description provided for @readingWarningTitle.
   ///
   /// In en, this message translates to:
@@ -1141,12 +1111,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This reading is much higher than expected. Do you want to save it anyway?'**
   String get readingWarningMessage;
-
-  /// No description provided for @cancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get cancel;
 
   /// No description provided for @saveAnyway.
   ///
@@ -1172,30 +1136,6 @@ abstract class AppLocalizations {
   /// **'Could not read this photo. Try another photo or enter the number manually.'**
   String get scanFailed;
 
-  /// No description provided for @sendTestNotification.
-  ///
-  /// In en, this message translates to:
-  /// **'Send test notification'**
-  String get sendTestNotification;
-
-  /// No description provided for @pendingNotificationsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending notifications'**
-  String get pendingNotificationsTitle;
-
-  /// No description provided for @noPendingNotifications.
-  ///
-  /// In en, this message translates to:
-  /// **'No pending notifications.'**
-  String get noPendingNotifications;
-
-  /// No description provided for @close.
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get close;
-
   /// No description provided for @notificationChannelName.
   ///
   /// In en, this message translates to:
@@ -1207,18 +1147,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Car maintenance notifications'**
   String get notificationChannelDescription;
-
-  /// No description provided for @testNotificationTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Test notifications'**
-  String get testNotificationTitle;
-
-  /// No description provided for @testNotificationBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Maintenance notifications are working.'**
-  String get testNotificationBody;
 
   /// No description provided for @maintenanceReminderTitle.
   ///
@@ -1237,6 +1165,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'maintenance is approaching'**
   String get maintenanceApproachingText;
+
+  /// Scan: the line under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a clear photo of the odometer. The photo stays on your phone; only the number is saved.'**
+  String get scanIntro;
+
+  /// Scan: caption above the car's current odometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Current reading'**
+  String get scanCurrentReading;
+
+  /// Confirm screen title when there is no photo (Type it manually).
+  ///
+  /// In en, this message translates to:
+  /// **'Enter reading'**
+  String get manualReadingTitle;
+
+  /// Confirm screen: the line under the title, with a photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the number we read and correct it if needed.'**
+  String get confirmReadingIntro;
+
+  /// Confirm screen: the line under the title, without a photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the number on your odometer.'**
+  String get manualReadingIntro;
+
+  /// Confirm screen: the main button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save reading'**
+  String get saveReadingButton;
+
+  /// Confirm screen: helper under the reading field.
+  ///
+  /// In en, this message translates to:
+  /// **'Current: {km} km'**
+  String readingCurrentHelper(String km);
+
+  /// Confirm screen: the reading is lower than the car's odometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be lower than the current reading ({km} km).'**
+  String readingLowerThan(String km);
 }
 
 class _AppLocalizationsDelegate

@@ -1,12 +1,15 @@
 import 'package:car_maintenance/core/models/part_status.dart';
 import 'package:car_maintenance/core/models/repair.dart';
+import 'package:car_maintenance/core/routes/app_routes.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/features/cars/views/car_form_view.dart';
 import 'package:car_maintenance/features/home/controllers/reminder_source.dart';
 import 'package:car_maintenance/features/home/views/home_view.dart';
+import 'package:car_maintenance/features/scan/views/scan_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../fakes/fake_odometer_scanner.dart';
 import '../../fakes/fake_reminder_source.dart';
 import '../../helpers/pump_app.dart';
 
@@ -60,7 +63,10 @@ void main() {
     final app = await pumpApp(
       tester,
       initialRoute: '/home',
-      extraRoutes: {'/home': (_) => const HomeView()},
+      extraRoutes: {
+        '/home': (_) => const HomeView(),
+        AppRoutes.scan: (_) => ScanView(scanner: FakeOdometerScanner()),
+      },
       language: language,
       platform: platform,
       theme: theme,
@@ -127,15 +133,24 @@ void main() {
     expect(find.text('Edit cars'), findsOneWidget);
   });
 
-  testWidgets('iOS: scan sits in the card and says it is not ready', (
+  testWidgets('iOS: scan sits in the card and opens Scan odometer', (
     tester,
   ) async {
     await pumpHome(tester, platform: TargetPlatform.iOS);
     expect(find.byType(FloatingActionButton), findsNothing);
     await tester.tap(find.text('Scan odometer'));
-    await tester.pump();
-    expect(find.text("Scanning isn't ready yet."), findsOneWidget);
-    await tester.pumpAndSettle(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(find.byType(ScanView), findsOneWidget);
+    expect(find.text('52,340 km'), findsOneWidget);
+  });
+
+  testWidgets('Android: the floating button opens Scan odometer', (
+    tester,
+  ) async {
+    await pumpHome(tester);
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(ScanView), findsOneWidget);
   });
 
   for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {

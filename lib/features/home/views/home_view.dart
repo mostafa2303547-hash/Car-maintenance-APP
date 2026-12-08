@@ -44,20 +44,17 @@ class HomeView extends StatelessWidget {
 class _HomeBody extends StatelessWidget {
   const _HomeBody();
 
-  /// The scan screen comes with module 4; until then Home says so.
-  static bool get _canScan => AppRoutes.routes.containsKey(AppRoutes.scan);
-
   /// The full reminders list comes with module 3.
   static bool get _canSeeAll =>
       AppRoutes.routes.containsKey(AppRoutes.reminders);
 
-  void _scan(BuildContext context) {
-    if (_canScan) {
-      Navigator.pushNamed(context, AppRoutes.scan);
-      return;
+  /// Opens Scan odometer for the selected car; says so when a reading is
+  /// saved.
+  Future<void> _scan(BuildContext context) async {
+    final saved = await Navigator.pushNamed<bool>(context, AppRoutes.scan);
+    if (saved == true && context.mounted) {
+      showAppToast(context, AppLocalizations.of(context)!.readingSaved);
     }
-    // TODO(4.x): remove this branch once the scan route is registered.
-    showAppToast(context, AppLocalizations.of(context)!.scanComingSoon);
   }
 
   void _addCar(BuildContext context) =>

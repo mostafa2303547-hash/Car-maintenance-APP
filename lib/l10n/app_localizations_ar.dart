@@ -503,9 +503,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scanOdometer => 'مسح العدّاد';
 
   @override
-  String get scanComingSoon => 'المسح غير متاح بعد.';
-
-  @override
   String get upcomingTitle => 'القادم';
 
   @override
@@ -572,9 +569,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'تم رفض إذن الكاميرا. اسمح باستخدام الكاميرا من الإعدادات لالتقاط صورة.';
 
   @override
-  String get openSettings => 'فتح الإعدادات';
-
-  @override
   String get takePhoto => 'التقاط صورة';
 
   @override
@@ -590,24 +584,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get odometerReadingLabel => 'قراءة العداد';
 
   @override
-  String get confirmReadingButton => 'تأكيد القراءة';
-
-  @override
-  String get readingInvalid => 'أدخل رقمًا صحيحًا لعدد الكيلومترات.';
-
-  @override
-  String get readingLowerError =>
-      'لا يمكن أن تكون القراءة أقل من قراءة العداد الحالية للسيارة.';
-
-  @override
   String get readingWarningTitle => 'راجع قراءة العداد';
 
   @override
   String get readingWarningMessage =>
       'القراءة أعلى بكثير من المتوقع. هل تريد حفظها على أي حال؟';
-
-  @override
-  String get cancel => 'إلغاء';
 
   @override
   String get saveAnyway => 'حفظ على أي حال';
@@ -624,28 +605,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذرت قراءة الصورة. جرّب صورة أخرى أو أدخل الرقم يدويًا.';
 
   @override
-  String get sendTestNotification => 'إرسال إشعار تجريبي';
-
-  @override
-  String get pendingNotificationsTitle => 'الإشعارات المجدولة';
-
-  @override
-  String get noPendingNotifications => 'لا توجد إشعارات مجدولة.';
-
-  @override
-  String get close => 'إغلاق';
-
-  @override
   String get notificationChannelName => 'تذكيرات الصيانة';
 
   @override
   String get notificationChannelDescription => 'تنبيهات صيانة السيارة';
-
-  @override
-  String get testNotificationTitle => 'اختبار الإشعارات';
-
-  @override
-  String get testNotificationBody => 'إشعارات الصيانة تعمل بنجاح.';
 
   @override
   String get maintenanceReminderTitle => 'تذكير صيانة السيارة';
@@ -655,4 +618,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get maintenanceApproachingText => 'اقترب موعد الصيانة';
+
+  @override
+  String get scanIntro =>
+      'التقط صورة واضحة للعداد. تبقى الصورة على هاتفك، ولا يُحفظ إلا الرقم.';
+
+  @override
+  String get scanCurrentReading => 'القراءة الحالية';
+
+  @override
+  String get manualReadingTitle => 'إدخال القراءة';
+
+  @override
+  String get confirmReadingIntro => 'راجع الرقم الذي قرأناه وصحّحه إن لزم.';
+
+  @override
+  String get manualReadingIntro => 'اكتب الرقم الظاهر على العداد.';
+
+  @override
+  String get saveReadingButton => 'حفظ القراءة';
+
+  @override
+  String readingCurrentHelper(String km) {
+    return 'الحالية: $km كم';
+  }
+
+  @override
+  String readingLowerThan(String km) {
+    return 'لا يمكن أن تكون أقل من القراءة الحالية ($km كم).';
+  }
 }
