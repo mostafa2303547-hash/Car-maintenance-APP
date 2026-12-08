@@ -24,6 +24,9 @@ void showAppToast(BuildContext context, String message) {
   messenger.showSnackBar(
     SnackBar(
       behavior: SnackBarBehavior.floating,
+      // With an action Flutter keeps a snackbar until it is tapped; a toast
+      // goes by itself (it otherwise sat over Home's Scan button).
+      persist: false,
       backgroundColor: c.ink,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.sm),
