@@ -104,6 +104,39 @@ class NotificationService {
     );
   }
 
+  /// Shows a reminder right away, for a part that is already due or
+  /// approaching when the app looks.
+  Future<void> showNow({
+    required int id,
+    required String title,
+    required String body,
+    required bool isArabic,
+    required String channelName,
+    required String channelDescription,
+  }) {
+    return _plugin.show(
+      id: id,
+      title: title,
+      body: body,
+      notificationDetails: NotificationDetails(
+        android: AndroidNotificationDetails(
+          isArabic ? 'maintenance_ar' : 'maintenance_en',
+          channelName,
+          channelDescription: channelDescription,
+          importance: Importance.high,
+          priority: Priority.high,
+        ),
+        iOS: const DarwinNotificationDetails(),
+      ),
+    );
+  }
+
+  /// Cancels the scheduled reminders; ones already shown stay in the
+  /// notification tray.
+  Future<void> cancelScheduled() => _plugin.cancelAllPendingNotifications();
+
+  /// Cancels the scheduled reminders and clears the shown ones (sign out,
+  /// notifications off).
   Future<void> cancelAll() => _plugin.cancelAll();
 
   Future<List<PendingNotificationRequest>> pendingNotifications() =>

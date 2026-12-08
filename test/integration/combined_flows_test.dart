@@ -212,11 +212,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(app.repositories.cars.readings['c1']!.last.value, 54800);
-    // The notify day is now past: only the (earlier) due day is left.
+    // The notify day is now past: the heads-up is shown right away and only
+    // the (earlier) due day is still scheduled.
     final after = candidates();
-    expect(after, hasLength(1));
-    expect(after.single.isDueDate, isTrue);
-    expect(after.single.date.isBefore(dueBefore), isTrue);
+    final late = after.where((c) => c.isLate).single;
+    expect(late.isDueDate, isFalse);
+    final scheduled = ReminderScheduler.keepNearest(after, now: DateTime.now());
+    expect(scheduled.single.isDueDate, isTrue);
+    expect(scheduled.single.date.isBefore(dueBefore), isTrue);
   });
 
   testWidgets('switching car makes Scan update the car on screen', (

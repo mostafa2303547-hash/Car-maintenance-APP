@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../controllers/language_controller.dart';
 import '../data/car_repository.dart';
@@ -11,22 +12,36 @@ import '../data/user_repository.dart';
 import '../models/app_user.dart';
 import '../models/car.dart';
 import '../models/part.dart';
+import '../models/part_status.dart';
 import '../../l10n/app_localizations.dart';
 import 'notification_service.dart';
 import 'reminder_calculator.dart';
 
+/// One notification for one part: the heads-up ([isDueDate] false) or the
+/// due reminder.
 class ReminderCandidate {
   const ReminderCandidate({
     required this.id,
     required this.partName,
     required this.date,
     required this.isDueDate,
+    this.lateKey,
   });
 
   final int id;
   final String partName;
+
+  /// When to show it. For a late one, the moment the scheduler looked.
   final DateTime date;
   final bool isDueDate;
+
+  /// Set when the part is already due or approaching, so the reminder's day
+  /// has passed (or its 9:00 has): it is shown right away, once. The key
+  /// names the part's current change cycle, so it is shown again only
+  /// after the part is changed and comes round again.
+  final String? lateKey;
+
+  bool get isLate => lateKey != null;
 }
 
 /// App-wide listener. Screens never call this class.
@@ -36,13 +51,18 @@ class ReminderScheduler {
     required this._firestore,
     required this._notifications,
     required this._languageController,
+    required this._prefs,
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
+
+  /// Where the keys of late reminders already shown are kept, on the phone.
+  static const shownLateKey = 'shownLateReminders';
 
   final FirebaseAuth _auth;
   final FirebaseFirestore _firestore;
   final NotificationService _notifications;
   final LanguageController _languageController;
+  final SharedPreferences _prefs;
   final DateTime Function() _clock;
 
   StreamSubscription<User?>? _authSubscription;
@@ -151,19 +171,41 @@ class ReminderScheduler {
     final now = _clock();
     final candidates = buildCandidates(_cars.values, _parts, now: now);
     final nearest = keepNearest(candidates, now: now, limit: 60);
+    final shown = _prefs.getStringList(shownLateKey) ?? const <String>[];
+    final late = lateToShow(candidates, shown);
     if (generation != _sessionGeneration) return;
-    await _notifications.cancelAll();
+    // Only the scheduled ones: a late reminder already in the tray stays.
+    await _notifications.cancelScheduled();
     if (generation != _sessionGeneration) return;
     final isArabic = _languageController.isArabic;
     final l10n = lookupAppLocalizations(_languageController.locale);
+    String body(ReminderCandidate candidate) =>
+        '${candidate.partName}: ${candidate.isDueDate ? l10n.maintenanceDueText : l10n.maintenanceApproachingText}';
+
+    for (final candidate in late) {
+      if (generation != _sessionGeneration) return;
+      await _notifications.showNow(
+        id: candidate.id,
+        title: l10n.maintenanceReminderTitle,
+        body: body(candidate),
+        isArabic: isArabic,
+        channelName: l10n.notificationChannelName,
+        channelDescription: l10n.notificationChannelDescription,
+      );
+    }
+    if (late.isNotEmpty) {
+      await _prefs.setStringList(
+        shownLateKey,
+        rememberShown(shown, late.map((c) => c.lateKey!)),
+      );
+    }
 
     for (final candidate in nearest) {
       if (generation != _sessionGeneration) return;
       await _notifications.schedule(
         id: candidate.id,
         title: l10n.maintenanceReminderTitle,
-        body:
-            '${candidate.partName}: ${candidate.isDueDate ? l10n.maintenanceDueText : l10n.maintenanceApproachingText}',
+        body: body(candidate),
         date: candidate.date,
         isArabic: isArabic,
         channelName: l10n.notificationChannelName,
@@ -176,8 +218,11 @@ class ReminderScheduler {
     }
   }
 
-  /// Builds the two possible reminders for each part using the supplied
-  /// clock. Kept pure so reminder scheduling can be tested without a phone.
+  /// Builds each part's reminders using the supplied clock: its heads-up
+  /// and due reminder on their days at [reminderHour] while those are ahead,
+  /// or one late reminder to show now when the part is already Due (or
+  /// Approaching and its heads-up time has passed). Kept pure so reminder
+  /// scheduling can be tested without a phone.
   static List<ReminderCandidate> buildCandidates(
     Iterable<Car> cars,
     Map<String, List<Part>> partsByCar, {
@@ -191,8 +236,29 @@ class ReminderScheduler {
         final reminder = calculator.forPart(part, car, today: now);
         final notifyDate = _atReminderTime(reminder.notifyDate);
         final dueDate = _atReminderTime(reminder.dueDate);
+        final dueIsLate =
+            reminder.status == PartStatus.due ||
+            (dueDate != null && !dueDate.isAfter(now));
+        final notifyIsLate =
+            !dueIsLate &&
+            (reminder.status == PartStatus.approaching ||
+                (notifyDate != null && !notifyDate.isAfter(now)));
 
-        if (notifyDate != null && notifyDate.isAfter(now)) {
+        if (dueIsLate || notifyIsLate) {
+          final kind = dueIsLate ? 'due' : 'notify';
+          candidates.add(
+            ReminderCandidate(
+              id: notificationId('${car.id}:${part.id}:$kind'),
+              partName: part.name,
+              date: now,
+              isDueDate: dueIsLate,
+              lateKey:
+                  '${car.id}:${part.id}:$kind:${part.lastChangeOdometer}:'
+                  '${part.lastChangeDate.millisecondsSinceEpoch}',
+            ),
+          );
+        }
+        if (!notifyIsLate && notifyDate != null && notifyDate.isAfter(now)) {
           candidates.add(
             ReminderCandidate(
               id: notificationId('${car.id}:${part.id}:notify'),
@@ -202,7 +268,7 @@ class ReminderScheduler {
             ),
           );
         }
-        if (dueDate != null && dueDate.isAfter(now)) {
+        if (!dueIsLate && dueDate != null && dueDate.isAfter(now)) {
           candidates.add(
             ReminderCandidate(
               id: notificationId('${car.id}:${part.id}:due'),
@@ -231,6 +297,27 @@ class ReminderScheduler {
       hash = ((hash ^ codeUnit) * 0x01000193) & 0x7fffffff;
     }
     return hash == 0 ? 1 : hash;
+  }
+
+  /// The late reminders not shown yet, from the keys in [shown].
+  static List<ReminderCandidate> lateToShow(
+    List<ReminderCandidate> candidates,
+    List<String> shown,
+  ) {
+    final seen = shown.toSet();
+    return candidates
+        .where((c) => c.isLate && !seen.contains(c.lateKey))
+        .toList();
+  }
+
+  /// [shown] plus [added], keeping only the newest [limit] keys.
+  static List<String> rememberShown(
+    List<String> shown,
+    Iterable<String> added, {
+    int limit = 500,
+  }) {
+    final all = [...shown, ...added];
+    return all.length <= limit ? all : all.sublist(all.length - limit);
   }
 
   /// Pure helper so nearest-60 selection can be tested with a fake clock.

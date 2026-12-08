@@ -47,6 +47,7 @@ Future<void> main() async {
     firestore: FirebaseFirestore.instance,
     notifications: notificationService,
     languageController: languageController,
+    prefs: prefs,
   );
   await reminderScheduler.start();
 
