@@ -10,6 +10,35 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get verifyEmailTitle => 'Verify your email';
+
+  @override
+  String verifyEmailMessage(String email) {
+    return 'We sent a link to $email. Open it, then come back and tap I\'ve verified.';
+  }
+
+  @override
+  String get verifyEmailSpamHint => 'Can\'t find it? Check your spam folder.';
+
+  @override
+  String get verifyEmailDone => 'I\'ve verified';
+
+  @override
+  String get verifyEmailNotYet =>
+      'Your email isn\'t verified yet. Open the link in the email first.';
+
+  @override
+  String get verifyEmailSent => 'Email sent again.';
+
+  @override
+  String get resendEmail => 'Resend email';
+
+  @override
+  String resendEmailIn(String time) {
+    return 'Resend email in $time';
+  }
+
+  @override
   String get appTitle => 'MyCar';
 
   @override
@@ -118,18 +147,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeSystem => 'System';
-
-  @override
-  String get galleryTitle => 'Widget gallery';
-
-  @override
-  String get galleryStatusChips => 'Status chips';
-
-  @override
-  String get galleryCategoryIcons => 'Category icons';
-
-  @override
-  String get galleryEmptyState => 'Empty state';
 
   @override
   String get errorFieldRequired => 'This field is required.';
@@ -559,6 +576,71 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homeLoadFailed =>
       'Couldn\'t load everything. Check your connection.';
+
+  @override
+  String get deleteAccountTitle => 'Delete account';
+
+  @override
+  String get deleteAccountWarning =>
+      'This deletes your account for good. It can\'t be undone.';
+
+  @override
+  String get deleteAccountWhat =>
+      'Your profile, all your cars with their parts, readings and repairs, your custom categories and your shops are deleted, then your login is removed.';
+
+  @override
+  String get deleteAccountPhraseLabel => 'Type the phrase to confirm';
+
+  @override
+  String deleteAccountPhraseHelper(String phrase) {
+    return 'Type: $phrase';
+  }
+
+  @override
+  String get errorDeletePhrase => 'Type the phrase exactly as shown.';
+
+  @override
+  String get deleteAccountButton => 'Delete my account';
+
+  @override
+  String get deleteAccountWrongPassword =>
+      'Wrong password. Nothing was deleted.';
+
+  @override
+  String get deleteAccountOffline =>
+      'Couldn\'t delete your data. Check your internet and try again.';
+
+  @override
+  String get deleteAccountLoginFailed =>
+      'Your data was deleted, but the login couldn\'t be removed. Try again.';
+
+  @override
+  String get deleteAccountDone => 'Your account was deleted.';
+
+  @override
+  String get changePasswordTitle => 'Change password';
+
+  @override
+  String changePasswordMessage(String email) {
+    return 'We\'ll send a link to $email. Open it to set a new password.';
+  }
+
+  @override
+  String get changePasswordSend => 'Send link';
+
+  @override
+  String changePasswordSent(String email) {
+    return 'Link sent to $email. Check your email.';
+  }
+
+  @override
+  String get changePasswordFailed =>
+      'Couldn\'t send the link. Check your internet and try again.';
+
+  @override
+  String errorTooLong(int count) {
+    return 'Use at most $count characters.';
+  }
 
   @override
   String get maintenanceVehicleStatus => 'Vehicle status';

@@ -20,30 +20,37 @@ WidgetStateProperty<OutlinedBorder> _capsule(bool ios) {
 
 /// The one main action of a screen: a full-width filled capsule, 50 high on
 /// iOS and 56 on Android. While [isLoading] it keeps its colour, shows a
-/// spinner and ignores taps.
+/// spinner and ignores taps. [destructive] makes it red (danger), for an
+/// action that cannot be undone, such as deleting the account.
 class AppPrimaryButton extends StatelessWidget {
   const AppPrimaryButton({
     super.key,
     required this.label,
     required this.onPressed,
     this.isLoading = false,
+    this.destructive = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final bool isLoading;
+  final bool destructive;
 
   @override
   Widget build(BuildContext context) {
     final ios = context.isCupertino;
     final c = context.colors;
+    final fill = destructive ? c.danger : c.brand;
+    final onFill = destructive ? c.onDanger : c.onBrand;
     final style = FilledButton.styleFrom(
       minimumSize: Size.fromHeight(
         ios ? AppSize.buttonIos : AppSize.buttonAndroid,
       ),
       textStyle: ios ? AppText.iosButton : AppText.m3Button,
-      disabledBackgroundColor: isLoading ? c.brand : null,
-      disabledForegroundColor: isLoading ? c.onBrand : null,
+      backgroundColor: destructive ? fill : null,
+      foregroundColor: destructive ? onFill : null,
+      disabledBackgroundColor: isLoading ? fill : null,
+      disabledForegroundColor: isLoading ? onFill : null,
       animationDuration: context.reduceMotion
           ? Duration.zero
           : const Duration(milliseconds: 200),
@@ -57,7 +64,7 @@ class AppPrimaryButton extends StatelessWidget {
               child: CircularProgressIndicator.adaptive(
                 strokeWidth: 2.5,
                 semanticsLabel: label,
-                valueColor: AlwaysStoppedAnimation(c.onBrand),
+                valueColor: AlwaysStoppedAnimation(onFill),
               ),
             )
           : Text(label, textAlign: TextAlign.center),

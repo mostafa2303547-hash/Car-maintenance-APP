@@ -18,7 +18,33 @@ class AuthService {
 
   String? get currentEmail => _auth.currentUser?.email;
 
-  /// Creates the login and signs in. Returns the new uid.
+  /// True once the user opened the link in the verification email (as of
+  /// the last sign in or [reloadEmailVerified]).
+  bool get isEmailVerified => _auth.currentUser?.emailVerified ?? false;
+
+  /// Sends Firebase's verification email to the signed-in user.
+  Future<void> sendEmailVerification() {
+    return _guard(() async {
+      final user = _auth.currentUser;
+      if (user == null) throw const AuthFailure(AuthFailureCode.unknown);
+      await user.sendEmailVerification();
+    });
+  }
+
+  /// Asks Firebase again whether the email is verified (the app only learns
+  /// it after a reload).
+  Future<bool> reloadEmailVerified() {
+    return _guard(() async {
+      final user = _auth.currentUser;
+      if (user == null) return false;
+      await user.reload();
+      return _auth.currentUser?.emailVerified ?? false;
+    });
+  }
+
+  /// Creates the login, signs in and sends the verification email.
+  /// Returns the new uid. If only the email fails, the account still
+  /// exists: the Verify email screen can send it again.
   Future<String> signUp({required String email, required String password}) {
     return _guard(() async {
       final credential = await _auth.createUserWithEmailAndPassword(
@@ -27,6 +53,11 @@ class AuthService {
       );
       final user = credential.user;
       if (user == null) throw const AuthFailure(AuthFailureCode.unknown);
+      try {
+        await user.sendEmailVerification();
+      } on FirebaseAuthException catch (_) {
+        // Resent from the Verify email screen.
+      }
       return user.uid;
     });
   }

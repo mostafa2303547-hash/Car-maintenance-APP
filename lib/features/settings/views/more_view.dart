@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -79,7 +78,30 @@ class _MoreBodyState extends State<_MoreBody> {
       label: l10n.fieldName,
       saveLabel: l10n.saveButton,
       initialValue: controller.name,
-      onSave: (text) => l10n.carFieldError(controller.saveName(text)),
+      onSave: (text) {
+        final error = controller.saveName(text);
+        return error == MoreController.errorNameTooLong
+            ? l10n.errorTooLong(MoreController.kMaxNameLength)
+            : l10n.carFieldError(error);
+      },
+    );
+  }
+
+  Future<void> _changePassword(MoreController controller) async {
+    final l10n = AppLocalizations.of(context)!;
+    final email = controller.accountEmail;
+    final send = await showAppConfirmDialog(
+      context,
+      title: l10n.changePasswordTitle,
+      message: l10n.changePasswordMessage(email),
+      confirmLabel: l10n.changePasswordSend,
+    );
+    if (!send || !mounted) return;
+    final sent = await controller.sendPasswordChangeEmail();
+    if (!mounted) return;
+    showAppToast(
+      context,
+      sent ? l10n.changePasswordSent(email) : l10n.changePasswordFailed,
     );
   }
 
@@ -195,21 +217,31 @@ class _MoreBodyState extends State<_MoreBody> {
       leading: ios
           ? _Avatar(name: controller.name)
           : tile(Icons.person_rounded),
-      title: controller.name.isEmpty ? controller.email : controller.name,
-      subtitle: ios ? controller.email : l10n.profileSubtitle,
+      title: controller.name.isEmpty ? l10n.fieldName : controller.name,
+      subtitle: controller.accountEmail,
       onTap: () => _editName(controller),
+    );
+    // The sign-in email: shown, not edited here.
+    final emailRow = AppListRow(
+      leading: tile(Icons.mail_rounded),
+      title: l10n.fieldEmail,
+      subtitle: ios ? null : controller.accountEmail,
+      trailing: value(controller.accountEmail),
+      showChevron: false,
+    );
+    final changePassword = AppListRow(
+      leading: tile(Icons.lock_reset_rounded),
+      title: l10n.changePasswordTitle,
+      onTap: () => _changePassword(controller),
     );
 
     return AppPage(
       title: l10n.settingsTitle,
       children: [
-        if (ios) ...[
-          AppListGroup(children: [profile]),
-          const SizedBox(height: AppSpace.s4),
-        ],
+        AppListGroup(children: [profile, emailRow, changePassword]),
+        const SizedBox(height: AppSpace.s4),
         AppListGroup(
           children: [
-            if (!ios) profile,
             AppListRow(
               leading: tile(Icons.directions_car_rounded),
               title: l10n.myCarsTitle,
@@ -282,18 +314,18 @@ class _MoreBodyState extends State<_MoreBody> {
                 message: l10n.aboutMessage(kAppVersion),
               ),
             ),
-            if (kDebugMode)
-              AppListRow(
-                leading: tile(Icons.widgets_rounded),
-                title: l10n.galleryTitle,
-                onTap: () =>
-                    Navigator.pushNamed(context, AppRoutes.widgetGallery),
-              ),
             AppListRow(
               leading: tile(Icons.logout_rounded),
               title: l10n.logoutTitle,
               destructive: true,
               onTap: () => _logout(controller),
+            ),
+            AppListRow(
+              leading: tile(Icons.person_remove_rounded),
+              title: l10n.deleteAccountTitle,
+              destructive: true,
+              onTap: () =>
+                  Navigator.pushNamed(context, AppRoutes.deleteAccount),
             ),
           ],
         ),

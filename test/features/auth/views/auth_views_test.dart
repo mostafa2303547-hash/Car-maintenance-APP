@@ -205,6 +205,24 @@ void main() {
     expect(saved.email, 'new@b.com');
     expect(saved.language, 'ar');
 
+    // The verification email went out; the app waits on Verify email.
+    expect(auth.verificationEmails, ['new@b.com']);
+    expect(find.text('أكّد بريدك الإلكتروني'), findsOneWidget);
+    // Not opened yet: it stays.
+    await tester.tap(find.text('تم التأكيد'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('لم يتم تأكيد بريدك بعد. افتح الرابط في الرسالة أولًا.'),
+      findsOneWidget,
+    );
+    // Opened: the splash goes on.
+    auth.verify('new@b.com');
+    await tester.tap(find.text('تم التأكيد'));
+    await tester.pump();
+    auth.emitAuthState(FakeAuthService.uidFor('new@b.com'));
+    await tester.pump(const Duration(milliseconds: 1500));
+    await tester.pumpAndSettle();
+
     // A new account has no car: "Add your first car", then Home.
     expect(find.text('أضف سيارتك الأولى'), findsOneWidget);
     expect(find.byType(AppBackButton), findsNothing);
@@ -521,6 +539,33 @@ void main() {
         },
       );
     }
+  }
+
+  for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+    testWidgets(
+      'Login does not scroll or bounce when it fits (${platform.name})',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        await pumpAuth(tester, platform: platform);
+        tester.view.physicalSize = const Size(390, 844);
+        await tester.pumpAndSettle();
+        final scrollable = tester.state<ScrollableState>(
+          find.byType(Scrollable).first,
+        );
+        expect(scrollable.position.maxScrollExtent, 0);
+        final field = find.byType(TextField).first;
+        final before = tester.getTopLeft(field);
+        final gesture = await tester.startGesture(tester.getCenter(field));
+        await gesture.moveBy(const Offset(0, -200));
+        await tester.pump();
+        expect(tester.getTopLeft(field), before);
+        await gesture.moveBy(const Offset(0, 400));
+        await tester.pump();
+        expect(tester.getTopLeft(field), before);
+        await gesture.up();
+        await tester.pumpAndSettle();
+      },
+    );
   }
 
   testWidgets('a password with only some of the optional mix signs up', (

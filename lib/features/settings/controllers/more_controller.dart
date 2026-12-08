@@ -106,12 +106,37 @@ class MoreController extends ChangeNotifier {
 
   Future<void> openNotificationSettings() => _permission.openSettings();
 
-  /// Saves the profile name. Returns the ARB key of an error, or null.
+  /// The longest profile name.
+  static const kMaxNameLength = 40;
+
+  /// ARB key: the name is longer than [kMaxNameLength].
+  static const errorNameTooLong = 'errorTooLong';
+
+  /// Saves the profile name, 1 to [kMaxNameLength] characters. Returns the
+  /// ARB key of an error, or null.
   String? saveName(String name) {
     final trimmed = name.trim();
     if (trimmed.isEmpty) return carErrorRequired;
+    if (trimmed.runes.length > kMaxNameLength) return errorNameTooLong;
     _saveUser((user) => user.copyWith(name: trimmed));
     return null;
+  }
+
+  /// The account's sign-in email (Firebase's, so it is right even before
+  /// the profile loads).
+  String get accountEmail => _authService.currentEmail ?? email;
+
+  /// Change password: Firebase emails the account a link to its page where
+  /// the new password is set. Returns false if it could not be sent.
+  Future<bool> sendPasswordChangeEmail() async {
+    final address = accountEmail;
+    if (address.isEmpty) return false;
+    try {
+      await _authService.sendPasswordReset(address);
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   /// Switches the app's language and saves it on the profile too.

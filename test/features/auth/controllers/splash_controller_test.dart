@@ -116,4 +116,12 @@ void main() {
     await done;
     expect(controller.route, isNull);
   });
+
+  test('signed in with an unverified email goes to Verify email', () async {
+    await auth.signUp(email: 'new@b.com', password: 'blue tiger river');
+    final controller = controllerWith();
+    await run(controller, FakeAuthService.uidFor('new@b.com'));
+    expect(controller.route, SplashRoute.verifyEmail);
+    expect(repositoryUids, isEmpty);
+  });
 }
