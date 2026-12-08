@@ -1,21 +1,32 @@
+import 'package:flutter/cupertino.dart'
+    show
+        CupertinoDatePicker,
+        CupertinoDatePickerMode,
+        CupertinoTheme,
+        CupertinoThemeData;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart'
     show FilteringTextInputFormatter, LengthLimitingTextInputFormatter;
 import 'package:provider/provider.dart';
 
 import '../../../core/controllers/language_controller.dart';
+import '../../../core/controllers/selected_car_controller.dart';
+import '../../../core/controllers/signed_in_uid.dart';
+import '../../../core/data/repositories.dart';
 import '../../../core/models/part.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/utils/formatters.dart';
+import '../../../core/widgets/adaptive/adaptive.dart';
 import '../../../core/widgets/category_icon.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/part_form_controller.dart';
-import '../temp_1_5/in_memory_maintenance_data.dart';
 import '../widgets/category_name.dart';
 import '../widgets/part_form_error_text.dart';
+import '../widgets/picker_field.dart';
 
 /// The add / edit part form (AppRoutes.partForm). The route argument is a
 /// [PartFormArguments].
@@ -27,14 +38,13 @@ class PartFormView extends StatelessWidget {
     final arguments = ModalRoute.of(context)?.settings.arguments;
     final args = arguments is PartFormArguments ? arguments : null;
     return ChangeNotifierProvider(
-      create: (_) {
-        // TODO(1.5): use context.read of SelectedCarController,
-        // PartRepository and CategoryRepository instead of the dev data.
-        final data = InMemoryMaintenanceData.instance;
+      create: (context) {
+        final uid = context.signedInUid;
+        final repositories = context.read<Repositories>();
         return PartFormController(
-          selectedCar: data,
-          parts: data,
-          categories: data,
+          selectedCar: context.read<SelectedCarController>(),
+          parts: repositories.part(uid),
+          categories: repositories.category(uid),
           initialCategory: args?.category,
           part: args?.part,
         );
@@ -44,7 +54,8 @@ class PartFormView extends StatelessWidget {
   }
 }
 
-/// The part form's UI. Reads [PartFormController] from above.
+/// The part form's UI, the module 2 form: the adaptive form bar, the
+/// fields, and Save at the foot. Reads [PartFormController] from above.
 class PartFormScreen extends StatefulWidget {
   const PartFormScreen({super.key});
 
@@ -58,6 +69,10 @@ class _PartFormScreenState extends State<PartFormScreen> {
   late final TextEditingController _intervalMonths;
   late final TextEditingController _odometer;
   late final TextEditingController _notifyPercent;
+  final _intervalKmFocus = FocusNode();
+  final _intervalMonthsFocus = FocusNode();
+  final _odometerFocus = FocusNode();
+  final _notifyFocus = FocusNode();
 
   @override
   void initState() {
@@ -79,30 +94,112 @@ class _PartFormScreenState extends State<PartFormScreen> {
     _intervalMonths.dispose();
     _odometer.dispose();
     _notifyPercent.dispose();
+    _intervalKmFocus.dispose();
+    _intervalMonthsFocus.dispose();
+    _odometerFocus.dispose();
+    _notifyFocus.dispose();
     super.dispose();
   }
 
+  Future<void> _pickCategory() async {
+    final l10n = AppLocalizations.of(context)!;
+    final controller = context.read<PartFormController>();
+    final picked = await showAppChoiceSheet<String?>(
+      context,
+      title: l10n.partFieldCategory,
+      options: [
+        for (final key in controller.categoryKeys)
+          (key, categoryDisplayName(l10n, key, controller.customNameOf(key))),
+      ],
+      selected: controller.category,
+    );
+    if (picked != null && mounted) controller.selectCategoryKey(picked);
+  }
+
   Future<void> _pickDate() async {
+    FocusScope.of(context).unfocus();
     final controller = context.read<PartFormController>();
     final latest = controller.latestDate;
     var initial = controller.lastChangeDate ?? latest;
     if (initial.isAfter(latest)) initial = latest;
     final earliest = DateTime(1980);
-    final picked = await showDatePicker(
+    final first = initial.isBefore(earliest) ? initial : earliest;
+    final picked = context.isCupertino
+        ? await _pickDateIos(initial, first, latest)
+        : await showDatePicker(
+            context: context,
+            initialDate: initial,
+            firstDate: first,
+            lastDate: latest,
+          );
+    if (picked != null && mounted) controller.updateLastChangeDate(picked);
+  }
+
+  /// iOS: the wheel date picker in a floating glass sheet with Done.
+  Future<DateTime?> _pickDateIos(
+    DateTime initial,
+    DateTime first,
+    DateTime last,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
+    var chosen = initial;
+    return showModalBottomSheet<DateTime>(
       context: context,
-      initialDate: initial,
-      firstDate: initial.isBefore(earliest) ? initial : earliest,
-      lastDate: latest,
+      useSafeArea: true,
+      backgroundColor: context.colors.bg.withValues(alpha: 0),
+      elevation: 0,
+      builder: (sheetContext) {
+        final c = sheetContext.colors;
+        return Padding(
+          padding: const EdgeInsetsDirectional.all(AppSpace.s2),
+          child: GlassSurface(
+            strong: true,
+            borderRadius: BorderRadius.circular(AppRadius.xxxl),
+            padding: const EdgeInsetsDirectional.all(AppSpace.s4),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.partFieldLastChangeDate,
+                    textAlign: TextAlign.center,
+                    style: AppText.iosInlineTitle.copyWith(color: c.ink),
+                  ),
+                ),
+                SizedBox(
+                  height: 216,
+                  child: CupertinoTheme(
+                    data: CupertinoThemeData(
+                      brightness: Theme.of(sheetContext).brightness,
+                    ),
+                    child: CupertinoDatePicker(
+                      mode: CupertinoDatePickerMode.date,
+                      initialDateTime: initial,
+                      minimumDate: first,
+                      maximumDate: last,
+                      onDateTimeChanged: (value) => chosen = value,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpace.s3),
+                AppPrimaryButton(
+                  label: MaterialLocalizations.of(sheetContext).okButtonLabel,
+                  onPressed: () => Navigator.pop(sheetContext, chosen),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
-    if (picked != null) controller.updateLastChangeDate(picked);
   }
 
   void _save() {
     FocusScope.of(context).unfocus();
     if (!context.read<PartFormController>().save()) return;
-    final l10n = AppLocalizations.of(context)!;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(l10n.partSavedMessage)));
+    showAppToast(context, AppLocalizations.of(context)!.partSavedMessage);
     Navigator.maybePop(context);
   }
 
@@ -111,26 +208,16 @@ class _PartFormScreenState extends State<PartFormScreen> {
     final part = controller.part;
     if (part == null) return;
     final l10n = AppLocalizations.of(context)!;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.deletePartTitle(part.name)),
-        content: Text(l10n.deletePartMessage),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(l10n.partFormCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text(l10n.deletePartConfirm),
-          ),
-        ],
-      ),
+    final confirmed = await showAppConfirmDialog(
+      context,
+      title: l10n.deletePartTitle(part.name),
+      message: l10n.deletePartMessage,
+      confirmLabel: l10n.deletePartConfirm,
+      cancelLabel: l10n.partFormCancel,
+      destructive: true,
     );
-    if (confirmed != true || !mounted || !controller.delete()) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(l10n.partDeletedMessage)));
+    if (!confirmed || !mounted || !controller.delete()) return;
+    showAppToast(context, l10n.partDeletedMessage);
     // The part details screen under the form shows a deleted part: close
     // both at once.
     Navigator.popUntil(
@@ -146,49 +233,51 @@ class _PartFormScreenState extends State<PartFormScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final controller = context.watch<PartFormController>();
+    final ready =
+        !controller.isLoading && !controller.hasError && controller.hasCar;
+    final bar = AppFormBar(
+      title: controller.isEditing
+          ? l10n.partFormEditTitle
+          : l10n.partFormAddTitle,
+      onSave: ready ? _save : null,
+      saveTooltip: l10n.partFormSave,
+    );
 
-    final Widget body;
-    if (controller.isLoading) {
-      body = const Center(child: CircularProgressIndicator());
-    } else if (controller.hasError) {
-      body = _centered(
-        EmptyState(
-          icon: Icons.error_outline_rounded,
-          title: l10n.maintenanceLoadErrorTitle,
-          message: l10n.maintenanceLoadErrorMessage,
-        ),
-      );
-    } else if (!controller.hasCar) {
-      body = _centered(
-        EmptyState(
-          icon: Icons.directions_car_rounded,
-          title: l10n.emptyCarTitle,
-          message: l10n.emptyCarMessage,
-        ),
-      );
-    } else {
-      body = _form(context, l10n, controller);
-    }
-
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          controller.isEditing ? l10n.partFormEditTitle : l10n.partFormAddTitle,
-        ),
-        actions: [
-          if (controller.isEditing)
-            IconButton(
-              onPressed: _delete,
-              tooltip: l10n.deletePartTooltip,
-              icon: const Icon(Icons.delete_outline_rounded),
+    if (!ready) {
+      return AppFormScaffold(
+        horizontalPadding: AppSpace.s4,
+        top: bar,
+        form: [
+          if (controller.isLoading)
+            const Padding(
+              padding: EdgeInsetsDirectional.all(AppSpace.s8),
+              child: Center(child: CircularProgressIndicator.adaptive()),
+            )
+          else if (controller.hasError)
+            EmptyState(
+              icon: Icons.error_outline_rounded,
+              title: l10n.maintenanceLoadErrorTitle,
+              message: l10n.maintenanceLoadErrorMessage,
+            )
+          else
+            EmptyState(
+              icon: Icons.directions_car_rounded,
+              title: l10n.emptyCarTitle,
+              message: l10n.emptyCarMessage,
             ),
         ],
-      ),
-      body: SafeArea(child: body),
+      );
+    }
+
+    return AppFormScaffold(
+      horizontalPadding: AppSpace.s4,
+      top: bar,
+      form: _fields(context, l10n, controller),
+      bottom: [AppPrimaryButton(label: l10n.partFormSave, onPressed: _save)],
     );
   }
 
-  Widget _form(
+  List<Widget> _fields(
     BuildContext context,
     AppLocalizations l10n,
     PartFormController controller,
@@ -206,189 +295,169 @@ class _PartFormScreenState extends State<PartFormScreen> {
     final currentOdometer = controller.currentOdometer;
     final intervalKmError = controller.intervalKmError;
     final date = controller.lastChangeDate;
-    final keys = controller.categoryKeys;
+    final category = controller.category;
 
-    return ListView(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        AppSpace.s4,
-        AppSpace.s4,
-        AppSpace.s4,
-        AppSpace.s6,
+    return [
+      const SizedBox(height: AppSpace.s6),
+      AppTextField(
+        controller: _name,
+        label: l10n.partFieldName,
+        onChanged: controller.updateName,
+        errorText: errorText(controller.nameError),
+        textCapitalization: TextCapitalization.sentences,
+        nextFocus: _intervalKmFocus,
       ),
-      children: [
-        TextField(
-          controller: _name,
-          onChanged: controller.updateName,
-          textCapitalization: TextCapitalization.sentences,
-          textInputAction: TextInputAction.next,
-          decoration: InputDecoration(
-            labelText: l10n.partFieldName,
-            errorText: errorText(controller.nameError),
-          ),
-        ),
-        const SizedBox(height: AppSpace.s4),
-        DropdownButtonFormField<String>(
-          // Rebuilt when the car's custom categories change, so the chosen
-          // value is always one of the items.
-          key: ValueKey(keys.join('|')),
-          initialValue: controller.category,
-          isExpanded: true,
-          decoration: InputDecoration(
-            labelText: l10n.partFieldCategory,
-            errorText: errorText(controller.categoryError),
-          ),
-          items: [
-            for (final key in keys)
-              DropdownMenuItem(
-                value: key,
-                child: Row(
-                  children: [
-                    Icon(
-                      CategoryIcon.iconFor(key),
-                      color: context.colors.brandText,
-                    ),
-                    const SizedBox(width: AppSpace.s3),
-                    Expanded(
-                      child: Text(
-                        categoryDisplayName(
-                          l10n,
-                          key,
-                          controller.customNameOf(key),
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
+      const SizedBox(height: AppSpace.s4),
+      PickerField(
+        label: l10n.partFieldCategory,
+        value: category == null
+            ? null
+            : categoryDisplayName(
+                l10n,
+                category,
+                controller.customNameOf(category),
               ),
-          ],
-          onChanged: (key) {
-            if (key != null) {
-              context.read<PartFormController>().selectCategoryKey(key);
-            }
-          },
+        leading: category == null
+            ? null
+            : Icon(
+                CategoryIcon.iconFor(category),
+                color: context.colors.brandText,
+              ),
+        errorText: errorText(controller.categoryError),
+        onTap: _pickCategory,
+      ),
+      const SizedBox(height: AppSpace.s4),
+      _NumberField(
+        controller: _intervalKm,
+        focusNode: _intervalKmFocus,
+        nextFocus: _intervalMonthsFocus,
+        onChanged: controller.updateIntervalKm,
+        label: l10n.partFieldIntervalKm,
+        suffix: l10n.unitKm,
+        maxDigits: 7,
+        // "Set at least one interval" shows once, under the months field;
+        // this field only turns red.
+        errorText: intervalKmError == PartFormError.intervalMissing
+            ? ''
+            : errorText(intervalKmError),
+      ),
+      const SizedBox(height: AppSpace.s4),
+      _NumberField(
+        controller: _intervalMonths,
+        focusNode: _intervalMonthsFocus,
+        nextFocus: _odometerFocus,
+        onChanged: controller.updateIntervalMonths,
+        label: l10n.partFieldIntervalMonths,
+        suffix: l10n.unitMonths,
+        maxDigits: 3,
+        helper: l10n.partFormIntervalsHelper,
+        errorText: errorText(controller.intervalMonthsError),
+      ),
+      const SizedBox(height: AppSpace.s4),
+      _NumberField(
+        controller: _odometer,
+        focusNode: _odometerFocus,
+        nextFocus: _notifyFocus,
+        onChanged: controller.updateLastChangeOdometer,
+        label: l10n.partFieldLastChangeOdometer,
+        suffix: l10n.unitKm,
+        maxDigits: 7,
+        helper: currentOdometer == null
+            ? null
+            : l10n.partFormOdometerHelper(number(currentOdometer)),
+        errorText: errorText(controller.odometerError),
+      ),
+      const SizedBox(height: AppSpace.s4),
+      PickerField(
+        label: l10n.partFieldLastChangeDate,
+        value: date == null ? null : formatDate(date, languageCode),
+        trailingIcon: Icons.calendar_today_rounded,
+        errorText: errorText(controller.dateError),
+        onTap: _pickDate,
+      ),
+      const SizedBox(height: AppSpace.s4),
+      _NumberField(
+        controller: _notifyPercent,
+        focusNode: _notifyFocus,
+        onChanged: controller.updateNotifyPercent,
+        label: l10n.partFieldNotifyPercent,
+        suffix: l10n.unitPercent,
+        maxDigits: 2,
+        helper: l10n.partFormNotifyHelper(
+          number(Part.minNotifyPercent),
+          number(Part.maxNotifyPercent),
         ),
-        const SizedBox(height: AppSpace.s4),
-        _NumberField(
-          controller: _intervalKm,
-          onChanged: controller.updateIntervalKm,
-          label: l10n.partFieldIntervalKm,
-          suffix: l10n.unitKm,
-          maxDigits: 7,
-          // "Set at least one interval" shows once, under the months field;
-          // this field only turns red.
-          errorText: intervalKmError == PartFormError.intervalMissing
-              ? null
-              : errorText(intervalKmError),
-          errorWithoutText: intervalKmError == PartFormError.intervalMissing,
-        ),
-        const SizedBox(height: AppSpace.s4),
-        _NumberField(
-          controller: _intervalMonths,
-          onChanged: controller.updateIntervalMonths,
-          label: l10n.partFieldIntervalMonths,
-          suffix: l10n.unitMonths,
-          maxDigits: 3,
-          helper: l10n.partFormIntervalsHelper,
-          errorText: errorText(controller.intervalMonthsError),
-        ),
-        const SizedBox(height: AppSpace.s4),
-        _NumberField(
-          controller: _odometer,
-          onChanged: controller.updateLastChangeOdometer,
-          label: l10n.partFieldLastChangeOdometer,
-          suffix: l10n.unitKm,
-          maxDigits: 7,
-          helper: currentOdometer == null
-              ? null
-              : l10n.partFormOdometerHelper(number(currentOdometer)),
-          errorText: errorText(controller.odometerError),
-        ),
-        const SizedBox(height: AppSpace.s4),
-        InkWell(
-          onTap: _pickDate,
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          child: InputDecorator(
-            isEmpty: date == null,
-            decoration: InputDecoration(
-              labelText: l10n.partFieldLastChangeDate,
-              errorText: errorText(controller.dateError),
-              suffixIcon: const Icon(Icons.calendar_today_rounded),
-            ),
-            child: Text(
-              date == null ? '' : formatDate(date, languageCode),
-              style: Theme.of(context).textTheme.bodyLarge,
-            ),
-          ),
-        ),
-        const SizedBox(height: AppSpace.s4),
-        _NumberField(
-          controller: _notifyPercent,
-          onChanged: controller.updateNotifyPercent,
-          label: l10n.partFieldNotifyPercent,
-          suffix: l10n.unitPercent,
-          maxDigits: 2,
-          helper: l10n.partFormNotifyHelper(
-            number(Part.minNotifyPercent),
-            number(Part.maxNotifyPercent),
-          ),
-          errorText: errorText(controller.notifyPercentError),
-          isLast: true,
-        ),
+        errorText: errorText(controller.notifyPercentError),
+        onSubmitted: (_) => _save(),
+      ),
+      if (controller.isEditing) ...[
         const SizedBox(height: AppSpace.s6),
-        FilledButton(onPressed: _save, child: Text(l10n.partFormSave)),
+        AppListGroup(
+          children: [
+            AppListRow(
+              title: l10n.deletePartTooltip,
+              destructive: true,
+              onTap: _delete,
+            ),
+          ],
+        ),
       ],
-    );
+    ];
   }
-
-  static Widget _centered(Widget child) =>
-      Center(child: SingleChildScrollView(child: child));
 }
 
-/// A whole-number field. Accepts Western and Arabic-Indic digits only.
+/// A whole-number field in the app's text field. Accepts Western and
+/// Arabic-Indic digits only.
 class _NumberField extends StatelessWidget {
   const _NumberField({
     required this.controller,
+    required this.focusNode,
     required this.onChanged,
     required this.label,
     required this.suffix,
     required this.maxDigits,
+    this.nextFocus,
     this.helper,
     this.errorText,
-    this.errorWithoutText = false,
-    this.isLast = false,
+    this.onSubmitted,
   });
 
   final TextEditingController controller;
+  final FocusNode focusNode;
+  final FocusNode? nextFocus;
   final ValueChanged<String> onChanged;
   final String label;
   final String suffix;
   final int maxDigits;
   final String? helper;
+
+  /// An empty string turns the field red with no message (the message shows
+  /// on another field).
   final String? errorText;
 
-  /// Red border with no message (the message shows on another field).
-  final bool errorWithoutText;
-  final bool isLast;
+  /// The last field: the keyboard's Done key runs this.
+  final ValueChanged<String>? onSubmitted;
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
+    return AppTextField(
       controller: controller,
+      focusNode: focusNode,
+      nextFocus: nextFocus,
       onChanged: onChanged,
+      label: label,
+      suffixText: suffix,
+      helperText: helper,
+      errorText: errorText,
       keyboardType: TextInputType.number,
-      textInputAction: isLast ? TextInputAction.done : TextInputAction.next,
+      textInputAction: onSubmitted == null
+          ? TextInputAction.next
+          : TextInputAction.done,
+      onSubmitted: onSubmitted,
       inputFormatters: [
         FilteringTextInputFormatter.allow(RegExp('[0-9٠-٩۰-۹]')),
         LengthLimitingTextInputFormatter(maxDigits),
       ],
-      decoration: InputDecoration(
-        labelText: label,
-        suffixText: suffix,
-        helperText: helper,
-        errorText: errorText,
-        error: errorWithoutText ? const SizedBox.shrink() : null,
-      ),
     );
   }
 }

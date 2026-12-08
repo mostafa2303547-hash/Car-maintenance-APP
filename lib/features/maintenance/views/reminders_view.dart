@@ -1,18 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/controllers/selected_car_controller.dart';
+import '../../../core/controllers/signed_in_uid.dart';
+import '../../../core/data/repositories.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/widgets/adaptive/adaptive.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/reminders_controller.dart';
-import '../temp_1_5/in_memory_maintenance_data.dart';
 import '../widgets/category_filter_chips.dart';
+import '../widgets/maintenance_card.dart';
 import '../widgets/reminder_tile.dart';
 
-/// The See all screen (AppRoutes.reminders): every reminder, most urgent
-/// first. The route argument is the category to start with (a String key),
-/// or null for All.
+/// The See all screen (AppRoutes.reminders): every reminder of the selected
+/// car, most urgent first. The route argument is the category to start with
+/// (a String key), or null for All. Opened from Maintenance and from Home.
 class RemindersView extends StatelessWidget {
   const RemindersView({super.key});
 
@@ -20,14 +24,13 @@ class RemindersView extends StatelessWidget {
   Widget build(BuildContext context) {
     final initialCategory = ModalRoute.of(context)?.settings.arguments;
     return ChangeNotifierProvider(
-      create: (_) {
-        // TODO(1.5): use context.read of SelectedCarController,
-        // PartRepository and CategoryRepository instead of the dev data.
-        final data = InMemoryMaintenanceData.instance;
+      create: (context) {
+        final uid = context.signedInUid;
+        final repositories = context.read<Repositories>();
         return RemindersController(
-          selectedCar: data,
-          parts: data,
-          categories: data,
+          selectedCar: context.read<SelectedCarController>(),
+          parts: repositories.part(uid),
+          categories: repositories.category(uid),
           initialCategory: initialCategory is String ? initialCategory : null,
         );
       },
@@ -36,7 +39,8 @@ class RemindersView extends StatelessWidget {
   }
 }
 
-/// The See all screen's UI. Reads [RemindersController] from above.
+/// The See all screen's UI: a pushed module 2 page with the filter chips
+/// and one card per reminder. Reads [RemindersController] from above.
 class RemindersScreen extends StatelessWidget {
   const RemindersScreen({super.key});
 
@@ -45,82 +49,63 @@ class RemindersScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final controller = context.watch<RemindersController>();
 
-    final Widget body;
+    final List<Widget> children;
     if (controller.isLoading) {
-      body = const Center(child: CircularProgressIndicator());
+      children = const [
+        Padding(
+          padding: EdgeInsetsDirectional.all(AppSpace.s8),
+          child: Center(child: CircularProgressIndicator.adaptive()),
+        ),
+      ];
     } else if (controller.hasError) {
-      body = _centered(
+      children = [
         EmptyState(
           icon: Icons.error_outline_rounded,
           title: l10n.maintenanceLoadErrorTitle,
           message: l10n.maintenanceLoadErrorMessage,
         ),
-      );
+      ];
     } else if (controller.totalCount == 0) {
-      body = _centered(
+      children = [
         EmptyState(
           icon: Icons.handyman_rounded,
           title: l10n.emptyPartsTitle,
           message: l10n.emptyPartsMessage,
         ),
-      );
+      ];
     } else {
-      final items = controller.items;
-      body = Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(
-              AppSpace.s4,
-              AppSpace.s2,
-              AppSpace.s4,
-              AppSpace.s3,
+      children = [
+        CategoryFilterChips(
+          filters: controller.filters,
+          totalCount: controller.totalCount,
+          selected: controller.selectedCategory,
+          onSelected: (key) =>
+              context.read<RemindersController>().selectCategory(key),
+        ),
+        const SizedBox(height: AppSpace.s3),
+        for (final (index, item) in controller.items.indexed) ...[
+          if (index > 0) const SizedBox(height: AppSpace.s3),
+          MaintenanceCard(
+            padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: AppSpace.s4,
+              vertical: AppSpace.s1,
             ),
-            child: CategoryFilterChips(
-              filters: controller.filters,
-              totalCount: controller.totalCount,
-              selected: controller.selectedCategory,
-              onSelected: (key) =>
-                  context.read<RemindersController>().selectCategory(key),
+            onTap: () => Navigator.pushNamed(
+              context,
+              AppRoutes.partDetails,
+              arguments: item.part.id,
             ),
-          ),
-          Expanded(
-            child: ListView.separated(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                AppSpace.s4,
-                0,
-                AppSpace.s4,
-                AppSpace.s6,
-              ),
-              itemCount: items.length,
-              separatorBuilder: (_, _) => const SizedBox(height: AppSpace.s3),
-              itemBuilder: (context, index) {
-                final item = items[index];
-                return Card(
-                  clipBehavior: Clip.antiAlias,
-                  child: ReminderTile(
-                    item: item,
-                    padding: const EdgeInsetsDirectional.all(AppSpace.s4),
-                    onTap: () => Navigator.pushNamed(
-                      context,
-                      AppRoutes.partDetails,
-                      arguments: item.part.id,
-                    ),
-                  ),
-                );
-              },
-            ),
+            child: ReminderTile(item: item),
           ),
         ],
-      );
+      ];
     }
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.remindersTitle)),
-      body: SafeArea(child: body),
+    return AppPage(
+      title: l10n.remindersTitle,
+      subtitle: controller.car?.name,
+      pushed: true,
+      children: children,
     );
   }
-
-  static Widget _centered(Widget child) =>
-      Center(child: SingleChildScrollView(child: child));
 }

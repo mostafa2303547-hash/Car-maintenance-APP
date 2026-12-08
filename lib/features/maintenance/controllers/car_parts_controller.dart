@@ -4,13 +4,14 @@ import 'dart:async';
 import 'package:flutter/foundation.dart'
     show ChangeNotifier, immutable, protected;
 
+import '../../../core/controllers/selected_car_controller.dart';
+import '../../../core/data/category_repository.dart';
+import '../../../core/data/part_repository.dart';
 import '../../../core/models/built_in_categories.dart';
 import '../../../core/models/car.dart';
 import '../../../core/models/category.dart';
 import '../../../core/models/part.dart';
 import '../../../core/services/reminder_calculator.dart';
-import '../temp_1_5/part_reminder.dart';
-import '../temp_1_5/temp_repositories.dart';
 
 /// A part with its reminder.
 @immutable
@@ -21,35 +22,35 @@ class PartReminder {
   final Reminder reminder;
 }
 
-/// What every maintenance screen shares: listens to the selected car and,
-/// through it, to that car's parts and custom categories, and works out each
-/// part's reminder. Subclasses build their screen state in [onDataChanged].
+/// What every maintenance screen shares: follows the app-wide
+/// [SelectedCarController] and, through it, the selected car's parts and
+/// custom categories, and works out each part's reminder. Subclasses build
+/// their screen state in [onDataChanged].
 abstract class CarPartsController extends ChangeNotifier {
-  // TODO(1.5): take SelectedCarController, PartRepository and
-  // CategoryRepository instead of the temp_1_5 stand-ins.
   CarPartsController({
-    required TempSelectedCar selectedCar,
-    required TempPartRepository parts,
-    required TempCategoryRepository categories,
+    required this._selectedCar,
+    required PartRepository parts,
+    required CategoryRepository categories,
     this.calculator = const ReminderCalculator(),
     this._now = DateTime.now,
   }) : partRepository = parts,
        categoryRepository = categories {
-    _carSubscription = selectedCar.watchSelectedCar().listen(
-      _onCar,
-      onError: _onError,
-    );
+    _selectedCar.addListener(_onSelectedCar);
+    _onSelectedCar();
   }
 
+  final SelectedCarController _selectedCar;
+
   @protected
-  final TempPartRepository partRepository;
+  final PartRepository partRepository;
+
   @protected
-  final TempCategoryRepository categoryRepository;
+  final CategoryRepository categoryRepository;
+
   @protected
   final ReminderCalculator calculator;
   final DateTime Function() _now;
 
-  late final StreamSubscription<Car?> _carSubscription;
   StreamSubscription<List<Part>>? _partsSubscription;
   StreamSubscription<List<Category>>? _categoriesSubscription;
 
@@ -107,6 +108,15 @@ abstract class CarPartsController extends ChangeNotifier {
   @protected
   void onDataChanged();
 
+  void _onSelectedCar() {
+    if (_selectedCar.error != null) {
+      if (!_hasError) _onError(_selectedCar.error!, StackTrace.empty);
+      return;
+    }
+    if (_selectedCar.isLoading) return;
+    _onCar(_selectedCar.selectedCar);
+  }
+
   void _onCar(Car? car) {
     _carLoaded = true;
     final carChanged = car?.id != _car?.id;
@@ -161,8 +171,9 @@ abstract class CarPartsController extends ChangeNotifier {
       // Parts whose category no longer exists are left out.
       _partReminders = [
         for (final part in parts)
-          if (known.contains(part.category) && hasInterval(part))
-            PartReminder(part, reminderForPart(calculator, part, car, day)),
+          if (known.contains(part.category) &&
+              ReminderCalculator.hasInterval(part))
+            PartReminder(part, calculator.forPart(part, car, today: day)),
       ];
     }
     onDataChanged();
@@ -171,7 +182,7 @@ abstract class CarPartsController extends ChangeNotifier {
 
   @override
   void dispose() {
-    _carSubscription.cancel();
+    _selectedCar.removeListener(_onSelectedCar);
     _partsSubscription?.cancel();
     _categoriesSubscription?.cancel();
     super.dispose();

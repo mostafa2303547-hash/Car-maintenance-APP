@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show TextInputFormatter;
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
@@ -216,6 +217,8 @@ Future<bool> showAppTextDialog(
   String initialValue = '',
   String? helperText,
   TextInputType? keyboardType,
+  List<TextInputFormatter>? inputFormatters,
+  TextCapitalization textCapitalization = TextCapitalization.none,
 }) async {
   final result = await showDialog<bool>(
     context: context,
@@ -228,6 +231,8 @@ Future<bool> showAppTextDialog(
       initialValue: initialValue,
       helperText: helperText,
       keyboardType: keyboardType,
+      inputFormatters: inputFormatters,
+      textCapitalization: textCapitalization,
     ),
   );
   return result ?? false;
@@ -242,6 +247,8 @@ class _TextDialog extends StatefulWidget {
     required this.initialValue,
     this.helperText,
     this.keyboardType,
+    this.inputFormatters,
+    this.textCapitalization = TextCapitalization.none,
   });
 
   final String title;
@@ -251,6 +258,8 @@ class _TextDialog extends StatefulWidget {
   final String initialValue;
   final String? helperText;
   final TextInputType? keyboardType;
+  final List<TextInputFormatter>? inputFormatters;
+  final TextCapitalization textCapitalization;
 
   @override
   State<_TextDialog> createState() => _TextDialogState();
@@ -285,6 +294,8 @@ class _TextDialogState extends State<_TextDialog> {
         helperText: widget.helperText,
         errorText: _error,
         keyboardType: widget.keyboardType,
+        inputFormatters: widget.inputFormatters,
+        textCapitalization: widget.textCapitalization,
         textInputAction: TextInputAction.done,
         onSubmitted: (_) => _save(),
       ),

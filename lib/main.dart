@@ -42,8 +42,10 @@ Future<void> main() async {
         Provider(create: (_) => AuthService(FirebaseAuth.instance)),
         Provider(create: (_) => Repositories(FirebaseFirestore.instance)),
         Provider(create: (_) => const NotificationPermission()),
-        // TODO(3.1): the source built on ReminderCalculator replaces this one.
-        Provider<ReminderSource>(create: (_) => const PendingReminderSource()),
+        Provider<ReminderSource>(
+          create: (context) =>
+              CalculatorReminderSource(context.read<Repositories>()),
+        ),
         ChangeNotifierProvider(
           create: (context) => AuthController(context.read<AuthService>()),
         ),

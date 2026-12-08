@@ -14,8 +14,7 @@ String formatNumber(num value, String languageCode) {
 String formatDate(DateTime date, String languageCode) {
   // flutter_localizations loads Arabic date data with Arabic-Indic digits
   // (٤ ديسمبر ٢٠٢٦); keep Western digits like the numbers.
-  return (DateFormat.yMMMd(languageCode)..useNativeDigits = false)
-      .format(date);
+  return (DateFormat.yMMMd(languageCode)..useNativeDigits = false).format(date);
 }
 
 /// EGP amount: `1,250.50 EGP` / `1,250.50 ج.م.`. Whole amounts drop the

@@ -5,6 +5,8 @@ import 'package:car_maintenance/core/controllers/theme_controller.dart';
 import 'package:car_maintenance/core/data/repositories.dart';
 import 'package:car_maintenance/core/models/app_user.dart';
 import 'package:car_maintenance/core/models/car.dart';
+import 'package:car_maintenance/core/models/category.dart';
+import 'package:car_maintenance/core/models/part.dart';
 import 'package:car_maintenance/core/routes/app_routes.dart';
 import 'package:car_maintenance/core/services/auth_service.dart';
 import 'package:car_maintenance/core/services/notification_permission.dart';
@@ -42,7 +44,9 @@ class TestApp {
 }
 
 /// Pumps the app's routes on a small phone, signed in as `uid-a@b.com` with
-/// [cars], starting at [initialRoute] with [arguments].
+/// [cars] and their [parts] and custom [categories] (each with its car id),
+/// starting at [initialRoute] with [arguments]. Home's reminders come from
+/// the real ReminderCalculator over those parts unless [reminders] is set.
 Future<TestApp> pumpApp(
   WidgetTester tester, {
   required String initialRoute,
@@ -56,7 +60,9 @@ Future<TestApp> pumpApp(
   List<SingleChildWidget> providers = const [],
   Map<String, Object> prefsValues = const {},
   FakeNotificationPermission? notificationPermission,
-  ReminderSource reminders = const PendingReminderSource(),
+  ReminderSource? reminders,
+  List<(String, Part)> parts = const [],
+  List<(String, Category)> categories = const [],
   Map<String, WidgetBuilder> extraRoutes = const {},
 }) async {
   final routes = {...AppRoutes.routes, ...extraRoutes};
@@ -70,6 +76,12 @@ Future<TestApp> pumpApp(
   addTearDown(auth.close);
   final repositories = FakeRepositories();
   repositories.cars.cars.addAll(cars);
+  for (final (carId, part) in parts) {
+    repositories.maintenance.seed(carId, parts: [part]);
+  }
+  for (final (carId, category) in categories) {
+    repositories.maintenance.seed(carId, categories: [category]);
+  }
   const uid = 'uid-a@b.com';
   repositories.users.user = AppUser(
     id: uid,
@@ -85,7 +97,9 @@ Future<TestApp> pumpApp(
         Provider<AuthService>.value(value: auth),
         Provider<Repositories>.value(value: repositories),
         Provider<NotificationPermission>.value(value: permission),
-        Provider<ReminderSource>.value(value: reminders),
+        Provider<ReminderSource>.value(
+          value: reminders ?? CalculatorReminderSource(repositories),
+        ),
         ChangeNotifierProvider(create: (_) => AuthController(auth)),
         ChangeNotifierProvider(
           create: (_) =>

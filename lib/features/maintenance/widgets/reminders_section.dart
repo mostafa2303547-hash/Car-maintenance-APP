@@ -3,17 +3,17 @@ import 'package:provider/provider.dart';
 
 import '../../../core/routes/app_routes.dart';
 import '../../../core/theme/app_tokens.dart';
-import '../../../core/widgets/section_card.dart';
+import '../../../core/widgets/adaptive/adaptive.dart';
 import '../../../l10n/app_localizations.dart';
 import '../controllers/part_form_controller.dart';
 import '../controllers/reminders_controller.dart';
 import 'category_filter_chips.dart';
 import 'reminder_tile.dart';
 
-/// The "Reminders" card on the Maintenance tab: filter chips and the most
-/// urgent reminders, with See all. With a category chip selected, an Add
-/// part button adds a part to that category. Hidden while the car has no
-/// parts.
+/// The "Reminders" card on the Maintenance tab, in the same card as Home's
+/// Upcoming: filter chips and the most urgent reminders, with See all. With
+/// a category chip selected, an Add part button adds a part to that
+/// category. Hidden while the car has no parts.
 class RemindersSection extends StatelessWidget {
   const RemindersSection({super.key});
 
@@ -26,10 +26,10 @@ class RemindersSection extends StatelessWidget {
         controller.totalCount == 0) {
       return const SizedBox.shrink();
     }
-
     final items = controller.previewItems;
     final selectedCategory = controller.selectedCategory;
-    return SectionCard(
+
+    return AppSectionCard(
       title: l10n.remindersTitle,
       action: TextButton(
         onPressed: () => Navigator.pushNamed(
@@ -49,9 +49,9 @@ class RemindersSection extends StatelessWidget {
             onSelected: (key) =>
                 context.read<RemindersController>().selectCategory(key),
           ),
-          const SizedBox(height: AppSpace.s1),
+          const SizedBox(height: AppSpace.s2),
           for (final (index, item) in items.indexed) ...[
-            if (index > 0) const Divider(),
+            if (index > 0) const Divider(height: AppSpace.s3),
             ReminderTile(
               item: item,
               onTap: () => Navigator.pushNamed(
@@ -63,8 +63,7 @@ class RemindersSection extends StatelessWidget {
           ],
           // One category shown: another part can be added to it here.
           if (selectedCategory != null) ...[
-            const Divider(),
-            const SizedBox(height: AppSpace.s1),
+            const Divider(height: AppSpace.s3),
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(

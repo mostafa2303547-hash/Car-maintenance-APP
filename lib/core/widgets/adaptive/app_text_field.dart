@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show TextInputFormatter;
 
 import '../../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
@@ -36,6 +37,9 @@ class AppTextField extends StatefulWidget {
     this.autocorrect = true,
     this.textCapitalization = TextCapitalization.none,
     this.readOnly = false,
+    this.inputFormatters,
+    this.suffixText,
+    this.onChanged,
   });
 
   final TextEditingController controller;
@@ -58,6 +62,15 @@ class AppTextField extends StatefulWidget {
 
   /// Shown but not editable (muted text, no focus).
   final bool readOnly;
+
+  /// Limits what can be typed, such as digits only.
+  final List<TextInputFormatter>? inputFormatters;
+
+  /// A unit after the value, such as "km".
+  final String? suffixText;
+
+  /// Runs on every change of the text.
+  final ValueChanged<String>? onChanged;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -140,6 +153,7 @@ class _AppTextFieldState extends State<AppTextField> {
       helperText: widget.helperText,
       errorText: widget.errorText,
       suffixIcon: suffix,
+      suffixText: widget.suffixText,
       filled: ios,
       fillColor: ios ? c.surfaceHigh : null,
       contentPadding: EdgeInsetsDirectional.symmetric(
@@ -171,6 +185,8 @@ class _AppTextFieldState extends State<AppTextField> {
           ? null
           : () => widget.nextFocus!.requestFocus(),
       onSubmitted: widget.onSubmitted,
+      onChanged: widget.onChanged,
+      inputFormatters: widget.inputFormatters,
       decoration: decoration,
     );
 

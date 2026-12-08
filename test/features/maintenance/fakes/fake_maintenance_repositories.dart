@@ -3,7 +3,10 @@ import 'dart:async';
 import 'package:car_maintenance/core/models/car.dart';
 import 'package:car_maintenance/core/models/category.dart';
 import 'package:car_maintenance/core/models/part.dart';
-import 'package:car_maintenance/features/maintenance/temp_1_5/temp_repositories.dart';
+import 'package:car_maintenance/core/controllers/selected_car_controller.dart';
+import 'package:car_maintenance/core/data/category_repository.dart';
+import 'package:car_maintenance/core/data/part_repository.dart';
+import 'package:flutter/foundation.dart' show ChangeNotifier;
 
 /// A stream like a Firestore snapshot listener: a new listener gets the
 /// latest value at once, then every new one.
@@ -28,12 +31,16 @@ class _Snapshots<T> {
   bool get hasListener => _controller.hasListener;
 }
 
-/// Stream fakes for the maintenance controllers. Nothing is sent until a
-/// test calls an `emit...` method; later listeners then get the latest
-/// value, like Firestore. Writes are recorded, not applied.
-class FakeMaintenanceRepositories
-    implements TempSelectedCar, TempPartRepository, TempCategoryRepository {
-  final _car = _Snapshots<Car?>();
+/// Fakes for the maintenance controllers: the selected car (as the
+/// app-wide [SelectedCarController]) and the part and category
+/// repositories. Nothing is sent until a test calls an `emit...` method;
+/// later listeners then get the latest value, like Firestore. Writes are
+/// recorded, not applied.
+class FakeMaintenanceRepositories extends ChangeNotifier
+    implements SelectedCarController, PartRepository, CategoryRepository {
+  var _carLoaded = false;
+  Car? _selected;
+  Object? _carError;
   final _parts = <String, _Snapshots<List<Part>>>{};
   final _categories = <String, _Snapshots<List<Category>>>{};
 
@@ -51,21 +58,45 @@ class FakeMaintenanceRepositories
   _Snapshots<List<Category>> _categoriesOf(String carId) =>
       _categories.putIfAbsent(carId, _Snapshots<List<Category>>.new);
 
-  void emitCar(Car? car) => _car.add(car);
-  void emitCarError() => _car.addError(StateError('car stream failed'));
+  void emitCar(Car? car) {
+    _carLoaded = true;
+    _selected = car;
+    notifyListeners();
+  }
+
+  void emitCarError() {
+    _carError = StateError('car stream failed');
+    notifyListeners();
+  }
+
   void emitParts(String carId, List<Part> parts) => _partsOf(carId).add(parts);
   void emitPartsError(String carId) =>
       _partsOf(carId).addError(StateError('parts stream failed'));
   void emitCategories(String carId, List<Category> categories) =>
       _categoriesOf(carId).add(categories);
 
-  bool get carHasListener => _car.hasListener;
+  bool get carHasListener => hasListeners;
   bool partsHaveListener(String carId) => _parts[carId]?.hasListener ?? false;
   bool categoriesHaveListener(String carId) =>
       _categories[carId]?.hasListener ?? false;
 
   @override
-  Stream<Car?> watchSelectedCar() => _car.stream;
+  String? get uid => 'test-uid';
+
+  @override
+  List<Car> get cars => [?_selected];
+
+  @override
+  Car? get selectedCar => _selected;
+
+  @override
+  bool get isLoading => !_carLoaded && _carError == null;
+
+  @override
+  Object? get error => _carError;
+
+  @override
+  void select(String carId) {}
 
   @override
   Stream<List<Part>> watchParts(String carId) => _partsOf(carId).stream;

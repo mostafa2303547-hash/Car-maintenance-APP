@@ -2,7 +2,9 @@ import 'package:car_maintenance/core/models/built_in_categories.dart';
 import 'package:car_maintenance/core/models/part.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/features/maintenance/controllers/part_details_controller.dart';
-import 'package:car_maintenance/features/maintenance/temp_1_5/in_memory_maintenance_data.dart';
+
+import '../fakes/in_memory_maintenance_data.dart';
+
 import 'package:car_maintenance/features/maintenance/views/part_details_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';

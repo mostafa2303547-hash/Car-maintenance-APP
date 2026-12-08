@@ -1,7 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import 'car_repository.dart';
+import 'category_repository.dart';
 import 'firestore_store.dart';
+import 'part_repository.dart';
 import 'repair_repository.dart';
 import 'user_repository.dart';
 
@@ -21,4 +23,6 @@ class Repositories {
   CarRepository car(String uid) => CarRepository(_store(uid));
 
   RepairRepository repair(String uid) => RepairRepository(_store(uid));
+  PartRepository part(String uid) => PartRepository(_store(uid));
+  CategoryRepository category(String uid) => CategoryRepository(_store(uid));
 }

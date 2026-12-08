@@ -9,6 +9,8 @@
 // - "Today" is always passed in; the calculator never reads the clock.
 import 'dart:math' as math;
 
+import '../models/car.dart';
+import '../models/part.dart';
 import '../models/part_status.dart';
 
 /// Which limit comes first: the km interval or the time interval.
@@ -239,6 +241,28 @@ class ReminderCalculator {
       notifyDate: notifyDate,
     );
   }
+
+  /// [part]'s reminder on [car] as of [today]. Only passes the values on to
+  /// [calculate]; throws the same [ArgumentError] for a part without an
+  /// interval (see [hasInterval]).
+  Reminder forPart(Part part, Car car, {required DateTime today}) {
+    return calculate(
+      intervalKm: part.intervalKm,
+      intervalMonths: part.intervalMonths,
+      lastChangeOdometer: part.lastChangeOdometer,
+      lastChangeDate: part.lastChangeDate,
+      notifyPercent: part.notifyPercent,
+      currentOdometer: car.currentOdometer,
+      lastReadingDate: car.lastReadingDate,
+      weeklyKm: car.weeklyKm,
+      today: today,
+    );
+  }
+
+  /// False for a part with no interval above 0. The part form never saves
+  /// one, but [calculate] would throw for it.
+  static bool hasInterval(Part part) =>
+      (part.intervalKm ?? 0) > 0 || (part.intervalMonths ?? 0) > 0;
 
   /// A category's status: its worst part's status, or [PartStatus.noParts]
   /// when it has no parts.
