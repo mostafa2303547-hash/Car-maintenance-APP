@@ -352,7 +352,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.text(
-        'من 8 إلى 64 حرفًا إنجليزيًا، فيها حرف كبير وحرف صغير ورقم ورمز مثل !@#\$%.',
+        'من 8 إلى 64 حرفًا إنجليزيًا: حرف كبير وصغير ورقم ورمز مثل !@#\$%.',
       ),
       findsOneWidget,
     );
@@ -407,8 +407,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.text(
-        '8 to 64 English characters, with an uppercase letter, a lowercase '
-        'letter, a number and a symbol like !@#\$%.',
+        '8 to 64 English characters with A-Z, a-z, 0-9 and a symbol like !@#\$%.',
       ),
       findsOneWidget,
     );
