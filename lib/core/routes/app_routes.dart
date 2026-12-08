@@ -7,6 +7,9 @@ import '../../features/auth/views/splash_view.dart';
 import '../../features/auth/views/verify_email_view.dart';
 import '../../features/cars/views/car_form_view.dart';
 import '../../features/cars/views/car_list_view.dart';
+import '../../features/maintenance/views/part_details_view.dart';
+import '../../features/maintenance/views/part_form_view.dart';
+import '../../features/maintenance/views/reminders_view.dart';
 import '../../features/scan/views/scan_view.dart';
 import '../../features/settings/views/delete_account_view.dart';
 import 'main_shell.dart';
@@ -58,6 +61,9 @@ abstract final class AppRoutes {
     main: (_) => const MainShell(),
     carList: (_) => const CarListView(),
     carForm: (_) => const CarFormView(),
+    reminders: (_) => const RemindersView(),
+    partDetails: (_) => const PartDetailsView(),
+    partForm: (_) => const PartFormView(),
     scan: (_) => const ScanView(),
   };
 }

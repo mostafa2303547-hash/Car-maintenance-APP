@@ -183,12 +183,14 @@ class ReminderScheduler {
     Map<String, List<Part>> partsByCar, {
     required DateTime now,
   }) {
+    const calculator = ReminderCalculator();
     final candidates = <ReminderCandidate>[];
     for (final car in cars) {
       for (final part in partsByCar[car.id] ?? const <Part>[]) {
-        final dates = ReminderCalculator.calculate(car: car, part: part);
-        final notifyDate = dates.notifyDate;
-        final dueDate = dates.dueDate;
+        if (!ReminderCalculator.hasInterval(part)) continue;
+        final reminder = calculator.forPart(part, car, today: now);
+        final notifyDate = _atReminderTime(reminder.notifyDate);
+        final dueDate = _atReminderTime(reminder.dueDate);
 
         if (notifyDate != null && notifyDate.isAfter(now)) {
           candidates.add(
@@ -214,6 +216,13 @@ class ReminderScheduler {
     }
     return candidates;
   }
+
+  /// The hour of the day reminders arrive. The calculator gives calendar
+  /// days (midnight); nobody wants a reminder at midnight.
+  static const reminderHour = 9;
+
+  static DateTime? _atReminderTime(DateTime? day) =>
+      day == null ? null : DateTime(day.year, day.month, day.day, reminderHour);
 
   /// Stable positive notification ID. Does not depend on Dart's process hash.
   static int notificationId(String value) {

@@ -22,6 +22,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fakes/fake_auth_service.dart';
 import 'fakes/fake_notification_permission.dart';
+import 'fakes/fake_reminder_source.dart';
 import 'fakes/fake_repositories.dart';
 
 void main() {
@@ -37,7 +38,7 @@ void main() {
       Provider<NotificationPermission>.value(
         value: FakeNotificationPermission(),
       ),
-      Provider<ReminderSource>.value(value: const PendingReminderSource()),
+      Provider<ReminderSource>.value(value: FakeReminderSource()),
       ChangeNotifierProvider(
         create: (_) =>
             SelectedCarController(auth, repositories.car, repositories.user),

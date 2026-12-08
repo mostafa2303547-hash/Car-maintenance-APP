@@ -25,15 +25,63 @@ void main() {
 
     final candidates = ReminderScheduler.buildCandidates(
       [car],
-      {'car1': [part]},
+      {
+        'car1': [part],
+      },
       now: fakeNow,
     );
 
+    // ReminderCalculator's required case: notify in about 44 days, due in
+    // about 53, each at the reminder hour.
     expect(candidates, hasLength(2));
-    expect(candidates.where((item) => !item.isDueDate).single.date,
-        DateTime(2027, 1, 20, 18));
-    expect(candidates.where((item) => item.isDueDate).single.date,
-        DateTime(2027, 1, 29, 12));
+    expect(
+      candidates.where((item) => !item.isDueDate).single.date,
+      DateTime(2027, 1, 21, ReminderScheduler.reminderHour),
+    );
+    expect(
+      candidates.where((item) => item.isDueDate).single.date,
+      DateTime(2027, 1, 30, ReminderScheduler.reminderHour),
+    );
+  });
+
+  test('skips dates already past and parts without an interval', () {
+    final today = DateTime(2026, 12, 8, 10);
+    final car = Car(
+      id: 'car1',
+      name: 'Test car',
+      currentOdometer: 54800,
+      lastReadingDate: today,
+      weeklyKm: 400,
+      createdAt: today,
+    );
+    final parts = [
+      // Approaching already: only the due date is ahead.
+      Part(
+        id: 'oil',
+        name: 'Engine oil',
+        category: 'oilFilter',
+        intervalKm: 5000,
+        lastChangeOdometer: 50000,
+        lastChangeDate: today,
+      ),
+      Part(
+        id: 'none',
+        name: 'No interval',
+        category: 'tyres',
+        lastChangeOdometer: 50000,
+        lastChangeDate: today,
+      ),
+    ];
+
+    final candidates = ReminderScheduler.buildCandidates(
+      [car],
+      {'car1': parts},
+      now: today,
+    );
+
+    expect(candidates, hasLength(1));
+    expect(candidates.single.isDueDate, isTrue);
+    expect(candidates.single.partName, 'Engine oil');
   });
 
   test('keeps only the nearest 60 notifications using the fake clock', () {
