@@ -7,11 +7,12 @@ import '../../../core/services/auth_service.dart';
 typedef CarRepositoryFactory = CarRepository Function(String uid);
 
 /// Where the splash screen goes next.
-enum SplashRoute { login, addFirstCar, home }
+enum SplashRoute { login, verifyEmail, addFirstCar, home }
 
 /// Shows the splash for at least [minDelay], then picks the first screen:
-/// Login when signed out, "Add your first car" when signed in with no car,
-/// otherwise Home.
+/// Login when signed out, Verify email while the account's email is not
+/// verified, "Add your first car" when signed in with no car, otherwise
+/// Home.
 class SplashController extends ChangeNotifier {
   SplashController(
     this._authService,
@@ -52,6 +53,7 @@ class SplashController extends ChangeNotifier {
       return SplashRoute.login;
     }
     if (uid == null) return SplashRoute.login;
+    if (!_authService.isEmailVerified) return SplashRoute.verifyEmail;
     try {
       // Comes from the phone's copy first, so this works offline.
       final cars = await _carRepositoryFor(uid).watchCars().first;

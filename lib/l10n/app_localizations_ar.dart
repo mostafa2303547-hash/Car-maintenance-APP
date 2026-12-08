@@ -10,6 +10,36 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get verifyEmailTitle => 'أكّد بريدك الإلكتروني';
+
+  @override
+  String verifyEmailMessage(String email) {
+    return 'أرسلنا رابطًا إلى $email. افتحه، ثم ارجع واضغط تم التأكيد.';
+  }
+
+  @override
+  String get verifyEmailSpamHint =>
+      'لم تجده؟ تحقّق من مجلد الرسائل غير المرغوب فيها.';
+
+  @override
+  String get verifyEmailDone => 'تم التأكيد';
+
+  @override
+  String get verifyEmailNotYet =>
+      'لم يتم تأكيد بريدك بعد. افتح الرابط في الرسالة أولًا.';
+
+  @override
+  String get verifyEmailSent => 'تم إرسال الرسالة مرة أخرى.';
+
+  @override
+  String get resendEmail => 'إعادة إرسال الرسالة';
+
+  @override
+  String resendEmailIn(String time) {
+    return 'إعادة الإرسال بعد $time';
+  }
+
+  @override
   String get appTitle => 'MyCar';
 
   @override
@@ -551,4 +581,69 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeLoadFailed => 'تعذّر تحميل كل البيانات. تحقّق من الاتصال.';
+
+  @override
+  String get deleteAccountTitle => 'حذف الحساب';
+
+  @override
+  String get deleteAccountWarning =>
+      'سيؤدي هذا إلى حذف حسابك نهائيًا، ولا يمكن التراجع عنه.';
+
+  @override
+  String get deleteAccountWhat =>
+      'سيتم حذف ملفك الشخصي وكل سياراتك مع قطعها وقراءاتها وإصلاحاتها، وفئاتك المخصصة وورشك، ثم يُحذف تسجيل دخولك.';
+
+  @override
+  String get deleteAccountPhraseLabel => 'اكتب العبارة للتأكيد';
+
+  @override
+  String deleteAccountPhraseHelper(String phrase) {
+    return 'اكتب: $phrase';
+  }
+
+  @override
+  String get errorDeletePhrase => 'اكتب العبارة كما هي تمامًا.';
+
+  @override
+  String get deleteAccountButton => 'حذف حسابي';
+
+  @override
+  String get deleteAccountWrongPassword =>
+      'كلمة المرور غير صحيحة. لم يُحذف أي شيء.';
+
+  @override
+  String get deleteAccountOffline =>
+      'تعذّر حذف بياناتك. تحقّق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get deleteAccountLoginFailed =>
+      'حُذفت بياناتك، لكن تعذّر حذف تسجيل الدخول. حاول مرة أخرى.';
+
+  @override
+  String get deleteAccountDone => 'تم حذف حسابك.';
+
+  @override
+  String get changePasswordTitle => 'تغيير كلمة المرور';
+
+  @override
+  String changePasswordMessage(String email) {
+    return 'سنرسل رابطًا إلى $email. افتحه لتعيين كلمة مرور جديدة.';
+  }
+
+  @override
+  String get changePasswordSend => 'إرسال الرابط';
+
+  @override
+  String changePasswordSent(String email) {
+    return 'تم إرسال الرابط إلى $email. تحقّق من بريدك.';
+  }
+
+  @override
+  String get changePasswordFailed =>
+      'تعذّر إرسال الرابط. تحقّق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String errorTooLong(int count) {
+    return 'استخدم $count حرفًا على الأكثر.';
+  }
 }

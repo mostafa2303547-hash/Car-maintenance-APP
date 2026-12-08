@@ -4,8 +4,10 @@ import '../../features/auth/views/forgot_password_view.dart';
 import '../../features/auth/views/login_view.dart';
 import '../../features/auth/views/sign_up_view.dart';
 import '../../features/auth/views/splash_view.dart';
+import '../../features/auth/views/verify_email_view.dart';
 import '../../features/cars/views/car_form_view.dart';
 import '../../features/cars/views/car_list_view.dart';
+import '../../features/settings/views/delete_account_view.dart';
 import 'main_shell.dart';
 
 /// Route names for Navigator.pushNamed. Register a screen's builder in
@@ -16,9 +18,13 @@ abstract final class AppRoutes {
   static const login = '/login';
   static const signUp = '/sign-up';
   static const forgotPassword = '/forgot-password';
+  static const verifyEmail = '/verify-email';
 
   /// The 4-tab bottom bar: Home, Maintenance, Services, More.
   static const main = '/';
+
+  // Settings
+  static const deleteAccount = '/settings/delete-account';
 
   // Cars
   static const carList = '/cars';
@@ -46,6 +52,8 @@ abstract final class AppRoutes {
     login: (_) => const LoginView(),
     signUp: (_) => const SignUpView(),
     forgotPassword: (_) => const ForgotPasswordView(),
+    verifyEmail: (_) => const VerifyEmailView(),
+    deleteAccount: (_) => const DeleteAccountView(),
     main: (_) => const MainShell(),
     carList: (_) => const CarListView(),
     carForm: (_) => const CarFormView(),

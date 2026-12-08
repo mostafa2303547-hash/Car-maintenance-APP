@@ -25,6 +25,19 @@ class FakeUserRepository implements UserRepository {
     _changes.add(newUser);
   }
 
+  /// Set to make [deleteAccountData] fail, as it does offline.
+  Object? deleteError;
+  bool deletedAccountData = false;
+
+  @override
+  Future<void> deleteAccountData() async {
+    final error = deleteError;
+    if (error != null) throw error;
+    deletedAccountData = true;
+    user = null;
+    _changes.add(null);
+  }
+
   @override
   void setSelectedCar(String? carId) {
     final current = user;

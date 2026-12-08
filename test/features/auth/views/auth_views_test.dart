@@ -205,6 +205,24 @@ void main() {
     expect(saved.email, 'new@b.com');
     expect(saved.language, 'ar');
 
+    // The verification email went out; the app waits on Verify email.
+    expect(auth.verificationEmails, ['new@b.com']);
+    expect(find.text('أكّد بريدك الإلكتروني'), findsOneWidget);
+    // Not opened yet: it stays.
+    await tester.tap(find.text('تم التأكيد'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('لم يتم تأكيد بريدك بعد. افتح الرابط في الرسالة أولًا.'),
+      findsOneWidget,
+    );
+    // Opened: the splash goes on.
+    auth.verify('new@b.com');
+    await tester.tap(find.text('تم التأكيد'));
+    await tester.pump();
+    auth.emitAuthState(FakeAuthService.uidFor('new@b.com'));
+    await tester.pump(const Duration(milliseconds: 1500));
+    await tester.pumpAndSettle();
+
     // A new account has no car: "Add your first car", then Home.
     expect(find.text('أضف سيارتك الأولى'), findsOneWidget);
     expect(find.byType(AppBackButton), findsNothing);
