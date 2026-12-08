@@ -559,4 +559,96 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get homeLoadFailed =>
       'Couldn\'t load everything. Check your connection.';
+
+  @override
+  String get scanOdometerTitle => 'Scan odometer';
+
+  @override
+  String get cameraPermissionDenied =>
+      'Camera permission was denied. Allow camera access in Settings to take a photo.';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get takePhoto => 'Take photo';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get typeManually => 'Type it manually';
+
+  @override
+  String get confirmReadingTitle => 'Confirm odometer reading';
+
+  @override
+  String get odometerReadingLabel => 'Odometer reading';
+
+  @override
+  String get confirmReadingButton => 'Confirm reading';
+
+  @override
+  String get readingInvalid => 'Enter a valid number of kilometres.';
+
+  @override
+  String get readingLowerError =>
+      'The reading cannot be lower than the car\'s current odometer.';
+
+  @override
+  String get readingWarningTitle => 'Check this reading';
+
+  @override
+  String get readingWarningMessage =>
+      'This reading is much higher than expected. Do you want to save it anyway?';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get saveAnyway => 'Save anyway';
+
+  @override
+  String get readingSaved => 'Odometer reading saved.';
+
+  @override
+  String get odometerNumberNotFound =>
+      'We could not detect the odometer number. You can correct it or type it manually.';
+
+  @override
+  String get scanFailed =>
+      'Could not read this photo. Try another photo or enter the number manually.';
+
+  @override
+  String get sendTestNotification => 'Send test notification';
+
+  @override
+  String get pendingNotificationsTitle => 'Pending notifications';
+
+  @override
+  String get noPendingNotifications => 'No pending notifications.';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get notificationChannelName => 'Maintenance reminders';
+
+  @override
+  String get notificationChannelDescription => 'Car maintenance notifications';
+
+  @override
+  String get testNotificationTitle => 'Test notifications';
+
+  @override
+  String get testNotificationBody => 'Maintenance notifications are working.';
+
+  @override
+  String get maintenanceReminderTitle => 'Car maintenance reminder';
+
+  @override
+  String get maintenanceDueText => 'maintenance is due';
+
+  @override
+  String get maintenanceApproachingText => 'maintenance is approaching';
 }

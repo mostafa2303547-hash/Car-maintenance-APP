@@ -761,5 +761,35 @@
   "homeLoadFailed": "Couldn't load everything. Check your connection.",
   "@homeLoadFailed": {
     "description": "Home: a stream failed."
-  }
+  },
+
+  "scanOdometerTitle": "Scan odometer",
+  "cameraPermissionDenied": "Camera permission was denied. Allow camera access in Settings to take a photo.",
+  "openSettings": "Open settings",
+  "takePhoto": "Take photo",
+  "chooseFromGallery": "Choose from gallery",
+  "typeManually": "Type it manually",
+  "confirmReadingTitle": "Confirm odometer reading",
+  "odometerReadingLabel": "Odometer reading",
+  "confirmReadingButton": "Confirm reading",
+  "readingInvalid": "Enter a valid number of kilometres.",
+  "readingLowerError": "The reading cannot be lower than the car's current odometer.",
+  "readingWarningTitle": "Check this reading",
+  "readingWarningMessage": "This reading is much higher than expected. Do you want to save it anyway?",
+  "cancel": "Cancel",
+  "saveAnyway": "Save anyway",
+  "readingSaved": "Odometer reading saved.",
+  "odometerNumberNotFound": "We could not detect the odometer number. You can correct it or type it manually.",
+  "scanFailed": "Could not read this photo. Try another photo or enter the number manually.",
+  "sendTestNotification": "Send test notification",
+  "pendingNotificationsTitle": "Pending notifications",
+  "noPendingNotifications": "No pending notifications.",
+  "close": "Close",
+  "notificationChannelName": "Maintenance reminders",
+  "notificationChannelDescription": "Car maintenance notifications",
+  "testNotificationTitle": "Test notifications",
+  "testNotificationBody": "Maintenance notifications are working.",
+  "maintenanceReminderTitle": "Car maintenance reminder",
+  "maintenanceDueText": "maintenance is due",
+  "maintenanceApproachingText": "maintenance is approaching"
 }

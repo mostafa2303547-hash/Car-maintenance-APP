@@ -563,4 +563,96 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeLoadFailed => 'تعذّر تحميل كل البيانات. تحقّق من الاتصال.';
+
+  @override
+  String get scanOdometerTitle => 'مسح عداد الكيلومترات';
+
+  @override
+  String get cameraPermissionDenied =>
+      'تم رفض إذن الكاميرا. اسمح باستخدام الكاميرا من الإعدادات لالتقاط صورة.';
+
+  @override
+  String get openSettings => 'فتح الإعدادات';
+
+  @override
+  String get takePhoto => 'التقاط صورة';
+
+  @override
+  String get chooseFromGallery => 'اختيار من المعرض';
+
+  @override
+  String get typeManually => 'إدخال الرقم يدويًا';
+
+  @override
+  String get confirmReadingTitle => 'تأكيد قراءة العداد';
+
+  @override
+  String get odometerReadingLabel => 'قراءة العداد';
+
+  @override
+  String get confirmReadingButton => 'تأكيد القراءة';
+
+  @override
+  String get readingInvalid => 'أدخل رقمًا صحيحًا لعدد الكيلومترات.';
+
+  @override
+  String get readingLowerError =>
+      'لا يمكن أن تكون القراءة أقل من قراءة العداد الحالية للسيارة.';
+
+  @override
+  String get readingWarningTitle => 'راجع قراءة العداد';
+
+  @override
+  String get readingWarningMessage =>
+      'القراءة أعلى بكثير من المتوقع. هل تريد حفظها على أي حال؟';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get saveAnyway => 'حفظ على أي حال';
+
+  @override
+  String get readingSaved => 'تم حفظ قراءة العداد.';
+
+  @override
+  String get odometerNumberNotFound =>
+      'لم نتمكن من اكتشاف رقم العداد. يمكنك تعديله أو إدخاله يدويًا.';
+
+  @override
+  String get scanFailed =>
+      'تعذرت قراءة الصورة. جرّب صورة أخرى أو أدخل الرقم يدويًا.';
+
+  @override
+  String get sendTestNotification => 'إرسال إشعار تجريبي';
+
+  @override
+  String get pendingNotificationsTitle => 'الإشعارات المجدولة';
+
+  @override
+  String get noPendingNotifications => 'لا توجد إشعارات مجدولة.';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get notificationChannelName => 'تذكيرات الصيانة';
+
+  @override
+  String get notificationChannelDescription => 'تنبيهات صيانة السيارة';
+
+  @override
+  String get testNotificationTitle => 'اختبار الإشعارات';
+
+  @override
+  String get testNotificationBody => 'إشعارات الصيانة تعمل بنجاح.';
+
+  @override
+  String get maintenanceReminderTitle => 'تذكير صيانة السيارة';
+
+  @override
+  String get maintenanceDueText => 'حان موعد الصيانة';
+
+  @override
+  String get maintenanceApproachingText => 'اقترب موعد الصيانة';
 }

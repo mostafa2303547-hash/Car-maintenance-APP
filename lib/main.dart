@@ -14,6 +14,8 @@ import 'core/data/repositories.dart';
 import 'core/routes/app_routes.dart';
 import 'core/services/auth_service.dart';
 import 'core/services/notification_permission.dart';
+import 'core/services/notification_service.dart';
+import 'core/services/reminder_scheduler.dart';
 import 'core/theme/app_theme.dart';
 import 'features/home/controllers/reminder_source.dart';
 import 'firebase_options.dart';
@@ -35,6 +37,18 @@ Future<void> main() async {
   await initializeDateFormatting();
   final deviceLanguageCode =
       WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+  final languageController = LanguageController(
+    prefs,
+    deviceLanguageCode: deviceLanguageCode,
+  );
+  final notificationService = NotificationService.instance;
+  final reminderScheduler = ReminderScheduler(
+    auth: FirebaseAuth.instance,
+    firestore: FirebaseFirestore.instance,
+    notifications: notificationService,
+    languageController: languageController,
+  );
+  await reminderScheduler.start();
 
   runApp(
     MultiProvider(
@@ -57,11 +71,11 @@ Future<void> main() async {
             );
           },
         ),
-        ChangeNotifierProvider(
-          create: (_) =>
-              LanguageController(prefs, deviceLanguageCode: deviceLanguageCode),
+        ChangeNotifierProvider<LanguageController>.value(
+          value: languageController,
         ),
         ChangeNotifierProvider(create: (_) => ThemeController(prefs)),
+        Provider<ReminderScheduler>.value(value: reminderScheduler),
       ],
       child: const MyApp(),
     ),
