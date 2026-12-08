@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -337,6 +334,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Empty state'**
   String get galleryEmptyState;
+
+  /// No description provided for @scanOdometerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan odometer'**
+  String get scanOdometerTitle;
+
+  /// No description provided for @cameraPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera permission was denied. Allow camera access in Settings to take a photo.'**
+  String get cameraPermissionDenied;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get takePhoto;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get chooseFromGallery;
+
+  /// No description provided for @typeManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Type it manually'**
+  String get typeManually;
+
+  /// No description provided for @confirmReadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm odometer reading'**
+  String get confirmReadingTitle;
+
+  /// No description provided for @odometerReadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Odometer reading'**
+  String get odometerReadingLabel;
+
+  /// No description provided for @confirmReadingButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm reading'**
+  String get confirmReadingButton;
+
+  /// No description provided for @readingInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number of kilometres.'**
+  String get readingInvalid;
+
+  /// No description provided for @readingLowerError.
+  ///
+  /// In en, this message translates to:
+  /// **'The reading cannot be lower than the car\'s current odometer.'**
+  String get readingLowerError;
+
+  /// No description provided for @readingWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check this reading'**
+  String get readingWarningTitle;
+
+  /// No description provided for @readingWarningMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This reading is much higher than expected. Do you want to save it anyway?'**
+  String get readingWarningMessage;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @saveAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Save anyway'**
+  String get saveAnyway;
+
+  /// No description provided for @readingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Odometer reading saved.'**
+  String get readingSaved;
+
+  /// No description provided for @odometerNumberNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not detect the odometer number. You can correct it or type it manually.'**
+  String get odometerNumberNotFound;
+
+  /// No description provided for @scanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read this photo. Try another photo or enter the number manually.'**
+  String get scanFailed;
+
+  /// No description provided for @sendTestNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Send test notification'**
+  String get sendTestNotification;
+
+  /// No description provided for @pendingNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending notifications'**
+  String get pendingNotificationsTitle;
+
+  /// No description provided for @noPendingNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending notifications.'**
+  String get noPendingNotifications;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @notificationChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance reminders'**
+  String get notificationChannelName;
+
+  /// No description provided for @notificationChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Car maintenance notifications'**
+  String get notificationChannelDescription;
+
+  /// No description provided for @testNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test notifications'**
+  String get testNotificationTitle;
+
+  /// No description provided for @testNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance notifications are working.'**
+  String get testNotificationBody;
+
+  /// No description provided for @maintenanceReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Car maintenance reminder'**
+  String get maintenanceReminderTitle;
+
+  /// No description provided for @maintenanceDueText.
+  ///
+  /// In en, this message translates to:
+  /// **'maintenance is due'**
+  String get maintenanceDueText;
+
+  /// No description provided for @maintenanceApproachingText.
+  ///
+  /// In en, this message translates to:
+  /// **'maintenance is approaching'**
+  String get maintenanceApproachingText;
 }
 
 class _AppLocalizationsDelegate

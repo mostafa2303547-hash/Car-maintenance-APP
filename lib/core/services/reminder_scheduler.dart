@@ -1,0 +1,271 @@
+import 'dart:async';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
+import '../controllers/language_controller.dart';
+import '../data/car_repository.dart';
+import '../data/firestore_store.dart';
+import '../data/part_repository.dart';
+import '../data/user_repository.dart';
+import '../models/app_user.dart';
+import '../models/car.dart';
+import '../models/part.dart';
+import '../../l10n/app_localizations.dart';
+import 'notification_service.dart';
+import 'reminder_calculator.dart';
+
+class ReminderCandidate {
+  const ReminderCandidate({
+    required this.id,
+    required this.partName,
+    required this.date,
+    required this.isDueDate,
+  });
+
+  final int id;
+  final String partName;
+  final DateTime date;
+  final bool isDueDate;
+}
+
+/// App-wide listener. Screens never call this class.
+class ReminderScheduler {
+  ReminderScheduler({
+    required FirebaseAuth auth,
+    required FirebaseFirestore firestore,
+    required NotificationService notifications,
+    required LanguageController languageController,
+    DateTime Function()? clock,
+  }) : _auth = auth,
+       _firestore = firestore,
+       _notifications = notifications,
+       _languageController = languageController,
+       _clock = clock ?? DateTime.now;
+
+  final FirebaseAuth _auth;
+  final FirebaseFirestore _firestore;
+  final NotificationService _notifications;
+  final LanguageController _languageController;
+  final DateTime Function() _clock;
+
+  StreamSubscription<User?>? _authSubscription;
+  StreamSubscription<AppUser?>? _userSubscription;
+  StreamSubscription<List<Car>>? _carsSubscription;
+  final Map<String, StreamSubscription<List<Part>>> _partSubscriptions = {};
+  final Map<String, Car> _cars = {};
+  final Map<String, List<Part>> _parts = {};
+
+  AppUser? _user;
+  bool _refreshing = false;
+  bool _refreshAgain = false;
+  int _sessionGeneration = 0;
+
+  Future<void> start() async {
+    await _notifications.initialize();
+    _languageController.addListener(_refreshReminders);
+    _authSubscription = _auth.authStateChanges().listen(_onAuthChanged);
+  }
+
+  void _onAuthChanged(User? firebaseUser) {
+    _sessionGeneration++;
+    final generation = _sessionGeneration;
+    _clearUserSubscriptions();
+    _user = null;
+    _cars.clear();
+    _parts.clear();
+    _refreshReminders();
+
+    if (firebaseUser == null) return;
+
+    final store = FirestoreStore(
+      firestore: _firestore,
+      uid: firebaseUser.uid,
+    );
+    final userRepository = UserRepository(store);
+    final carRepository = CarRepository(store);
+    final partRepository = PartRepository(store);
+
+    _userSubscription = userRepository.watchUser().listen((user) {
+      if (generation != _sessionGeneration) return;
+      _user = user;
+      _refreshReminders();
+    });
+
+    _carsSubscription = carRepository.watchCars().listen((cars) {
+      if (generation != _sessionGeneration) return;
+      _updateCars(cars, partRepository, generation);
+      _refreshReminders();
+    });
+  }
+
+  void _updateCars(
+    List<Car> cars,
+    PartRepository repository,
+    int generation,
+  ) {
+    final currentIds = cars.map((car) => car.id).toSet();
+    final removedIds = _partSubscriptions.keys
+        .where((id) => !currentIds.contains(id))
+        .toList();
+
+    for (final id in removedIds) {
+      final subscription = _partSubscriptions.remove(id);
+      if (subscription != null) unawaited(subscription.cancel());
+      _parts.remove(id);
+    }
+
+    _cars
+      ..clear()
+      ..addEntries(cars.map((car) => MapEntry(car.id, car)));
+
+    for (final car in cars) {
+      if (_partSubscriptions.containsKey(car.id)) continue;
+      _partSubscriptions[car.id] = repository.watchParts(car.id).listen((parts) {
+        if (generation != _sessionGeneration) return;
+        _parts[car.id] = parts;
+        _refreshReminders();
+      });
+    }
+  }
+
+  void _refreshReminders() {
+    _refreshAgain = true;
+    if (_refreshing) return;
+    unawaited(_runRefreshes());
+  }
+
+  Future<void> _runRefreshes() async {
+    _refreshing = true;
+    try {
+      while (_refreshAgain) {
+        _refreshAgain = false;
+        await _scheduleCurrentReminders();
+      }
+    } finally {
+      _refreshing = false;
+    }
+  }
+
+  Future<void> _scheduleCurrentReminders() async {
+    final generation = _sessionGeneration;
+    final user = _user;
+    if (user == null || !user.notificationsEnabled) {
+      if (generation == _sessionGeneration) {
+        await _notifications.cancelAll();
+      }
+      return;
+    }
+
+    final now = _clock();
+    final candidates = buildCandidates(_cars.values, _parts, now: now);
+    final nearest = keepNearest(candidates, now: now, limit: 60);
+    if (generation != _sessionGeneration) return;
+    await _notifications.cancelAll();
+    if (generation != _sessionGeneration) return;
+    final isArabic = _languageController.isArabic;
+    final l10n = lookupAppLocalizations(_languageController.locale);
+
+    for (final candidate in nearest) {
+      if (generation != _sessionGeneration) return;
+      await _notifications.schedule(
+        id: candidate.id,
+        title: l10n.maintenanceReminderTitle,
+        body: '${candidate.partName}: ${candidate.isDueDate ? l10n.maintenanceDueText : l10n.maintenanceApproachingText}',
+        date: candidate.date,
+        isArabic: isArabic,
+        channelName: l10n.notificationChannelName,
+        channelDescription: l10n.notificationChannelDescription,
+      );
+      if (generation != _sessionGeneration) {
+        _refreshReminders();
+        return;
+      }
+    }
+  }
+
+  /// Builds the two possible reminders for each part using the supplied
+  /// clock. Kept pure so reminder scheduling can be tested without a phone.
+  static List<ReminderCandidate> buildCandidates(
+    Iterable<Car> cars,
+    Map<String, List<Part>> partsByCar, {
+    required DateTime now,
+  }) {
+    final candidates = <ReminderCandidate>[];
+    for (final car in cars) {
+      for (final part in partsByCar[car.id] ?? const <Part>[]) {
+        final dates = ReminderCalculator.calculate(
+          car: car,
+          part: part,
+        );
+        final notifyDate = dates.notifyDate;
+        final dueDate = dates.dueDate;
+
+        if (notifyDate != null && notifyDate.isAfter(now)) {
+          candidates.add(
+            ReminderCandidate(
+              id: notificationId('${car.id}:${part.id}:notify'),
+              partName: part.name,
+              date: notifyDate,
+              isDueDate: false,
+            ),
+          );
+        }
+        if (dueDate != null && dueDate.isAfter(now)) {
+          candidates.add(
+            ReminderCandidate(
+              id: notificationId('${car.id}:${part.id}:due'),
+              partName: part.name,
+              date: dueDate,
+              isDueDate: true,
+            ),
+          );
+        }
+      }
+    }
+    return candidates;
+  }
+
+  /// Stable positive notification ID. Does not depend on Dart's process hash.
+  static int notificationId(String value) {
+    var hash = 0x811c9dc5;
+    for (final codeUnit in value.codeUnits) {
+      hash = ((hash ^ codeUnit) * 0x01000193) & 0x7fffffff;
+    }
+    return hash == 0 ? 1 : hash;
+  }
+
+  /// Pure helper so nearest-60 selection can be tested with a fake clock.
+  static List<ReminderCandidate> keepNearest(
+    List<ReminderCandidate> candidates, {
+    required DateTime now,
+    int limit = 60,
+  }) {
+    final upcoming = candidates
+        .where((candidate) => candidate.date.isAfter(now))
+        .toList()
+      ..sort((a, b) => a.date.compareTo(b.date));
+    return upcoming.take(limit).toList();
+  }
+
+  Future<void> refreshNow() => _scheduleCurrentReminders();
+
+  void _clearUserSubscriptions() {
+    final userSubscription = _userSubscription;
+    final carsSubscription = _carsSubscription;
+    if (userSubscription != null) unawaited(userSubscription.cancel());
+    if (carsSubscription != null) unawaited(carsSubscription.cancel());
+    for (final subscription in _partSubscriptions.values) {
+      unawaited(subscription.cancel());
+    }
+    _partSubscriptions.clear();
+  }
+
+  Future<void> dispose() async {
+    _sessionGeneration++;
+    _languageController.removeListener(_refreshReminders);
+    await _authSubscription?.cancel();
+    _clearUserSubscriptions();
+    await _notifications.cancelAll();
+  }
+}

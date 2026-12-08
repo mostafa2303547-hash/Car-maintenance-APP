@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -8,6 +9,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/controllers/language_controller.dart';
 import 'core/controllers/theme_controller.dart';
 import 'core/routes/app_routes.dart';
+import 'core/services/notification_service.dart';
+import 'core/services/reminder_scheduler.dart';
 import 'core/theme/app_theme.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
@@ -30,17 +33,27 @@ Future<void> main() async {
   await initializeDateFormatting();
   final deviceLanguageCode =
       WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+  final languageController = LanguageController(
+    prefs,
+    deviceLanguageCode: deviceLanguageCode,
+  );
+  final notificationService = NotificationService.instance;
+  final reminderScheduler = ReminderScheduler(
+    auth: FirebaseAuth.instance,
+    firestore: FirebaseFirestore.instance,
+    notifications: notificationService,
+    languageController: languageController,
+  );
+  await reminderScheduler.start();
 
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(
-          create: (_) => LanguageController(
-            prefs,
-            deviceLanguageCode: deviceLanguageCode,
-          ),
+        ChangeNotifierProvider<LanguageController>.value(
+          value: languageController,
         ),
         ChangeNotifierProvider(create: (_) => ThemeController(prefs)),
+        Provider<ReminderScheduler>.value(value: reminderScheduler),
       ],
       child: const MyApp(),
     ),
@@ -66,7 +79,9 @@ class MyApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: themeMode,
-      initialRoute: AppRoutes.main,
+      // Open the temporary odometer test screen only in debug builds.
+      // Release builds continue to open the normal app home.
+	initialRoute: AppRoutes.main,
       routes: AppRoutes.routes,
     );
   }

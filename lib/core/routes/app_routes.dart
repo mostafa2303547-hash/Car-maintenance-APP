@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../features/settings/views/widget_gallery_view.dart';
+import '../../features/scan/views/scan_view.dart';
+import '../../features/scan/testing/odometer_test_home_view.dart';
 import 'main_shell.dart';
 
 /// Route names for Navigator.pushNamed. Register a screen's builder in
@@ -39,9 +41,14 @@ abstract final class AppRoutes {
 
   /// Debug builds only: every shared widget in dark and light.
   static const widgetGallery = '/debug/widget-gallery';
+  static const odometerTest = '/debug/odometer-test';
 
   static Map<String, WidgetBuilder> get routes => {
     main: (_) => const MainShell(),
+    scan: (context) => ScanView(
+      arguments: ModalRoute.of(context)!.settings.arguments as ScanRouteArguments,
+    ),
     if (kDebugMode) widgetGallery: (_) => const WidgetGalleryView(),
+    if (kDebugMode) odometerTest: (_) => const OdometerTestHomeView(),
   };
 }
