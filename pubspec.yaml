@@ -61,12 +61,13 @@ dev_dependencies:
   flutter_launcher_icons: ^0.14.4
 
 # App icon: `dart run flutter_launcher_icons` after changing assets/icon/.
-# The MyCar blue car (brand) on navy (bg); Android uses an adaptive icon.
+# The 3addad "3" in white on brand blue, full bleed (no white corners);
+# Android uses an adaptive icon.
 flutter_launcher_icons:
   android: true
   ios: true
   image_path: "assets/icon/icon.png"
-  adaptive_icon_background: "#0E1522"
+  adaptive_icon_background: "#2F6FE8"
   adaptive_icon_foreground: "assets/icon/icon_foreground.png"
   remove_alpha_ios: true
   min_sdk_android: 24

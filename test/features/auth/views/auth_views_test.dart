@@ -103,7 +103,7 @@ void main() {
   Future<void> finishThroughSplash(WidgetTester tester, String email) async {
     await tester.pump();
     auth.emitAuthState(FakeAuthService.uidFor(email));
-    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(milliseconds: 1500));
     await tester.pumpAndSettle();
   }
 
@@ -276,7 +276,7 @@ void main() {
     await pumpAuth(tester, initialRoute: AppRoutes.splash);
     expect(find.bySemanticsLabel('3addad'), findsOneWidget);
     auth.emitAuthState(null);
-    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(milliseconds: 1500));
     await tester.pumpAndSettle();
     expect(find.byType(LoginView), findsOneWidget);
   });

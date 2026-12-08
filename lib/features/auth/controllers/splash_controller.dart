@@ -16,7 +16,7 @@ class SplashController extends ChangeNotifier {
   SplashController(
     this._authService,
     this._carRepositoryFor, {
-    this.minDelay = const Duration(seconds: 1),
+    this.minDelay = const Duration(milliseconds: 1500),
   });
 
   final AuthService _authService;

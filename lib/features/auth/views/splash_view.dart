@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../../../core/data/repositories.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/services/auth_service.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/adaptive/adaptive.dart';
 import '../../../core/widgets/brand_wordmark.dart';
 import '../../../l10n/app_localizations.dart';
@@ -101,62 +102,69 @@ class _SplashBodyState extends State<_SplashBody>
       });
     }
 
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: Semantics(
-            label: AppLocalizations.of(context)!.brandName,
-            image: true,
-            child: ExcludeSemantics(
-              // A logo: never mirrored in Arabic.
-              child: Directionality(
-                textDirection: TextDirection.ltr,
-                child: FittedBox(
-                  child: AnimatedBuilder(
-                    animation: _logo,
-                    builder: (context, _) => Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Transform.rotate(
-                          angle: _popTurn.value * math.pi / 180,
-                          child: Transform.scale(
-                            scale: _popScale.value,
-                            child: Image.asset(
-                              BrandAssets.splashThree,
-                              width: _threeWidth,
-                              height: _height,
-                              filterQuality: FilterQuality.medium,
+    // Always the dark navy, the same as the phone's launch screen before
+    // Flutter starts (android/app/src/main/res, ios LaunchScreen), so the
+    // hand-over is seamless in light mode too.
+    return Theme(
+      data: AppTheme.dark,
+      child: Scaffold(
+        // Centred on the whole screen, like the launch screen's "3"; the logo
+        // never comes near the edges.
+        body: SafeArea(
+          top: false,
+          bottom: false,
+          child: Center(
+            child: Semantics(
+              label: AppLocalizations.of(context)!.brandName,
+              image: true,
+              child: ExcludeSemantics(
+                // A logo: never mirrored in Arabic.
+                child: Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: FittedBox(
+                    child: AnimatedBuilder(
+                      animation: _logo,
+                      builder: (context, _) => Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Transform.rotate(
+                            angle: _popTurn.value * math.pi / 180,
+                            child: Transform.scale(
+                              scale: _popScale.value,
+                              child: Image.asset(
+                                BrandAssets.splashThree,
+                                width: _threeWidth,
+                                height: _height,
+                                filterQuality: FilterQuality.medium,
+                              ),
                             ),
                           ),
-                        ),
-                        ClipRect(
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            widthFactor: _reveal.value,
-                            child: Opacity(
-                              opacity: _reveal.value,
-                              child: Transform.translate(
-                                offset: Offset(
-                                  -_slide * (1 - _reveal.value),
-                                  0,
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.only(left: _gap),
-                                  child: Image.asset(
-                                    dark
-                                        ? BrandAssets.splashAddadDark
-                                        : BrandAssets.splashAddadLight,
-                                    width: _addadWidth,
-                                    height: _height,
-                                    filterQuality: FilterQuality.medium,
+                          ClipRect(
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              widthFactor: _reveal.value,
+                              child: Opacity(
+                                opacity: _reveal.value,
+                                child: Transform.translate(
+                                  offset: Offset(
+                                    -_slide * (1 - _reveal.value),
+                                    0,
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(left: _gap),
+                                    child: Image.asset(
+                                      BrandAssets.splashAddadDark,
+                                      width: _addadWidth,
+                                      height: _height,
+                                      filterQuality: FilterQuality.medium,
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -174,12 +182,27 @@ class _SplashBodyState extends State<_SplashBody>
       SplashRoute.addFirstCar => AppRoutes.carForm,
       SplashRoute.home => AppRoutes.main,
     };
-    Navigator.pushReplacementNamed(
+    // Fades into the first screen instead of sliding. The page comes from
+    // the app's own route table (tests swap some screens there).
+    final routes =
+        context.findAncestorWidgetOfExactType<MaterialApp>()?.routes ??
+        AppRoutes.routes;
+    Navigator.pushReplacement(
       context,
-      name,
-      arguments: route == SplashRoute.addFirstCar
-          ? const CarFormArgs(firstCar: true)
-          : null,
+      PageRouteBuilder<void>(
+        settings: RouteSettings(
+          name: name,
+          arguments: route == SplashRoute.addFirstCar
+              ? const CarFormArgs(firstCar: true)
+              : null,
+        ),
+        transitionDuration: context.reduceMotion
+            ? Duration.zero
+            : const Duration(milliseconds: 400),
+        pageBuilder: (context, _, _) => routes[name]!(context),
+        transitionsBuilder: (_, animation, _, child) =>
+            FadeTransition(opacity: animation, child: child),
+      ),
     );
   }
 }
