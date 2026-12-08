@@ -1058,12 +1058,6 @@ abstract class AppLocalizations {
   /// **'Couldn\'t load everything. Check your connection.'**
   String get homeLoadFailed;
 
-  /// No description provided for @scanOdometerTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Scan odometer'**
-  String get scanOdometerTitle;
-
   /// No description provided for @cameraPermissionDenied.
   ///
   /// In en, this message translates to:

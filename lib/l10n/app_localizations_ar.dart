@@ -562,9 +562,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeLoadFailed => 'تعذّر تحميل كل البيانات. تحقّق من الاتصال.';
 
   @override
-  String get scanOdometerTitle => 'مسح عداد الكيلومترات';
-
-  @override
   String get cameraPermissionDenied =>
       'تم رفض إذن الكاميرا. اسمح باستخدام الكاميرا من الإعدادات لالتقاط صورة.';
 

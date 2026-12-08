@@ -181,7 +181,7 @@ void main() {
         textScale: 2,
       );
       await openScan(tester);
-      expect(find.text('مسح عداد الكيلومترات'), findsOneWidget);
+      expect(find.text('مسح العدّاد'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       await tester.ensureVisible(find.text('التقاط صورة'));

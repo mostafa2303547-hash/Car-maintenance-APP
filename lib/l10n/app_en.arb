@@ -759,7 +759,6 @@
     "description": "Home: a stream failed."
   },
 
-  "scanOdometerTitle": "Scan odometer",
   "cameraPermissionDenied": "Camera permission was denied. Allow camera access in Settings to take a photo.",
   "takePhoto": "Take photo",
   "chooseFromGallery": "Choose from gallery",

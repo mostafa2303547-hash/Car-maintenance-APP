@@ -171,7 +171,6 @@
   "reminderDueNowTime": "مستحق الآن (انتهت المدة)",
   "homeLoadFailed": "تعذّر تحميل كل البيانات. تحقّق من الاتصال.",
 
-  "scanOdometerTitle": "مسح عداد الكيلومترات",
   "cameraPermissionDenied": "تم رفض إذن الكاميرا. اسمح باستخدام الكاميرا من الإعدادات لالتقاط صورة.",
   "takePhoto": "التقاط صورة",
   "chooseFromGallery": "اختيار من المعرض",

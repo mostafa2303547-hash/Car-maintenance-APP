@@ -558,9 +558,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t load everything. Check your connection.';
 
   @override
-  String get scanOdometerTitle => 'Scan odometer';
-
-  @override
   String get cameraPermissionDenied =>
       'Camera permission was denied. Allow camera access in Settings to take a photo.';
 

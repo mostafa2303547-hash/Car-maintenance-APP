@@ -97,7 +97,7 @@ class _ScanBody extends StatelessWidget {
 
     return AppFormScaffold(
       horizontalPadding: AppSpace.s4,
-      top: AppFormBar(title: l10n.scanOdometerTitle),
+      top: AppFormBar(title: l10n.scanOdometer),
       form: [
         const SizedBox(height: AppSpace.s4),
         Padding(
