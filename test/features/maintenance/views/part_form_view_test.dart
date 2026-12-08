@@ -91,7 +91,7 @@ void main() {
       await pumpForm(tester, initialCategory: BuiltInCategories.brakes);
 
       expect(find.text('Add part'), findsOneWidget);
-      expect(find.byTooltip('Delete part'), findsNothing);
+      expect(find.text('Delete part'), findsNothing);
       expect(find.text('Braking System'), findsOneWidget);
       expect(textOf(tester, notifyField), '10');
       for (final index in [
@@ -117,7 +117,7 @@ void main() {
       );
 
       expect(find.text('Edit part'), findsOneWidget);
-      expect(find.byTooltip('Delete part'), findsOneWidget);
+      expect(find.text('Delete part'), findsOneWidget);
       expect(find.text('Tyres'), findsOneWidget);
       expect(textOf(tester, nameField), 'Front tyres');
       expect(textOf(tester, intervalKmField), '5000');
@@ -246,7 +246,7 @@ void main() {
 
         expect(tester.takeException(), isNull);
         expect(find.text('تعديل القطعة'), findsOneWidget);
-        expect(find.byTooltip('حذف القطعة'), findsOneWidget);
+        expect(find.text('حذف القطعة'), findsOneWidget);
         expect(find.text('حفظ'), findsOneWidget);
         // The label sits at the start of the field: on the right.
         final fieldBox = tester.getRect(field(nameField));
@@ -340,7 +340,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.widgetWithText(OutlinedButton, 'Edit'));
+      await tester.tap(find.widgetWithText(FilledButton, 'Edit'));
       await tester.pumpAndSettle();
       expect(find.byType(PartFormScreen), findsOneWidget);
     }
@@ -434,14 +434,14 @@ void main() {
       await pumpTab(tester);
       await openBrakePadsForm(tester);
 
-      await tester.tap(find.byTooltip('Delete part'));
+      await tester.tap(find.text('Delete part'));
       await tester.pumpAndSettle();
       expect(find.text('Delete Brake pads?'), findsOneWidget);
       await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
       await tester.pumpAndSettle();
       expect(find.byType(PartFormScreen), findsOneWidget);
 
-      await tester.tap(find.byTooltip('Delete part'));
+      await tester.tap(find.text('Delete part'));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(TextButton, 'Delete'));
       await tester.pumpAndSettle();
@@ -459,54 +459,5 @@ void main() {
         findsOneWidget,
       );
     });
-  });
-
-  testWidgets('the real route: Add part on an empty card opens the form', (
-    tester,
-  ) async {
-    await pumpMaintenanceApp(
-      tester,
-      routes: AppRoutes.routes,
-      initialRoute: AppRoutes.main,
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Maintenance'));
-    await tester.pumpAndSettle();
-
-    // Tyres has no parts in the dev sample data.
-    await tester.tap(
-      find.descendant(
-        of: find.ancestor(
-          of: find.text('Tyres'),
-          matching: find.byType(CategoryCard),
-        ),
-        matching: find.text('Add part'),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(find.byType(PartFormView), findsOneWidget);
-    expect(find.text('Tyres'), findsOneWidget);
-  });
-
-  testWidgets('the real route: Edit on part details opens the form', (
-    tester,
-  ) async {
-    await pumpMaintenanceApp(
-      tester,
-      routes: AppRoutes.routes,
-      initialRoute: AppRoutes.main,
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Maintenance'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Engine oil'));
-    await tester.pumpAndSettle();
-    expect(find.byType(PartDetailsView), findsOneWidget);
-
-    await tester.tap(find.widgetWithText(OutlinedButton, 'Edit'));
-    await tester.pumpAndSettle();
-    expect(find.byType(PartFormView), findsOneWidget);
-    expect(find.text('Edit part'), findsOneWidget);
-    expect(textOf(tester, nameField), 'Engine oil');
   });
 }

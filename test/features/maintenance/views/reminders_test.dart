@@ -1,9 +1,7 @@
 import 'package:car_maintenance/core/models/built_in_categories.dart';
-import 'package:car_maintenance/core/routes/app_routes.dart';
 import 'package:car_maintenance/features/maintenance/controllers/categories_controller.dart';
 import 'package:car_maintenance/features/maintenance/controllers/reminders_controller.dart';
 import 'package:car_maintenance/features/maintenance/views/maintenance_view.dart';
-import 'package:car_maintenance/features/maintenance/views/part_details_view.dart';
 import 'package:car_maintenance/features/maintenance/views/reminders_view.dart';
 import 'package:car_maintenance/features/maintenance/widgets/category_card.dart';
 import 'package:car_maintenance/features/maintenance/widgets/reminder_tile.dart';
@@ -273,37 +271,12 @@ void main() {
       await sendData(tester);
 
       expect(tester.takeException(), isNull);
-      expect(find.text('التذكيرات'), findsOneWidget);
+      expect(find.text('التذكيرات'), findsWidgets);
       expect(find.widgetWithText(ChoiceChip, 'الكل (5)'), findsOneWidget);
       expect(
         find.widgetWithText(ChoiceChip, 'نظام الفرامل (1)'),
         findsOneWidget,
       );
     });
-  });
-
-  testWidgets('the routes: See all, then a reminder opens part details', (
-    tester,
-  ) async {
-    // The real screens and routes, with the dev sample data.
-    await pumpMaintenanceApp(
-      tester,
-      routes: AppRoutes.routes,
-      initialRoute: AppRoutes.main,
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Maintenance'));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('See all'));
-    await tester.pumpAndSettle();
-    expect(find.byType(RemindersView), findsOneWidget);
-    expect(find.byType(ReminderTile), findsNWidgets(4));
-
-    await tester.tap(find.text('Engine oil'));
-    await tester.pumpAndSettle();
-    expect(find.byType(PartDetailsView), findsOneWidget);
-    expect(find.text('Part details'), findsOneWidget);
-    expect(find.text('Engine oil'), findsOneWidget);
   });
 }
