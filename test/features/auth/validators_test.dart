@@ -75,11 +75,24 @@ void main() {
       expect(validatePassword('blue river 9', email: 'eyad@b.com'), isNull);
     });
 
-    test('allows 8 to 64 characters, Arabic letters and spaces', () {
-      expect(kMaxPasswordLength, 64);
-      expect(validatePassword('x' * 63 + 'y'), isNull);
-      expect(validatePassword('x' * 64 + 'y'), errorPasswordLong);
-      expect(validatePassword('سيارة زرقاء ٢٠٢٦'), isNull);
+    test(
+      'allows 8 to 64 characters with English letters, symbols and spaces',
+      () {
+        expect(kMaxPasswordLength, 64);
+        expect(validatePassword('x' * 63 + 'y'), isNull);
+        expect(validatePassword('x' * 64 + 'y'), errorPasswordLong);
+        expect(
+          validatePassword(r'Blue tiger !@#$%^&*()_+-=[]{};:,.<>/?~'),
+          isNull,
+        );
+      },
+    );
+
+    test('refuses Arabic letters and digits and other non-English text', () {
+      expect(validatePassword('سيارة زرقاء'), errorPasswordCharacters);
+      expect(validatePassword('blue tiger ٢٠٢٦'), errorPasswordCharacters);
+      expect(validatePassword('bluetigeré'), errorPasswordCharacters);
+      expect(validatePassword('blue tiger 😀'), errorPasswordCharacters);
     });
   });
 

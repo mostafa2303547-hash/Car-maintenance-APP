@@ -333,8 +333,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.text(
-        'من 8 إلى 64 حرفًا: حروف (عربية أو إنجليزية) وأرقام ورموز مثل '
-        '!@#\$% ومسافات.',
+        'من 8 إلى 64 حرفًا: حروف إنجليزية وأرقام ورموز مثل !@#\$% ومسافات.',
       ),
       findsOneWidget,
     );
@@ -389,8 +388,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.text(
-        '8 to 64 characters: letters (English or Arabic), numbers, '
-        'symbols like !@#\$% and spaces.',
+        '8 to 64 characters: English letters, numbers, symbols like '
+        '!@#\$% and spaces.',
       ),
       findsOneWidget,
     );
@@ -429,6 +428,119 @@ void main() {
       findsOneWidget,
     );
     expect(auth.calls, isEmpty);
+  });
+
+  // Regression for "sign up let me through": every hard rule blocks the
+  // account, from the button and from the keyboard's Done key, even with
+  // fast repeated taps. The optional mix never blocks.
+  for (final (rule, email, password, confirm, message) in [
+    (
+      '7 characters',
+      'new@b.com',
+      'blue7ab',
+      'blue7ab',
+      'Use at least 8 characters.',
+    ),
+    (
+      '65 characters',
+      'new@b.com',
+      'a' * 64 + 'b',
+      'a' * 64 + 'b',
+      'Use at most 64 characters.',
+    ),
+    (
+      'Arabic letters',
+      'new@b.com',
+      'سيارة زرقاء',
+      'سيارة زرقاء',
+      'Use English letters, numbers, symbols and spaces only.',
+    ),
+    (
+      'a common password',
+      'new@b.com',
+      'qwerty123',
+      'qwerty123',
+      'This password is too common. Choose another one.',
+    ),
+    (
+      'one repeated character',
+      'new@b.com',
+      'zzzzzzzzz',
+      'zzzzzzzzz',
+      "Don't use one character repeated.",
+    ),
+    (
+      'a straight run',
+      'new@b.com',
+      'cdefghijk',
+      'cdefghijk',
+      "Don't use a simple sequence like abcdefgh or 12345678.",
+    ),
+    (
+      'the email name',
+      'eyadashraf@b.com',
+      'my eyadashraf pass',
+      'my eyadashraf pass',
+      "Don't put your email name in the password.",
+    ),
+    (
+      'a different confirmation',
+      'new@b.com',
+      'blue tiger river',
+      'blue tiger rivers',
+      "Passwords don't match.",
+    ),
+  ]) {
+    for (final viaKeyboard in [false, true]) {
+      testWidgets(
+        'sign up is blocked by $rule (${viaKeyboard ? 'Done key' : 'button'})',
+        (tester) async {
+          await pumpAuth(tester);
+          await tester.tap(find.text('Create account'));
+          await tester.pumpAndSettle();
+          final fields = find.byType(TextField);
+          await tester.enterText(fields.at(0), 'Eyad');
+          await tester.enterText(fields.at(1), email);
+          await tester.enterText(fields.at(2), password);
+          await tester.enterText(fields.at(3), confirm);
+          if (viaKeyboard) {
+            await tester.testTextInput.receiveAction(TextInputAction.done);
+            await tester.testTextInput.receiveAction(TextInputAction.done);
+          } else {
+            final button = find.widgetWithText(FilledButton, 'Create account');
+            await tester.ensureVisible(button);
+            await tester.pumpAndSettle();
+            await tester.tap(button);
+            await tester.tap(button);
+            await tester.tap(button);
+          }
+          await tester.pumpAndSettle();
+          expect(find.text(message), findsOneWidget);
+          expect(auth.calls, isEmpty);
+          expect(repositories.users.savedUsers, isEmpty);
+        },
+      );
+    }
+  }
+
+  testWidgets('a password with only some of the optional mix signs up', (
+    tester,
+  ) async {
+    await pumpAuth(tester);
+    await tester.tap(find.text('Create account'));
+    await tester.pumpAndSettle();
+    final fields = find.byType(TextField);
+    await tester.enterText(fields.at(0), 'Eyad');
+    await tester.enterText(fields.at(1), 'new@b.com');
+    // Lowercase only: the meter suggests more, but nothing is required.
+    await tester.enterText(fields.at(2), 'bluetigerriver');
+    await tester.enterText(fields.at(3), 'bluetigerriver');
+    await tapVisible(
+      tester,
+      find.widgetWithText(FilledButton, 'Create account'),
+    );
+    await finishThroughSplash(tester, 'new@b.com');
+    expect(auth.calls, contains('signUp'));
   });
 
   for (final language in ['en', 'ar']) {

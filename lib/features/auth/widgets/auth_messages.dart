@@ -14,6 +14,7 @@ extension AuthMessages on AppLocalizations {
       keys.errorPasswordShort => errorPasswordShort(keys.kMinPasswordLength),
       keys.errorPasswordsDontMatch => errorPasswordsDontMatch,
       keys.errorPasswordLong => errorPasswordLong(keys.kMaxPasswordLength),
+      keys.errorPasswordCharacters => errorPasswordCharacters,
       keys.errorPasswordCommon => errorPasswordCommon,
       keys.errorPasswordRepeated => errorPasswordRepeated,
       keys.errorPasswordSequence => errorPasswordSequence,

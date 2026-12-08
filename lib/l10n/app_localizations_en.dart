@@ -200,13 +200,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String passwordHelper(int min, int max) {
-    return '$min to $max characters: letters (English or Arabic), numbers, symbols like !@#\$% and spaces.';
+    return '$min to $max characters: English letters, numbers, symbols like !@#\$% and spaces.';
   }
 
   @override
   String errorPasswordLong(int count) {
     return 'Use at most $count characters.';
   }
+
+  @override
+  String get errorPasswordCharacters =>
+      'Use English letters, numbers, symbols and spaces only.';
 
   @override
   String get errorPasswordCommon =>

@@ -12,6 +12,7 @@ const errorPasswordCommon = 'errorPasswordCommon';
 const errorPasswordRepeated = 'errorPasswordRepeated';
 const errorPasswordSequence = 'errorPasswordSequence';
 const errorPasswordHasEmail = 'errorPasswordHasEmail';
+const errorPasswordCharacters = 'errorPasswordCharacters';
 
 /// The shortest password allowed on sign up: 8, the minimum NIST
 /// recommends (Firebase itself accepts 6). Also shown in the helper text.
@@ -31,15 +32,19 @@ String? validateEmail(String? email) {
   return null;
 }
 
-/// A new password (sign up). Allowed: any letters (English or Arabic),
-/// numbers, symbols and spaces, [kMinPasswordLength] to
-/// [kMaxPasswordLength] characters. A mix of character kinds is suggested
-/// by the strength meter, never required (NIST SP 800-63B, OWASP).
+/// A new password (sign up). Allowed: English letters, numbers, symbols
+/// and spaces (printable ASCII), [kMinPasswordLength] to
+/// [kMaxPasswordLength] characters. Arabic letters and digits are refused:
+/// the same password must be typed on any keyboard, and Firebase's reset
+/// page and other devices may not offer the Arabic layout. A mix of
+/// character kinds is suggested by the strength meter, never required
+/// (NIST SP 800-63B, OWASP).
 ///
-/// Refused: a password in [commonPasswords] (lowercase, compared ignoring
-/// case), one repeated character, a straight run of letters or digits
-/// ("abcdefgh", "87654321"), and one that contains the name part of
-/// [email] (before the @, when it has 3 or more characters).
+/// Refused, in this order: empty, too short, too long, other characters,
+/// a password in [commonPasswords] (lowercase, compared ignoring case), one
+/// repeated character, a straight run of letters or digits ("abcdefgh",
+/// "87654321"), and one that contains the name part of [email] (before
+/// the @, when it has 3 or more characters).
 String? validatePassword(
   String? password, {
   String email = '',
@@ -50,6 +55,7 @@ String? validatePassword(
   final length = value.runes.length;
   if (length < kMinPasswordLength) return errorPasswordShort;
   if (length > kMaxPasswordLength) return errorPasswordLong;
+  if (!isAllowedPasswordText(value)) return errorPasswordCharacters;
   final lower = value.toLowerCase();
   if (commonPasswords.contains(lower)) return errorPasswordCommon;
   if (isRepeatedCharacter(lower)) return errorPasswordRepeated;
@@ -58,6 +64,11 @@ String? validatePassword(
   if (name.length >= 3 && lower.contains(name)) return errorPasswordHasEmail;
   return null;
 }
+
+/// True when every character is printable ASCII: English letters, digits,
+/// symbols and the space.
+bool isAllowedPasswordText(String value) =>
+    value.codeUnits.every((c) => c >= 0x20 && c <= 0x7e);
 
 /// The part of [email] before the @, in lowercase and without spaces.
 String emailName(String email) {

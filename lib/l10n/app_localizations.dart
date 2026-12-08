@@ -461,7 +461,7 @@ abstract class AppLocalizations {
   /// Helper text under the Password field on Sign up: what a password may contain.
   ///
   /// In en, this message translates to:
-  /// **'{min} to {max} characters: letters (English or Arabic), numbers, symbols like !@#\$% and spaces.'**
+  /// **'{min} to {max} characters: English letters, numbers, symbols like !@#\$% and spaces.'**
   String passwordHelper(int min, int max);
 
   /// Form field error: the password is too long.
@@ -469,6 +469,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use at most {count} characters.'**
   String errorPasswordLong(int count);
+
+  /// Form field error on Sign up: the password has Arabic or other non-English characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Use English letters, numbers, symbols and spaces only.'**
+  String get errorPasswordCharacters;
 
   /// Form field error on Sign up: the password is on the list of common leaked passwords.
   ///
@@ -536,7 +542,7 @@ abstract class AppLocalizations {
   /// **'Uppercase A-Z'**
   String get passwordMixUppercase;
 
-  /// Suggested character kind in the strength meter. Arabic letters count too.
+  /// Suggested character kind in the strength meter.
   ///
   /// In en, this message translates to:
   /// **'Lowercase a-z'**

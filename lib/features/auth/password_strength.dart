@@ -2,6 +2,8 @@
 /// the user: validators.dart decides what is refused.
 library;
 
+import 'dart:math' as math;
+
 import 'validators.dart';
 
 enum PasswordStrength { weak, fair, good, strong }
@@ -15,6 +17,7 @@ class PasswordStrengthResult {
     required this.strength,
     required this.kinds,
     required this.length,
+    required this.bits,
   });
 
   final PasswordStrength strength;
@@ -24,6 +27,9 @@ class PasswordStrengthResult {
 
   /// Its length in characters.
   final int length;
+
+  /// The estimated guessing difficulty in bits (0 when refused).
+  final double bits;
 
   /// The kinds it does not have yet, in a fixed order.
   List<PasswordCharKind> get missingKinds => [
@@ -35,28 +41,31 @@ class PasswordStrengthResult {
   bool get suggestLonger => length < kStrongPasswordLength;
 }
 
-/// From this length a password can be strong.
+/// The length the tip suggests.
 const kStrongPasswordLength = 12;
 
-/// Arabic letters and other non-Latin letters count as lowercase letters;
-/// Arabic-Indic digits count as numbers; anything else that is not a
-/// letter or digit, spaces included, is a symbol.
+/// How many different characters each kind adds to the guessing space.
+const _poolSize = {
+  PasswordCharKind.lowercase: 26,
+  PasswordCharKind.uppercase: 26,
+  PasswordCharKind.number: 10,
+  PasswordCharKind.symbol: 33,
+};
+
+/// Bits at which the meter moves up: below [kGoodBits] is fair, below
+/// [kStrongBits] is good, from it on strong.
+const kGoodBits = 60.0;
+const kStrongBits = 80.0;
+
 Set<PasswordCharKind> passwordKinds(String password) {
   final kinds = <PasswordCharKind>{};
-  for (final rune in password.runes) {
-    final char = String.fromCharCode(rune);
-    if (rune >= 0x41 && rune <= 0x5a) {
+  for (final c in password.codeUnits) {
+    if (c >= 0x41 && c <= 0x5a) {
       kinds.add(PasswordCharKind.uppercase);
-    } else if (rune >= 0x61 && rune <= 0x7a) {
+    } else if (c >= 0x61 && c <= 0x7a) {
       kinds.add(PasswordCharKind.lowercase);
-    } else if ((rune >= 0x30 && rune <= 0x39) ||
-        (rune >= 0x660 && rune <= 0x669) ||
-        (rune >= 0x6f0 && rune <= 0x6f9)) {
+    } else if (c >= 0x30 && c <= 0x39) {
       kinds.add(PasswordCharKind.number);
-    } else if (char.toLowerCase() != char.toUpperCase() ||
-        (rune >= 0x600 && rune <= 0x6ff) ||
-        (rune >= 0x750 && rune <= 0x77f)) {
-      kinds.add(PasswordCharKind.lowercase);
     } else {
       kinds.add(PasswordCharKind.symbol);
     }
@@ -64,10 +73,11 @@ Set<PasswordCharKind> passwordKinds(String password) {
   return kinds;
 }
 
-/// Scores [password]. A password the validator refuses is always weak.
-/// Otherwise it starts at fair and gains a level for 12+ characters, for
-/// 16+ characters, and for mixing 3 or more kinds; below 12 characters it
-/// stops at good.
+/// Scores [password] the usual way for a client meter: length times the
+/// bits per character of the kinds it uses (log2 of 26, 26, 10 and 33).
+/// So every extra character, and every new kind (an uppercase letter, a
+/// number, a symbol), raises the bar. A password the validator refuses is
+/// always weak; an accepted one is at least fair.
 PasswordStrengthResult scorePassword(
   String password, {
   String email = '',
@@ -82,18 +92,19 @@ PasswordStrengthResult scorePassword(
         commonPasswords: commonPasswords,
       ) !=
       null;
-  var level = 0;
-  if (!refused) {
-    level = 1;
-    if (length >= kStrongPasswordLength) level++;
-    if (length >= 16) level++;
-    if (kinds.length >= 3) level++;
-    final cap = length >= kStrongPasswordLength ? 3 : 2;
-    if (level > cap) level = cap;
-  }
+  final pool = kinds.fold(0, (sum, kind) => sum + _poolSize[kind]!);
+  final bits = refused || pool == 0 ? 0.0 : length * math.log(pool) / math.ln2;
+  final strength = refused
+      ? PasswordStrength.weak
+      : bits >= kStrongBits
+      ? PasswordStrength.strong
+      : bits >= kGoodBits
+      ? PasswordStrength.good
+      : PasswordStrength.fair;
   return PasswordStrengthResult(
-    strength: PasswordStrength.values[level],
+    strength: strength,
     kinds: kinds,
     length: length,
+    bits: bits,
   );
 }

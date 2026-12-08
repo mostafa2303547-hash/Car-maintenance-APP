@@ -199,13 +199,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String passwordHelper(int min, int max) {
-    return 'من $min إلى $max حرفًا: حروف (عربية أو إنجليزية) وأرقام ورموز مثل !@#\$% ومسافات.';
+    return 'من $min إلى $max حرفًا: حروف إنجليزية وأرقام ورموز مثل !@#\$% ومسافات.';
   }
 
   @override
   String errorPasswordLong(int count) {
     return 'استخدم $count حرفًا على الأكثر.';
   }
+
+  @override
+  String get errorPasswordCharacters =>
+      'استخدم حروفًا إنجليزية وأرقامًا ورموزًا ومسافات فقط.';
 
   @override
   String get errorPasswordCommon =>
