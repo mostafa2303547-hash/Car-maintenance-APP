@@ -179,6 +179,7 @@ class _SplashBodyState extends State<_SplashBody>
   void _goTo(SplashRoute route) {
     final name = switch (route) {
       SplashRoute.login => AppRoutes.login,
+      SplashRoute.verifyEmail => AppRoutes.verifyEmail,
       SplashRoute.addFirstCar => AppRoutes.carForm,
       SplashRoute.home => AppRoutes.main,
     };

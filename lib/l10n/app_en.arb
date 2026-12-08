@@ -1,5 +1,49 @@
 {
   "@@locale": "en",
+  "verifyEmailTitle": "Verify your email",
+  "@verifyEmailTitle": {
+    "description": "Title of the screen shown until the account's email is verified."
+  },
+  "verifyEmailMessage": "We sent a link to {email}. Open it, then come back and tap I've verified.",
+  "@verifyEmailMessage": {
+    "description": "Verify email screen: where the link was sent.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "name@example.com"
+      }
+    }
+  },
+  "verifyEmailSpamHint": "Can't find it? Check your spam folder.",
+  "@verifyEmailSpamHint": {
+    "description": "Verify email screen hint."
+  },
+  "verifyEmailDone": "I've verified",
+  "@verifyEmailDone": {
+    "description": "Verify email screen button: checks the email is verified."
+  },
+  "verifyEmailNotYet": "Your email isn't verified yet. Open the link in the email first.",
+  "@verifyEmailNotYet": {
+    "description": "Verify email screen: the check found the email still unverified."
+  },
+  "verifyEmailSent": "Email sent again.",
+  "@verifyEmailSent": {
+    "description": "Verify email screen: the verification email was resent."
+  },
+  "resendEmail": "Resend email",
+  "@resendEmail": {
+    "description": "Verify email screen: sends the verification email again."
+  },
+  "resendEmailIn": "Resend email in {time}",
+  "@resendEmailIn": {
+    "description": "Verify email screen: resend is waiting. time is like 0:42.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "0:42"
+      }
+    }
+  },
   "appTitle": "MyCar",
   "@appTitle": {
     "description": "The app's name. A brand name: the same in both languages."
@@ -150,22 +194,6 @@
     "description": "Appearance option: follow the phone's setting."
   },
 
-  "galleryTitle": "Widget gallery",
-  "@galleryTitle": {
-    "description": "Debug builds only: screen showing every shared widget."
-  },
-  "galleryStatusChips": "Status chips",
-  "@galleryStatusChips": {
-    "description": "Debug builds only: gallery section."
-  },
-  "galleryCategoryIcons": "Category icons",
-  "@galleryCategoryIcons": {
-    "description": "Debug builds only: gallery section."
-  },
-  "galleryEmptyState": "Empty state",
-  "@galleryEmptyState": {
-    "description": "Debug builds only: gallery section."
-  },
 
   "errorFieldRequired": "This field is required.",
   "@errorFieldRequired": {
@@ -758,6 +786,98 @@
   "@homeLoadFailed": {
     "description": "Home: a stream failed."
   },
+  "deleteAccountTitle": "Delete account",
+  "@deleteAccountTitle": {
+    "description": "More row and screen title."
+  },
+  "deleteAccountWarning": "This deletes your account for good. It can't be undone.",
+  "@deleteAccountWarning": {
+    "description": "Delete account screen."
+  },
+  "deleteAccountWhat": "Your profile, all your cars with their parts, readings and repairs, your custom categories and your shops are deleted, then your login is removed.",
+  "@deleteAccountWhat": {
+    "description": "Delete account screen: what is deleted."
+  },
+  "deleteAccountPhraseLabel": "Type the phrase to confirm",
+  "@deleteAccountPhraseLabel": {
+    "description": "Delete account: field label."
+  },
+  "deleteAccountPhraseHelper": "Type: {phrase}",
+  "@deleteAccountPhraseHelper": {
+    "description": "Delete account: the phrase to type.",
+    "placeholders": {
+      "phrase": {
+        "type": "String",
+        "example": "delete my account"
+      }
+    }
+  },
+  "errorDeletePhrase": "Type the phrase exactly as shown.",
+  "@errorDeletePhrase": {
+    "description": "Delete account: the phrase does not match."
+  },
+  "deleteAccountButton": "Delete my account",
+  "@deleteAccountButton": {
+    "description": "Delete account: the red button."
+  },
+  "deleteAccountWrongPassword": "Wrong password. Nothing was deleted.",
+  "@deleteAccountWrongPassword": {
+    "description": "Delete account error."
+  },
+  "deleteAccountOffline": "Couldn't delete your data. Check your internet and try again.",
+  "@deleteAccountOffline": {
+    "description": "Delete account error: no connection."
+  },
+  "deleteAccountLoginFailed": "Your data was deleted, but the login couldn't be removed. Try again.",
+  "@deleteAccountLoginFailed": {
+    "description": "Delete account error."
+  },
+  "deleteAccountDone": "Your account was deleted.",
+  "@deleteAccountDone": {
+    "description": "Toast after deleting the account."
+  },
+  "changePasswordTitle": "Change password",
+  "@changePasswordTitle": {
+    "description": "More row and dialog title."
+  },
+  "changePasswordMessage": "We'll send a link to {email}. Open it to set a new password.",
+  "@changePasswordMessage": {
+    "description": "Change password dialog.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "name@example.com"
+      }
+    }
+  },
+  "changePasswordSend": "Send link",
+  "@changePasswordSend": {
+    "description": "Change password dialog button."
+  },
+  "changePasswordSent": "Link sent to {email}. Check your email.",
+  "@changePasswordSent": {
+    "description": "Toast after sending the change password link.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "name@example.com"
+      }
+    }
+  },
+  "changePasswordFailed": "Couldn't send the link. Check your internet and try again.",
+  "@changePasswordFailed": {
+    "description": "Toast when the change password link failed."
+  },
+  "errorTooLong": "Use at most {count} characters.",
+  "@errorTooLong": {
+    "description": "Form field error: the text is too long.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "40"
+      }
+    }
+  },
 
   "cameraPermissionDenied": "Camera permission was denied. Allow camera access in Settings to take a photo.",
   "takePhoto": "Take photo",
@@ -776,7 +896,6 @@
   "maintenanceReminderTitle": "Car maintenance reminder",
   "maintenanceDueText": "maintenance is due",
   "maintenanceApproachingText": "maintenance is approaching",
-
   "scanIntro": "Take a clear photo of the odometer. The photo stays on your phone; only the number is saved.",
   "@scanIntro": {
     "description": "Scan: the line under the title."
@@ -805,14 +924,18 @@
   "@readingCurrentHelper": {
     "description": "Confirm screen: helper under the reading field.",
     "placeholders": {
-      "km": { "type": "String" }
+      "km": {
+        "type": "String"
+      }
     }
   },
   "readingLowerThan": "Can't be lower than the current reading ({km} km).",
   "@readingLowerThan": {
     "description": "Confirm screen: the reading is lower than the car's odometer.",
     "placeholders": {
-      "km": { "type": "String" }
+      "km": {
+        "type": "String"
+      }
     }
   }
 }

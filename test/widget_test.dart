@@ -9,7 +9,9 @@ import 'package:car_maintenance/core/services/notification_permission.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/core/widgets/category_icon.dart';
 import 'package:car_maintenance/features/home/controllers/reminder_source.dart';
-import 'package:car_maintenance/features/settings/views/widget_gallery_view.dart';
+import 'package:car_maintenance/core/models/built_in_categories.dart';
+import 'package:car_maintenance/core/models/part_status.dart';
+import 'package:car_maintenance/core/widgets/status_chip.dart';
 import 'package:car_maintenance/l10n/app_localizations.dart';
 import 'package:car_maintenance/main.dart';
 import 'package:flutter/material.dart';
@@ -127,29 +129,6 @@ void main() {
     expect(find.text('No shops yet'), findsOneWidget);
   });
 
-  testWidgets('the gallery switches the theme and the language', (
-    tester,
-  ) async {
-    await pumpApp(tester);
-    await tester.tap(find.text('More'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Widget gallery'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Widget gallery'));
-    await tester.pumpAndSettle();
-
-    BuildContext gallery() => tester.element(find.byType(WidgetGalleryView));
-
-    await tester.tap(find.text('Light'));
-    await tester.pumpAndSettle();
-    expect(Theme.of(gallery()).brightness, Brightness.light);
-
-    await tester.tap(find.text('العربية'));
-    await tester.pumpAndSettle();
-    expect(find.text('معرض العناصر'), findsOneWidget);
-    expect(Directionality.of(gallery()), TextDirection.rtl);
-  });
-
   testWidgets('the bottom bar mirrors right to left', (tester) async {
     await pumpRtl(tester, const MainShell());
     final home = find.descendant(
@@ -162,7 +141,20 @@ void main() {
   });
 
   testWidgets('shared widgets mirror right to left', (tester) async {
-    await pumpRtl(tester, const WidgetGalleryView());
+    await pumpRtl(
+      tester,
+      const Scaffold(
+        body: Column(
+          children: [
+            StatusChip(status: PartStatus.notYetDue),
+            ListTile(
+              leading: CategoryIcon(BuiltInCategories.oilFilter),
+              title: Text('Oil & Filter'),
+            ),
+          ],
+        ),
+      ),
+    );
 
     // The chip's icon is at its start, which is now the right.
     expect(

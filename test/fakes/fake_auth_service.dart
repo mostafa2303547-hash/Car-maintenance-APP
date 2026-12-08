@@ -20,6 +20,17 @@ class FakeAuthService implements AuthService {
   final List<String> calls = [];
   final List<String> resetEmails = [];
 
+  /// Runs before a call is recorded's work; may throw to fail that call.
+  void Function(String name)? onCall;
+
+  /// Emails whose verification link has not been opened yet. Accounts made
+  /// with [signUp] start here; the ones given to the constructor are
+  /// verified.
+  final Set<String> unverified = {};
+
+  /// Every verification email sent, by address.
+  final List<String> verificationEmails = [];
+
   final _authState = StreamController<String?>.broadcast();
   String? _currentEmail;
 
@@ -41,6 +52,26 @@ class FakeAuthService implements AuthService {
   String? get currentEmail => _currentEmail;
 
   @override
+  bool get isEmailVerified => !unverified.contains(_currentEmail);
+
+  /// Opens the link, as the user would in their inbox.
+  void verify(String email) => unverified.remove(email);
+
+  @override
+  Future<void> sendEmailVerification() async {
+    calls.add('sendEmailVerification');
+    _throwIfError();
+    if (_currentEmail != null) verificationEmails.add(_currentEmail!);
+  }
+
+  @override
+  Future<bool> reloadEmailVerified() async {
+    calls.add('reloadEmailVerified');
+    _throwIfError();
+    return isEmailVerified;
+  }
+
+  @override
   Future<String> signUp({
     required String email,
     required String password,
@@ -52,6 +83,8 @@ class FakeAuthService implements AuthService {
       throw const AuthFailure(AuthFailureCode.emailAlreadyInUse);
     }
     users[email] = password;
+    unverified.add(email);
+    verificationEmails.add(email);
     _signInAs(email);
     return uidFor(email);
   }
@@ -95,6 +128,7 @@ class FakeAuthService implements AuthService {
   @override
   Future<void> deleteLogin() async {
     calls.add('deleteLogin');
+    onCall?.call('deleteLogin');
     _throwIfError();
     users.remove(_currentEmail);
     _currentEmail = null;

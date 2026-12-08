@@ -32,4 +32,40 @@ class UserRepository {
       }, SetOptions(merge: true)),
     );
   }
+
+  /// Deletes everything the user has in Firestore: every car with its
+  /// parts, readings, repairs and custom categories, every shop, and
+  /// users/{uid} itself. Unlike other writes it waits for the server, so it
+  /// fails without internet (the login must only be deleted after the data,
+  /// while the security rules still let the user in).
+  Future<void> deleteAccountData() async {
+    final refs = <DocumentReference>[];
+    final cars = await _store.cars.get(const GetOptions(source: Source.server));
+    for (final car in cars.docs) {
+      for (final collection in [
+        _store.parts(car.id),
+        _store.readings(car.id),
+        _store.repairs(car.id),
+        _store.categories(car.id),
+      ]) {
+        final snapshot = await collection.get(
+          const GetOptions(source: Source.server),
+        );
+        refs.addAll(snapshot.docs.map((doc) => doc.reference));
+      }
+      refs.add(car.reference);
+    }
+    final shops = await _store.shops.get(
+      const GetOptions(source: Source.server),
+    );
+    refs.addAll(shops.docs.map((doc) => doc.reference));
+    refs.add(_store.userDoc);
+    for (var i = 0; i < refs.length; i += 500) {
+      final batch = _store.batch();
+      for (final ref in refs.skip(i).take(500)) {
+        batch.delete(ref);
+      }
+      await batch.commit();
+    }
+  }
 }

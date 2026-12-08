@@ -98,6 +98,54 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
+  /// Title of the screen shown until the account's email is verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your email'**
+  String get verifyEmailTitle;
+
+  /// Verify email screen: where the link was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a link to {email}. Open it, then come back and tap I\'ve verified.'**
+  String verifyEmailMessage(String email);
+
+  /// Verify email screen hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t find it? Check your spam folder.'**
+  String get verifyEmailSpamHint;
+
+  /// Verify email screen button: checks the email is verified.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve verified'**
+  String get verifyEmailDone;
+
+  /// Verify email screen: the check found the email still unverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email isn\'t verified yet. Open the link in the email first.'**
+  String get verifyEmailNotYet;
+
+  /// Verify email screen: the verification email was resent.
+  ///
+  /// In en, this message translates to:
+  /// **'Email sent again.'**
+  String get verifyEmailSent;
+
+  /// Verify email screen: sends the verification email again.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend email'**
+  String get resendEmail;
+
+  /// Verify email screen: resend is waiting. time is like 0:42.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend email in {time}'**
+  String resendEmailIn(String time);
+
   /// The app's name. A brand name: the same in both languages.
   ///
   /// In en, this message translates to:
@@ -313,30 +361,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'System'**
   String get themeSystem;
-
-  /// Debug builds only: screen showing every shared widget.
-  ///
-  /// In en, this message translates to:
-  /// **'Widget gallery'**
-  String get galleryTitle;
-
-  /// Debug builds only: gallery section.
-  ///
-  /// In en, this message translates to:
-  /// **'Status chips'**
-  String get galleryStatusChips;
-
-  /// Debug builds only: gallery section.
-  ///
-  /// In en, this message translates to:
-  /// **'Category icons'**
-  String get galleryCategoryIcons;
-
-  /// Debug builds only: gallery section.
-  ///
-  /// In en, this message translates to:
-  /// **'Empty state'**
-  String get galleryEmptyState;
 
   /// Form field error.
   ///
@@ -1057,6 +1081,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load everything. Check your connection.'**
   String get homeLoadFailed;
+
+  /// More row and screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountTitle;
+
+  /// Delete account screen.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes your account for good. It can\'t be undone.'**
+  String get deleteAccountWarning;
+
+  /// Delete account screen: what is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, all your cars with their parts, readings and repairs, your custom categories and your shops are deleted, then your login is removed.'**
+  String get deleteAccountWhat;
+
+  /// Delete account: field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the phrase to confirm'**
+  String get deleteAccountPhraseLabel;
+
+  /// Delete account: the phrase to type.
+  ///
+  /// In en, this message translates to:
+  /// **'Type: {phrase}'**
+  String deleteAccountPhraseHelper(String phrase);
+
+  /// Delete account: the phrase does not match.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the phrase exactly as shown.'**
+  String get errorDeletePhrase;
+
+  /// Delete account: the red button.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccountButton;
+
+  /// Delete account error.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong password. Nothing was deleted.'**
+  String get deleteAccountWrongPassword;
+
+  /// Delete account error: no connection.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete your data. Check your internet and try again.'**
+  String get deleteAccountOffline;
+
+  /// Delete account error.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data was deleted, but the login couldn\'t be removed. Try again.'**
+  String get deleteAccountLoginFailed;
+
+  /// Toast after deleting the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted.'**
+  String get deleteAccountDone;
+
+  /// More row and dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get changePasswordTitle;
+
+  /// Change password dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll send a link to {email}. Open it to set a new password.'**
+  String changePasswordMessage(String email);
+
+  /// Change password dialog button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send link'**
+  String get changePasswordSend;
+
+  /// Toast after sending the change password link.
+  ///
+  /// In en, this message translates to:
+  /// **'Link sent to {email}. Check your email.'**
+  String changePasswordSent(String email);
+
+  /// Toast when the change password link failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send the link. Check your internet and try again.'**
+  String get changePasswordFailed;
+
+  /// Form field error: the text is too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at most {count} characters.'**
+  String errorTooLong(int count);
 
   /// No description provided for @cameraPermissionDenied.
   ///
