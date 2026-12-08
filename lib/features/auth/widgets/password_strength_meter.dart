@@ -6,12 +6,19 @@ import '../../../l10n/app_localizations.dart';
 import '../password_strength.dart';
 
 /// The bar under the Password field on sign up: four segments, the level
-/// word, the suggested mix of characters (ticked when present, never
-/// required) and a tip to make it longer. It only guides the user.
+/// word, the checklist of required kinds of character (ticked when
+/// present) and a tip to make it longer.
 class PasswordStrengthMeter extends StatelessWidget {
-  const PasswordStrengthMeter({super.key, required this.result});
+  const PasswordStrengthMeter({
+    super.key,
+    required this.result,
+    this.flagMissing = false,
+  });
 
   final PasswordStrengthResult result;
+
+  /// Shows the kinds still missing in the error colour.
+  final bool flagMissing;
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +83,11 @@ class PasswordStrengthMeter extends StatelessWidget {
             runSpacing: AppSpace.s1,
             children: [
               for (final MapEntry(key: kind, value: label) in kinds.entries)
-                _MixItem(label: label, done: result.kinds.contains(kind)),
+                _MixItem(
+                  label: label,
+                  done: result.kinds.contains(kind),
+                  flag: flagMissing,
+                ),
             ],
           ),
           if (result.suggestLonger) ...[
@@ -93,14 +104,20 @@ class PasswordStrengthMeter extends StatelessWidget {
 }
 
 class _MixItem extends StatelessWidget {
-  const _MixItem({required this.label, required this.done});
+  const _MixItem({required this.label, required this.done, required this.flag});
 
   final String label;
   final bool done;
+  final bool flag;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final color = done
+        ? colors.ok
+        : flag
+        ? colors.danger
+        : colors.inkMuted;
     return Semantics(
       checked: done,
       child: Row(
@@ -111,13 +128,13 @@ class _MixItem extends StatelessWidget {
                 ? Icons.check_circle_rounded
                 : Icons.radio_button_unchecked_rounded,
             size: AppSize.iconSmall,
-            color: done ? colors.ok : colors.inkMuted,
+            color: color,
           ),
           const SizedBox(width: AppSpace.s1),
           Text(
             label,
             style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: done ? colors.ink : colors.inkMuted),
+                ?.copyWith(color: done ? colors.ink : color),
           ),
         ],
       ),

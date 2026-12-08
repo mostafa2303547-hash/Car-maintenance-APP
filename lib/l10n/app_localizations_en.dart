@@ -217,7 +217,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String passwordHelper(int min, int max) {
-    return '$min to $max characters: English letters, numbers, symbols like !@#\$% and spaces.';
+    return '$min to $max English characters, with an uppercase letter, a lowercase letter, a number and a symbol like !@#\$%.';
   }
 
   @override
@@ -228,6 +228,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorPasswordCharacters =>
       'Use English letters, numbers, symbols and spaces only.';
+
+  @override
+  String get errorPasswordMix =>
+      'Use at least one uppercase letter, lowercase letter, number and symbol.';
 
   @override
   String get errorPasswordCommon =>
@@ -260,7 +264,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordStrengthStrong => 'Strong';
 
   @override
-  String get passwordMixTip => 'A mix makes it stronger (optional):';
+  String get passwordMixTip => 'Must include:';
 
   @override
   String get passwordMixUppercase => 'Uppercase A-Z';

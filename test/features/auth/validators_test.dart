@@ -25,7 +25,8 @@ void main() {
     test('needs at least 8 characters', () {
       expect(kMinPasswordLength, 8);
       expect(validatePassword('1234567'), errorPasswordShort);
-      expect(validatePassword('1234567x'), isNull);
+      expect(validatePassword('Abc!567'), errorPasswordShort);
+      expect(validatePassword('Abc!5678'), isNull);
     });
 
     test('is required', () {
@@ -46,14 +47,15 @@ void main() {
         validatePassword('QWERTY123', commonPasswords: common),
         errorPasswordCommon,
       );
-      expect(validatePassword('Password12', commonPasswords: common), isNull);
+      expect(validatePassword('Password12!', commonPasswords: common), isNull);
     });
 
     test('refuses one character repeated', () {
       expect(validatePassword('aaaaaaaa'), errorPasswordRepeated);
       expect(validatePassword('AAAAaaaa'), errorPasswordRepeated);
       expect(validatePassword('11111111'), errorPasswordRepeated);
-      expect(validatePassword('aaaaaaab'), isNull);
+      expect(validatePassword('aaaaaaab'), errorPasswordMix);
+      expect(validatePassword('aaaaaaB1!'), isNull);
     });
 
     test('refuses straight runs up and down', () {
@@ -61,8 +63,8 @@ void main() {
       expect(validatePassword('HGFEDCBA'), errorPasswordSequence);
       expect(validatePassword('12345678'), errorPasswordSequence);
       expect(validatePassword('87654321'), errorPasswordSequence);
-      expect(validatePassword('abcdefgi'), isNull);
-      expect(validatePassword('1234abcd'), isNull);
+      expect(validatePassword('Abcdefgi!1'), isNull);
+      expect(validatePassword('1234Abc!'), isNull);
     });
 
     test('refuses the email name inside the password', () {
@@ -71,18 +73,18 @@ void main() {
         errorPasswordHasEmail,
       );
       // Too short an email name to matter.
-      expect(validatePassword('my ab password', email: 'ab@b.com'), isNull);
-      expect(validatePassword('blue river 9', email: 'eyad@b.com'), isNull);
+      expect(validatePassword('My ab passw0rd', email: 'ab@b.com'), isNull);
+      expect(validatePassword('Blue river 9!', email: 'eyad@b.com'), isNull);
     });
 
     test(
       'allows 8 to 64 characters with English letters, symbols and spaces',
       () {
         expect(kMaxPasswordLength, 64);
-        expect(validatePassword('x' * 63 + 'y'), isNull);
-        expect(validatePassword('x' * 64 + 'y'), errorPasswordLong);
+        expect(validatePassword('x' * 60 + 'Yz1!'), isNull);
+        expect(validatePassword('x' * 61 + 'Yz1!'), errorPasswordLong);
         expect(
-          validatePassword(r'Blue tiger !@#$%^&*()_+-=[]{};:,.<>/?~'),
+          validatePassword(r'Blue tiger 7 !@#$%^&*()_+-=[]{};:,.<>/?~'),
           isNull,
         );
       },
@@ -93,6 +95,40 @@ void main() {
       expect(validatePassword('blue tiger ٢٠٢٦'), errorPasswordCharacters);
       expect(validatePassword('bluetigeré'), errorPasswordCharacters);
       expect(validatePassword('blue tiger 😀'), errorPasswordCharacters);
+    });
+  });
+
+  group('validatePassword needs all four kinds of character', () {
+    test('each missing kind is refused', () {
+      // Missing uppercase, lowercase, number, symbol in turn.
+      expect(validatePassword('blue tiger 7!'), errorPasswordMix);
+      expect(validatePassword('BLUE TIGER 7!'), errorPasswordMix);
+      expect(validatePassword('BlueTiger!!'), errorPasswordMix);
+      expect(validatePassword('BlueTiger77'), errorPasswordMix);
+      // Only one kind, or two.
+      expect(validatePassword('bluetigerriver'), errorPasswordMix);
+      expect(validatePassword('BlueTigerRiver'), errorPasswordMix);
+    });
+
+    test('all four present passes', () {
+      expect(validatePassword('BlueTiger7!'), isNull);
+      expect(validatePassword('b1G#rivers'), isNull);
+    });
+
+    test('a space counts as the symbol', () {
+      expect(validatePassword('Blue tiger 7'), isNull);
+    });
+
+    test('the more specific error shows first', () {
+      expect(validatePassword('abcdefgh'), errorPasswordSequence);
+      expect(validatePassword('short'), errorPasswordShort);
+      expect(validatePassword('سيارة زرقاء'), errorPasswordCharacters);
+    });
+
+    test('passwordKinds sorts each character', () {
+      expect(passwordKinds('aB3!'), PasswordCharKind.values.toSet());
+      expect(passwordKinds('abc'), {PasswordCharKind.lowercase});
+      expect(passwordKinds(' '), {PasswordCharKind.symbol});
     });
   });
 
