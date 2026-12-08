@@ -523,6 +523,33 @@ void main() {
     }
   }
 
+  for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+    testWidgets(
+      'Login does not scroll or bounce when it fits (${platform.name})',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        await pumpAuth(tester, platform: platform);
+        tester.view.physicalSize = const Size(390, 844);
+        await tester.pumpAndSettle();
+        final scrollable = tester.state<ScrollableState>(
+          find.byType(Scrollable).first,
+        );
+        expect(scrollable.position.maxScrollExtent, 0);
+        final field = find.byType(TextField).first;
+        final before = tester.getTopLeft(field);
+        final gesture = await tester.startGesture(tester.getCenter(field));
+        await gesture.moveBy(const Offset(0, -200));
+        await tester.pump();
+        expect(tester.getTopLeft(field), before);
+        await gesture.moveBy(const Offset(0, 400));
+        await tester.pump();
+        expect(tester.getTopLeft(field), before);
+        await gesture.up();
+        await tester.pumpAndSettle();
+      },
+    );
+  }
+
   testWidgets('a password with only some of the optional mix signs up', (
     tester,
   ) async {
