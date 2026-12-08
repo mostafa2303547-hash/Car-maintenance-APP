@@ -250,21 +250,43 @@ class _AppPageState extends State<AppPage> {
         bottom: false,
         child: CustomScrollView(
           slivers: [
-            SliverAppBar.large(
-              pinned: true,
-              automaticallyImplyLeading: false,
-              backgroundColor: c.bg,
-              surfaceTintColor: c.bg.withValues(alpha: 0),
-              scrolledUnderElevation: 0,
-              leading: leading == null ? null : button(leading),
-              actions: [
-                for (final action in widget.actions) button(action),
-                const SizedBox(width: AppSpace.s1),
-              ],
-              title: Text(
-                widget.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+            // The expanded title is the design system's Android screen
+            // title, 28/36 bold (SliverAppBar.large reads headlineMedium),
+            // right under the actions row as in the canvas.
+            Theme(
+              data: Theme.of(context).copyWith(
+                // Without the theme's single titleTextStyle, the large bar
+                // uses headlineMedium expanded and titleLarge collapsed.
+                appBarTheme: AppBarTheme(
+                  backgroundColor: c.bg,
+                  foregroundColor: c.ink,
+                  elevation: 0,
+                  scrolledUnderElevation: 0,
+                  centerTitle: false,
+                ),
+                textTheme: Theme.of(context).textTheme.copyWith(
+                  headlineMedium: AppText.m3HeadlineLarge.copyWith(
+                    color: c.ink,
+                  ),
+                ),
+              ),
+              child: SliverAppBar.large(
+                expandedHeight: 120,
+                pinned: true,
+                automaticallyImplyLeading: false,
+                backgroundColor: c.bg,
+                surfaceTintColor: c.bg.withValues(alpha: 0),
+                scrolledUnderElevation: 0,
+                leading: leading == null ? null : button(leading),
+                actions: [
+                  for (final action in widget.actions) button(action),
+                  const SizedBox(width: AppSpace.s1),
+                ],
+                title: Text(
+                  widget.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ),
             if (widget.subtitle != null)

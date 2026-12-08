@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../../core/controllers/language_controller.dart';
 import '../../../core/controllers/selected_car_controller.dart';
 import '../../../core/controllers/signed_in_uid.dart';
@@ -113,6 +114,9 @@ class _HomeBody extends StatelessWidget {
       floatingActionButton: ios
           ? null
           : FloatingActionButton.extended(
+              // Tonal, as on the design canvas's Android Home.
+              backgroundColor: context.colors.brandSoft,
+              foregroundColor: context.colors.brandText,
               onPressed: () => _scan(context),
               icon: const Icon(Icons.photo_camera_rounded),
               label: Text(l10n.scanOdometer),
