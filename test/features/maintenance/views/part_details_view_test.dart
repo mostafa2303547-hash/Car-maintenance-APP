@@ -66,7 +66,8 @@ void main() {
   testWidgets('shows every value of the part', (tester) async {
     await pumpDetails(tester, parts: [oil]);
 
-    expect(find.text('Part details'), findsOneWidget);
+    // The large Android top bar draws the title twice (expanded, collapsed).
+    expect(find.text('Part details'), findsWidgets);
     expect(find.text('Part p1'), findsOneWidget);
     expect(find.text('Due in about 53 days (3,000 km left)'), findsOneWidget);
     expect(find.text('Details'), findsOneWidget);
@@ -79,7 +80,7 @@ void main() {
     expect(valueOf('Reminder at', '54,500 km'), findsOneWidget);
     expect(valueOf('Reminder date', 'Jul 15, 2026'), findsOneWidget);
     expect(valueOf('Due date', 'Jul 24, 2026'), findsOneWidget);
-    expect(find.widgetWithText(OutlinedButton, 'Edit'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Edit'), findsOneWidget);
   });
 
   testWidgets('a time-only part shows months and no km values', (tester) async {
@@ -144,7 +145,7 @@ void main() {
       );
 
       expect(tester.takeException(), isNull);
-      expect(find.text('تفاصيل القطعة'), findsOneWidget);
+      expect(find.text('تفاصيل القطعة'), findsWidgets);
       expect(valueOf('الفاصل بالمسافة', '5,000 كم'), findsOneWidget);
       // 12 takes the "many" form.
       expect(valueOf('الفاصل الزمني', '12 شهرًا'), findsOneWidget);
@@ -185,7 +186,7 @@ void main() {
       expect(
         tester.getTopLeft(markButton).dy,
         lessThan(
-          tester.getTopLeft(find.widgetWithText(OutlinedButton, 'Edit')).dy,
+          tester.getTopLeft(find.widgetWithText(FilledButton, 'Edit')).dy,
         ),
       );
 

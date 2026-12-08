@@ -147,7 +147,7 @@ void main() {
     ) async {
       await pumpTab(tester, language: language);
 
-      await tester.tap(find.widgetWithText(OutlinedButton, t.add));
+      await tester.tap(find.widgetWithText(FilledButton, t.add));
       await tester.pumpAndSettle();
       expect(find.text(t.title), findsOneWidget);
 
@@ -184,7 +184,7 @@ void main() {
 
   testWidgets('a name the car already has is refused', (tester) async {
     await pumpTab(tester);
-    await tester.tap(find.widgetWithText(OutlinedButton, 'Add category'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Add category'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), ' battery');
     await tester.tap(dialogButton('Save'));
@@ -272,7 +272,7 @@ void main() {
       await tester.tap(dialogButton('إلغاء'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.widgetWithText(OutlinedButton, 'إضافة فئة'));
+      await tester.tap(find.widgetWithText(FilledButton, 'إضافة فئة'));
       await tester.pumpAndSettle();
       await tester.tap(dialogButton('حفظ'));
       await tester.pumpAndSettle();
