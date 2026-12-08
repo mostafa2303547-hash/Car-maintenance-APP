@@ -253,13 +253,93 @@
   "@fieldConfirmPassword": {
     "description": "Text field label."
   },
-  "passwordHelper": "At least {count} characters.",
+  "passwordHelper": "{min} to {max} characters: letters (English or Arabic), numbers, symbols like !@#$% and spaces.",
   "@passwordHelper": {
-    "description": "Helper text under the Password field on Sign up.",
+    "description": "Helper text under the Password field on Sign up: what a password may contain.",
+    "placeholders": {
+      "min": {
+        "type": "int",
+        "example": "8"
+      },
+      "max": {
+        "type": "int",
+        "example": "64"
+      }
+    }
+  },
+  "errorPasswordLong": "Use at most {count} characters.",
+  "@errorPasswordLong": {
+    "description": "Form field error: the password is too long.",
     "placeholders": {
       "count": {
         "type": "int",
-        "example": "8"
+        "example": "64"
+      }
+    }
+  },
+  "errorPasswordCommon": "This password is too common. Choose another one.",
+  "@errorPasswordCommon": {
+    "description": "Form field error on Sign up: the password is on the list of common leaked passwords."
+  },
+  "errorPasswordRepeated": "Don't use one character repeated.",
+  "@errorPasswordRepeated": {
+    "description": "Form field error on Sign up: the password is one character repeated, like aaaaaaaa."
+  },
+  "errorPasswordSequence": "Don't use a simple sequence like abcdefgh or 12345678.",
+  "@errorPasswordSequence": {
+    "description": "Form field error on Sign up: the password is a straight run of letters or digits."
+  },
+  "errorPasswordHasEmail": "Don't put your email name in the password.",
+  "@errorPasswordHasEmail": {
+    "description": "Form field error on Sign up: the password contains the part of the email before the @."
+  },
+  "passwordStrengthLabel": "Password strength",
+  "@passwordStrengthLabel": {
+    "description": "Label of the strength meter under the Password field on Sign up."
+  },
+  "passwordStrengthWeak": "Weak",
+  "@passwordStrengthWeak": {
+    "description": "Strength meter level."
+  },
+  "passwordStrengthFair": "Fair",
+  "@passwordStrengthFair": {
+    "description": "Strength meter level."
+  },
+  "passwordStrengthGood": "Good",
+  "@passwordStrengthGood": {
+    "description": "Strength meter level."
+  },
+  "passwordStrengthStrong": "Strong",
+  "@passwordStrengthStrong": {
+    "description": "Strength meter level."
+  },
+  "passwordMixTip": "A mix makes it stronger (optional):",
+  "@passwordMixTip": {
+    "description": "Above the list of suggested character kinds under the strength meter. None is required."
+  },
+  "passwordMixUppercase": "Uppercase A-Z",
+  "@passwordMixUppercase": {
+    "description": "Suggested character kind in the strength meter."
+  },
+  "passwordMixLowercase": "Lowercase a-z",
+  "@passwordMixLowercase": {
+    "description": "Suggested character kind in the strength meter. Arabic letters count too."
+  },
+  "passwordMixNumber": "Number 0-9",
+  "@passwordMixNumber": {
+    "description": "Suggested character kind in the strength meter."
+  },
+  "passwordMixSymbol": "Symbol !@#",
+  "@passwordMixSymbol": {
+    "description": "Suggested character kind in the strength meter. Spaces count too."
+  },
+  "passwordLongerTip": "Tip: {count} or more characters makes it stronger.",
+  "@passwordLongerTip": {
+    "description": "Tip under the strength meter while the password is shorter than the strong length.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "12"
       }
     }
   },

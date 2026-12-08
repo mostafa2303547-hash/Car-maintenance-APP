@@ -4,6 +4,8 @@ import '../../../core/data/user_repository.dart';
 import '../../../core/models/app_user.dart';
 import '../../../core/services/auth_failure.dart';
 import '../../../core/services/auth_service.dart';
+import '../common_passwords.dart';
+import '../password_strength.dart';
 import '../validators.dart';
 import 'auth_form_status.dart';
 
@@ -12,10 +14,27 @@ typedef UserRepositoryFactory = UserRepository Function(String uid);
 
 /// The Sign up screen: creates the login, then saves users/{uid}.
 class SignUpController extends ChangeNotifier {
-  SignUpController(this._authService, this._userRepositoryFor);
+  SignUpController(
+    this._authService,
+    this._userRepositoryFor, {
+    this.commonPasswords = const AssetCommonPasswords(),
+  });
 
   final AuthService _authService;
   final UserRepositoryFactory _userRepositoryFor;
+
+  /// The list of common passwords sign up refuses.
+  final CommonPasswords commonPasswords;
+  Set<String> _common = const {};
+  bool _commonLoaded = false;
+  PasswordStrengthResult? _strength;
+  bool _disposed = false;
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
 
   AuthFormStatus _status = AuthFormStatus.idle;
   AuthFailureCode? _error;
@@ -36,6 +55,39 @@ class SignUpController extends ChangeNotifier {
   String? get passwordError => _passwordError;
   String? get confirmError => _confirmError;
 
+  /// The strength meter's reading; null while the password is empty.
+  PasswordStrengthResult? get strength => _strength;
+
+  Future<void> _loadCommon() async {
+    if (_commonLoaded) return;
+    _common = await commonPasswords.load();
+    _commonLoaded = true;
+  }
+
+  String? _validatePassword(String password, String email) =>
+      validatePassword(password, email: email, commonPasswords: _common);
+
+  /// Updates the strength meter on each change of the password. It never
+  /// shows an error: errors wait until the user leaves the field.
+  void passwordChanged(String password, {String email = ''}) {
+    _strength = password.isEmpty
+        ? null
+        : scorePassword(password, email: email, commonPasswords: _common);
+    notifyListeners();
+    if (!_commonLoaded) {
+      _loadCommon().then((_) {
+        if (!_disposed && password.isNotEmpty) {
+          _strength = scorePassword(
+            password,
+            email: email,
+            commonPasswords: _common,
+          );
+          notifyListeners();
+        }
+      });
+    }
+  }
+
   /// Field checks when the user leaves a field.
   void checkName(String name) {
     _update(
@@ -52,12 +104,12 @@ class SignUpController extends ChangeNotifier {
 
   /// Also rechecks Confirm password once it has been filled in, so a fixed
   /// mismatch clears.
-  void checkPassword(String password, String confirm) {
+  void checkPassword(String password, String confirm, {String email = ''}) {
     _update(() {
       _passwordError = errorOnLeave(
         password,
         _passwordError,
-        validatePassword(password),
+        _validatePassword(password, email),
       );
       if (confirm.isNotEmpty) {
         _confirmError = validateConfirmPassword(password, confirm);
@@ -94,9 +146,15 @@ class SignUpController extends ChangeNotifier {
     required String languageCode,
   }) async {
     if (isLoading) return false;
+    if (!_commonLoaded) {
+      // Only the first time: the list is read once, under the spinner.
+      _status = AuthFormStatus.loading;
+      notifyListeners();
+      await _loadCommon();
+    }
     _nameError = validateName(name);
     _emailError = validateEmail(email);
-    _passwordError = validatePassword(password);
+    _passwordError = _validatePassword(password, email);
     _confirmError = validateConfirmPassword(password, confirm);
     _error = null;
     if (_nameError != null ||

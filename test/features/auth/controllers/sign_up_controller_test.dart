@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:car_maintenance/core/services/auth_failure.dart';
+import 'package:car_maintenance/features/auth/common_passwords.dart';
 import 'package:car_maintenance/features/auth/controllers/auth_form_status.dart';
 import 'package:car_maintenance/features/auth/controllers/sign_up_controller.dart';
 import 'package:car_maintenance/features/auth/validators.dart';
@@ -22,7 +23,7 @@ void main() {
     controller = SignUpController(auth, (uid) {
       repositoryUids.add(uid);
       return users;
-    });
+    }, commonPasswords: const _FakeCommonPasswords({'password1'}));
   });
 
   tearDown(() => auth.close());
@@ -119,4 +120,41 @@ void main() {
     expect(controller.passwordError, isNull);
     expect(controller.confirmError, isNull);
   });
+
+  test('refuses a common password before calling Firebase', () async {
+    expect(await submit(password: 'Password1'), isFalse);
+    expect(controller.passwordError, errorPasswordCommon);
+    expect(auth.calls, isEmpty);
+  });
+
+  test('refuses a password with the email name', () async {
+    expect(
+      await submit(email: 'eyadashraf@b.com', password: 'eyadashraf!'),
+      isFalse,
+    );
+    expect(controller.passwordError, errorPasswordHasEmail);
+  });
+
+  test('the strength meter follows each change and clears when empty', () {
+    var notified = 0;
+    controller.addListener(() => notified++);
+    expect(controller.strength, isNull);
+    controller.passwordChanged('aaaaaaaa');
+    expect(controller.strength!.strength.name, 'weak');
+    controller.passwordChanged('blue tiger river sea');
+    expect(controller.strength!.strength.name, 'strong');
+    controller.passwordChanged('');
+    expect(controller.strength, isNull);
+    expect(controller.passwordError, isNull);
+    expect(notified, greaterThanOrEqualTo(3));
+  });
+}
+
+class _FakeCommonPasswords implements CommonPasswords {
+  const _FakeCommonPasswords(this.passwords);
+
+  final Set<String> passwords;
+
+  @override
+  Future<Set<String>> load() async => passwords;
 }

@@ -88,6 +88,8 @@ flutter:
   # 3addad design system). Dark and light versions.
   assets:
     - assets/brand/
+    # Common passwords refused on sign up; source and licence in assets/security/SOURCE.md.
+    - assets/security/common-passwords.txt
 
   # Cairo for Arabic and English (MyCar design system). Files are in assets/fonts/.
   fonts:

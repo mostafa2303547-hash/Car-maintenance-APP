@@ -7,6 +7,7 @@ import 'package:car_maintenance/core/routes/app_routes.dart';
 import 'package:car_maintenance/core/services/auth_service.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/core/widgets/adaptive/adaptive.dart';
+import 'package:car_maintenance/features/auth/widgets/password_strength_meter.dart';
 import 'package:car_maintenance/features/auth/views/login_view.dart';
 import 'package:car_maintenance/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -87,6 +88,14 @@ void main() {
     } else {
       await tester.pumpAndSettle();
     }
+  }
+
+  /// Scrolls [finder] into view (the strength meter makes Sign up longer
+  /// than a small phone), then taps it.
+  Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+    await tester.ensureVisible(finder);
+    await tester.pumpAndSettle();
+    await tester.tap(finder);
   }
 
   /// Signs in through the form; the splash then waits for Firebase's first
@@ -188,7 +197,7 @@ void main() {
     await tester.enterText(fields.at(1), 'new@b.com');
     await tester.enterText(fields.at(2), 'secret12');
     await tester.enterText(fields.at(3), 'secret12');
-    await tester.tap(find.widgetWithText(FilledButton, 'إنشاء حساب'));
+    await tapVisible(tester, find.widgetWithText(FilledButton, 'إنشاء حساب'));
     await finishThroughSplash(tester, 'new@b.com');
 
     final saved = repositories.users.savedUsers.single;
@@ -218,7 +227,10 @@ void main() {
     await tester.enterText(fields.at(1), 'a@b.com');
     await tester.enterText(fields.at(2), 'secret12');
     await tester.enterText(fields.at(3), 'secret12');
-    await tester.tap(find.widgetWithText(FilledButton, 'Create account'));
+    await tapVisible(
+      tester,
+      find.widgetWithText(FilledButton, 'Create account'),
+    );
     await tester.pumpAndSettle();
     expect(
       find.text('An account with this email already exists.'),
@@ -319,7 +331,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('إنشاء حساب'));
     await tester.pumpAndSettle();
-    expect(find.text('8 أحرف على الأقل.'), findsOneWidget);
+    expect(
+      find.text(
+        'من 8 إلى 64 حرفًا: حروف (عربية أو إنجليزية) وأرقام ورموز مثل '
+        '!@#\$% ومسافات.',
+      ),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
     await tester.tap(find.byType(AppBackButton));
     await tester.pumpAndSettle();
@@ -369,17 +387,80 @@ void main() {
     await pumpAuth(tester);
     await tester.tap(find.text('Create account'));
     await tester.pumpAndSettle();
-    expect(find.text('At least 8 characters.'), findsOneWidget);
+    expect(
+      find.text(
+        '8 to 64 characters: letters (English or Arabic), numbers, '
+        'symbols like !@#\$% and spaces.',
+      ),
+      findsOneWidget,
+    );
     final fields = find.byType(TextField);
     await tester.enterText(fields.at(0), 'eyad');
     await tester.enterText(fields.at(1), 'new@b.com');
     await tester.enterText(fields.at(2), 'secret1');
     await tester.enterText(fields.at(3), 'secret1');
-    await tester.tap(find.widgetWithText(FilledButton, 'Create account'));
+    await tapVisible(
+      tester,
+      find.widgetWithText(FilledButton, 'Create account'),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Use at least 8 characters.'), findsOneWidget);
     expect(auth.calls, isEmpty);
   });
+
+  testWidgets('Sign up refuses a common password from the bundled list', (
+    tester,
+  ) async {
+    await pumpAuth(tester);
+    await tester.tap(find.text('Create account'));
+    await tester.pumpAndSettle();
+    final fields = find.byType(TextField);
+    await tester.enterText(fields.at(0), 'eyad');
+    await tester.enterText(fields.at(1), 'new@b.com');
+    await tester.enterText(fields.at(2), 'Password1');
+    await tester.enterText(fields.at(3), 'Password1');
+    await tapVisible(
+      tester,
+      find.widgetWithText(FilledButton, 'Create account'),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.text('This password is too common. Choose another one.'),
+      findsOneWidget,
+    );
+    expect(auth.calls, isEmpty);
+  });
+
+  for (final language in ['en', 'ar']) {
+    testWidgets('the strength meter follows the password ($language)', (
+      tester,
+    ) async {
+      await pumpAuth(tester, language: language);
+      await tester.tap(
+        find.text(language == 'en' ? 'Create account' : 'إنشاء حساب'),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(PasswordStrengthMeter), findsNothing);
+      final password = find.byType(TextField).at(2);
+
+      await tester.enterText(password, 'aaaaaaaa');
+      await tester.pumpAndSettle();
+      expect(find.byType(PasswordStrengthMeter), findsOneWidget);
+      expect(find.text(language == 'en' ? 'Weak' : 'ضعيفة'), findsOneWidget);
+
+      await tester.enterText(password, 'blue tiger 2 river');
+      await tester.pumpAndSettle();
+      expect(find.text(language == 'en' ? 'Strong' : 'قوية'), findsOneWidget);
+      // The mix is shown as suggestions: uppercase is still unticked.
+      expect(find.byIcon(Icons.check_circle_rounded), findsNWidgets(3));
+      expect(find.byIcon(Icons.radio_button_unchecked_rounded), findsOneWidget);
+
+      await tester.enterText(password, '');
+      await tester.pumpAndSettle();
+      expect(find.byType(PasswordStrengthMeter), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
     for (final language in ['en', 'ar']) {

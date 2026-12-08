@@ -199,8 +199,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldConfirmPassword => 'Confirm password';
 
   @override
-  String passwordHelper(int count) {
-    return 'At least $count characters.';
+  String passwordHelper(int min, int max) {
+    return '$min to $max characters: letters (English or Arabic), numbers, symbols like !@#\$% and spaces.';
+  }
+
+  @override
+  String errorPasswordLong(int count) {
+    return 'Use at most $count characters.';
+  }
+
+  @override
+  String get errorPasswordCommon =>
+      'This password is too common. Choose another one.';
+
+  @override
+  String get errorPasswordRepeated => 'Don\'t use one character repeated.';
+
+  @override
+  String get errorPasswordSequence =>
+      'Don\'t use a simple sequence like abcdefgh or 12345678.';
+
+  @override
+  String get errorPasswordHasEmail =>
+      'Don\'t put your email name in the password.';
+
+  @override
+  String get passwordStrengthLabel => 'Password strength';
+
+  @override
+  String get passwordStrengthWeak => 'Weak';
+
+  @override
+  String get passwordStrengthFair => 'Fair';
+
+  @override
+  String get passwordStrengthGood => 'Good';
+
+  @override
+  String get passwordStrengthStrong => 'Strong';
+
+  @override
+  String get passwordMixTip => 'A mix makes it stronger (optional):';
+
+  @override
+  String get passwordMixUppercase => 'Uppercase A-Z';
+
+  @override
+  String get passwordMixLowercase => 'Lowercase a-z';
+
+  @override
+  String get passwordMixNumber => 'Number 0-9';
+
+  @override
+  String get passwordMixSymbol => 'Symbol !@#';
+
+  @override
+  String passwordLongerTip(int count) {
+    return 'Tip: $count or more characters makes it stronger.';
   }
 
   @override

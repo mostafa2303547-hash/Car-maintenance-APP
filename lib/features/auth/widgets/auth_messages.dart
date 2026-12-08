@@ -13,6 +13,11 @@ extension AuthMessages on AppLocalizations {
       keys.errorEmailInvalid => errorEmailInvalid,
       keys.errorPasswordShort => errorPasswordShort(keys.kMinPasswordLength),
       keys.errorPasswordsDontMatch => errorPasswordsDontMatch,
+      keys.errorPasswordLong => errorPasswordLong(keys.kMaxPasswordLength),
+      keys.errorPasswordCommon => errorPasswordCommon,
+      keys.errorPasswordRepeated => errorPasswordRepeated,
+      keys.errorPasswordSequence => errorPasswordSequence,
+      keys.errorPasswordHasEmail => errorPasswordHasEmail,
       _ => authErrorUnknown,
     };
   }

@@ -198,8 +198,63 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fieldConfirmPassword => 'تأكيد كلمة المرور';
 
   @override
-  String passwordHelper(int count) {
-    return '$count أحرف على الأقل.';
+  String passwordHelper(int min, int max) {
+    return 'من $min إلى $max حرفًا: حروف (عربية أو إنجليزية) وأرقام ورموز مثل !@#\$% ومسافات.';
+  }
+
+  @override
+  String errorPasswordLong(int count) {
+    return 'استخدم $count حرفًا على الأكثر.';
+  }
+
+  @override
+  String get errorPasswordCommon =>
+      'كلمة المرور هذه شائعة جدًا. اختر كلمة أخرى.';
+
+  @override
+  String get errorPasswordRepeated => 'لا تكرر حرفًا واحدًا فقط.';
+
+  @override
+  String get errorPasswordSequence =>
+      'لا تستخدم تسلسلًا بسيطًا مثل abcdefgh أو 12345678.';
+
+  @override
+  String get errorPasswordHasEmail =>
+      'لا تضع اسم بريدك الإلكتروني في كلمة المرور.';
+
+  @override
+  String get passwordStrengthLabel => 'قوة كلمة المرور';
+
+  @override
+  String get passwordStrengthWeak => 'ضعيفة';
+
+  @override
+  String get passwordStrengthFair => 'مقبولة';
+
+  @override
+  String get passwordStrengthGood => 'جيدة';
+
+  @override
+  String get passwordStrengthStrong => 'قوية';
+
+  @override
+  String get passwordMixTip => 'المزج يجعلها أقوى (اختياري):';
+
+  @override
+  String get passwordMixUppercase => 'حرف كبير A-Z';
+
+  @override
+  String get passwordMixLowercase => 'حرف صغير a-z';
+
+  @override
+  String get passwordMixNumber => 'رقم 0-9';
+
+  @override
+  String get passwordMixSymbol => 'رمز !@#';
+
+  @override
+  String passwordLongerTip(int count) {
+    return 'نصيحة: $count حرفًا أو أكثر تجعلها أقوى.';
   }
 
   @override

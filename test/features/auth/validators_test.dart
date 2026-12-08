@@ -25,12 +25,61 @@ void main() {
     test('needs at least 8 characters', () {
       expect(kMinPasswordLength, 8);
       expect(validatePassword('1234567'), errorPasswordShort);
-      expect(validatePassword('12345678'), isNull);
+      expect(validatePassword('1234567x'), isNull);
     });
 
     test('is required', () {
       expect(validatePassword(''), errorFieldRequired);
       expect(validatePassword(null), errorFieldRequired);
+    });
+  });
+
+  group('validatePassword on sign up', () {
+    const common = {'password1', 'qwerty123'};
+
+    test('refuses a common password, ignoring case', () {
+      expect(
+        validatePassword('Password1', commonPasswords: common),
+        errorPasswordCommon,
+      );
+      expect(
+        validatePassword('QWERTY123', commonPasswords: common),
+        errorPasswordCommon,
+      );
+      expect(validatePassword('Password12', commonPasswords: common), isNull);
+    });
+
+    test('refuses one character repeated', () {
+      expect(validatePassword('aaaaaaaa'), errorPasswordRepeated);
+      expect(validatePassword('AAAAaaaa'), errorPasswordRepeated);
+      expect(validatePassword('11111111'), errorPasswordRepeated);
+      expect(validatePassword('aaaaaaab'), isNull);
+    });
+
+    test('refuses straight runs up and down', () {
+      expect(validatePassword('abcdefgh'), errorPasswordSequence);
+      expect(validatePassword('HGFEDCBA'), errorPasswordSequence);
+      expect(validatePassword('12345678'), errorPasswordSequence);
+      expect(validatePassword('87654321'), errorPasswordSequence);
+      expect(validatePassword('abcdefgi'), isNull);
+      expect(validatePassword('1234abcd'), isNull);
+    });
+
+    test('refuses the email name inside the password', () {
+      expect(
+        validatePassword('my eyad pass', email: 'Eyad@b.com'),
+        errorPasswordHasEmail,
+      );
+      // Too short an email name to matter.
+      expect(validatePassword('my ab password', email: 'ab@b.com'), isNull);
+      expect(validatePassword('blue river 9', email: 'eyad@b.com'), isNull);
+    });
+
+    test('allows 8 to 64 characters, Arabic letters and spaces', () {
+      expect(kMaxPasswordLength, 64);
+      expect(validatePassword('x' * 63 + 'y'), isNull);
+      expect(validatePassword('x' * 64 + 'y'), errorPasswordLong);
+      expect(validatePassword('سيارة زرقاء ٢٠٢٦'), isNull);
     });
   });
 

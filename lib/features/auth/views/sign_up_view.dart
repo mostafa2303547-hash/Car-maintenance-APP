@@ -12,6 +12,7 @@ import '../controllers/sign_up_controller.dart';
 import '../validators.dart';
 import '../widgets/auth_messages.dart';
 import '../widgets/auth_widgets.dart';
+import '../widgets/password_strength_meter.dart';
 
 class SignUpView extends StatelessWidget {
   const SignUpView({super.key});
@@ -43,6 +44,28 @@ class _SignUpFormState extends State<_SignUpForm> {
   final _emailFocus = FocusNode();
   final _passwordFocus = FocusNode();
   final _confirmFocus = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    _password.addListener(_passwordChanged);
+    _email.addListener(_passwordChanged);
+  }
+
+  String _lastPassword = '';
+  String _lastEmail = '';
+
+  /// Feeds the strength meter; only real text changes count, not cursor
+  /// moves.
+  void _passwordChanged() {
+    if (_password.text == _lastPassword && _email.text == _lastEmail) return;
+    _lastPassword = _password.text;
+    _lastEmail = _email.text;
+    context.read<SignUpController>().passwordChanged(
+      _password.text,
+      email: _email.text,
+    );
+  }
 
   @override
   void dispose() {
@@ -117,14 +140,22 @@ class _SignUpFormState extends State<_SignUpForm> {
                 controller: _password,
                 focusNode: _passwordFocus,
                 label: l10n.fieldPassword,
-                helperText: l10n.passwordHelper(kMinPasswordLength),
+                helperText: l10n.passwordHelper(
+                  kMinPasswordLength,
+                  kMaxPasswordLength,
+                ),
                 errorText: l10n.fieldError(controller.passwordError),
                 obscurable: true,
                 autofillHints: const [AutofillHints.newPassword],
                 nextFocus: _confirmFocus,
-                onFocusLost: () =>
-                    controller.checkPassword(_password.text, _confirm.text),
+                onFocusLost: () => controller.checkPassword(
+                  _password.text,
+                  _confirm.text,
+                  email: _email.text,
+                ),
               ),
+              if (controller.strength case final strength?)
+                PasswordStrengthMeter(result: strength),
               const SizedBox(height: AppSpace.s4),
               AppTextField(
                 controller: _confirm,

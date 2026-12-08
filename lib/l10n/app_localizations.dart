@@ -458,11 +458,107 @@ abstract class AppLocalizations {
   /// **'Confirm password'**
   String get fieldConfirmPassword;
 
-  /// Helper text under the Password field on Sign up.
+  /// Helper text under the Password field on Sign up: what a password may contain.
   ///
   /// In en, this message translates to:
-  /// **'At least {count} characters.'**
-  String passwordHelper(int count);
+  /// **'{min} to {max} characters: letters (English or Arabic), numbers, symbols like !@#\$% and spaces.'**
+  String passwordHelper(int min, int max);
+
+  /// Form field error: the password is too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at most {count} characters.'**
+  String errorPasswordLong(int count);
+
+  /// Form field error on Sign up: the password is on the list of common leaked passwords.
+  ///
+  /// In en, this message translates to:
+  /// **'This password is too common. Choose another one.'**
+  String get errorPasswordCommon;
+
+  /// Form field error on Sign up: the password is one character repeated, like aaaaaaaa.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t use one character repeated.'**
+  String get errorPasswordRepeated;
+
+  /// Form field error on Sign up: the password is a straight run of letters or digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t use a simple sequence like abcdefgh or 12345678.'**
+  String get errorPasswordSequence;
+
+  /// Form field error on Sign up: the password contains the part of the email before the @.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t put your email name in the password.'**
+  String get errorPasswordHasEmail;
+
+  /// Label of the strength meter under the Password field on Sign up.
+  ///
+  /// In en, this message translates to:
+  /// **'Password strength'**
+  String get passwordStrengthLabel;
+
+  /// Strength meter level.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak'**
+  String get passwordStrengthWeak;
+
+  /// Strength meter level.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get passwordStrengthFair;
+
+  /// Strength meter level.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get passwordStrengthGood;
+
+  /// Strength meter level.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get passwordStrengthStrong;
+
+  /// Above the list of suggested character kinds under the strength meter. None is required.
+  ///
+  /// In en, this message translates to:
+  /// **'A mix makes it stronger (optional):'**
+  String get passwordMixTip;
+
+  /// Suggested character kind in the strength meter.
+  ///
+  /// In en, this message translates to:
+  /// **'Uppercase A-Z'**
+  String get passwordMixUppercase;
+
+  /// Suggested character kind in the strength meter. Arabic letters count too.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowercase a-z'**
+  String get passwordMixLowercase;
+
+  /// Suggested character kind in the strength meter.
+  ///
+  /// In en, this message translates to:
+  /// **'Number 0-9'**
+  String get passwordMixNumber;
+
+  /// Suggested character kind in the strength meter. Spaces count too.
+  ///
+  /// In en, this message translates to:
+  /// **'Symbol !@#'**
+  String get passwordMixSymbol;
+
+  /// Tip under the strength meter while the password is shorter than the strong length.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: {count} or more characters makes it stronger.'**
+  String passwordLongerTip(int count);
 
   /// Tooltip of the eye button in a password field.
   ///
