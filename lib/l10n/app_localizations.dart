@@ -485,7 +485,7 @@ abstract class AppLocalizations {
   /// Helper text under the Password field on Sign up: what a password may contain.
   ///
   /// In en, this message translates to:
-  /// **'{min} to {max} English characters, with an uppercase letter, a lowercase letter, a number and a symbol like !@#\$%.'**
+  /// **'{min} to {max} English characters with A-Z, a-z, 0-9 and a symbol like !@#\$%.'**
   String passwordHelper(int min, int max);
 
   /// Form field error: the password is too long.

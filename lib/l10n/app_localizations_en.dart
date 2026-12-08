@@ -217,7 +217,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String passwordHelper(int min, int max) {
-    return '$min to $max English characters, with an uppercase letter, a lowercase letter, a number and a symbol like !@#\$%.';
+    return '$min to $max English characters with A-Z, a-z, 0-9 and a symbol like !@#\$%.';
   }
 
   @override

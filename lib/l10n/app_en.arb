@@ -274,7 +274,7 @@
   "@fieldConfirmPassword": {
     "description": "Text field label."
   },
-  "passwordHelper": "{min} to {max} English characters, with an uppercase letter, a lowercase letter, a number and a symbol like !@#$%.",
+  "passwordHelper": "{min} to {max} English characters with A-Z, a-z, 0-9 and a symbol like !@#$%.",
   "@passwordHelper": {
     "description": "Helper text under the Password field on Sign up: what a password may contain.",
     "placeholders": {

@@ -64,7 +64,7 @@
   "emailHint": "name@example.com",
   "fieldPassword": "كلمة المرور",
   "fieldConfirmPassword": "تأكيد كلمة المرور",
-  "passwordHelper": "من {min} إلى {max} حرفًا إنجليزيًا، فيها حرف كبير وحرف صغير ورقم ورمز مثل !@#$%.",
+  "passwordHelper": "من {min} إلى {max} حرفًا إنجليزيًا: حرف كبير وصغير ورقم ورمز مثل !@#$%.",
   "errorPasswordLong": "استخدم {count} حرفًا على الأكثر.",
   "errorPasswordCharacters": "استخدم حروفًا إنجليزية وأرقامًا ورموزًا ومسافات فقط.",
   "errorPasswordMix": "استخدم حرفًا كبيرًا وحرفًا صغيرًا ورقمًا ورمزًا واحدًا على الأقل.",

@@ -217,7 +217,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String passwordHelper(int min, int max) {
-    return 'من $min إلى $max حرفًا إنجليزيًا، فيها حرف كبير وحرف صغير ورقم ورمز مثل !@#\$%.';
+    return 'من $min إلى $max حرفًا إنجليزيًا: حرف كبير وصغير ورقم ورمز مثل !@#\$%.';
   }
 
   @override
