@@ -274,7 +274,7 @@
   "@fieldConfirmPassword": {
     "description": "Text field label."
   },
-  "passwordHelper": "{min} to {max} characters: English letters, numbers, symbols like !@#$% and spaces.",
+  "passwordHelper": "{min} to {max} English characters, with an uppercase letter, a lowercase letter, a number and a symbol like !@#$%.",
   "@passwordHelper": {
     "description": "Helper text under the Password field on Sign up: what a password may contain.",
     "placeholders": {
@@ -301,6 +301,10 @@
   "errorPasswordCharacters": "Use English letters, numbers, symbols and spaces only.",
   "@errorPasswordCharacters": {
     "description": "Form field error on Sign up: the password has Arabic or other non-English characters."
+  },
+  "errorPasswordMix": "Use at least one uppercase letter, lowercase letter, number and symbol.",
+  "@errorPasswordMix": {
+    "description": "Form field error on Sign up: the password is missing one of the four required kinds of character."
   },
   "errorPasswordCommon": "This password is too common. Choose another one.",
   "@errorPasswordCommon": {
@@ -338,25 +342,25 @@
   "@passwordStrengthStrong": {
     "description": "Strength meter level."
   },
-  "passwordMixTip": "A mix makes it stronger (optional):",
+  "passwordMixTip": "Must include:",
   "@passwordMixTip": {
-    "description": "Above the list of suggested character kinds under the strength meter. None is required."
+    "description": "Above the checklist of required character kinds under the strength meter. All four are required."
   },
   "passwordMixUppercase": "Uppercase A-Z",
   "@passwordMixUppercase": {
-    "description": "Suggested character kind in the strength meter."
+    "description": "Required character kind in the checklist under the strength meter."
   },
   "passwordMixLowercase": "Lowercase a-z",
   "@passwordMixLowercase": {
-    "description": "Suggested character kind in the strength meter."
+    "description": "Required character kind in the checklist under the strength meter."
   },
   "passwordMixNumber": "Number 0-9",
   "@passwordMixNumber": {
-    "description": "Suggested character kind in the strength meter."
+    "description": "Required character kind in the checklist under the strength meter."
   },
   "passwordMixSymbol": "Symbol !@#",
   "@passwordMixSymbol": {
-    "description": "Suggested character kind in the strength meter. Spaces count too."
+    "description": "Required character kind in the checklist under the strength meter. Spaces count too."
   },
   "passwordLongerTip": "Tip: {count} or more characters makes it stronger.",
   "@passwordLongerTip": {

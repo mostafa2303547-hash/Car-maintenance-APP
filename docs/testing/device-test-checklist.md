@@ -23,8 +23,8 @@ built before a change does not have it.
 
 | # | Check | Android | iOS |
 |---|---|---|---|
-| 6 | Sign up with a common password (qwerty123), Arabic letters, aaaaaaaa, abcdefgh, your email name, 7 characters: each shows its message and no account is created (check Firebase console, Authentication) | ☐ | ☐ |
-| 7 | The strength meter rises as you add length, an uppercase letter, a number, a symbol; the mix ticks change; it never blocks | ☐ | ☐ |
+| 6 | Sign up with a common password (qwerty123), Arabic letters, aaaaaaaa, abcdefgh, your email name, 7 characters, and passwords missing an uppercase letter, a lowercase letter, a number or a symbol: each shows its message and no account is created (check Firebase console, Authentication) | ☐ | ☐ |
+| 7 | The strength meter rises as you add length; the four required ticks (uppercase, lowercase, number, symbol) tick as you type and the missing ones turn red after leaving the field or pressing Create account | ☐ | ☐ |
 | 8 | Sign up with a good password: the verification email arrives (check spam) and the app shows Verify your email | ☐ | ☐ |
 | 9 | Tap I've verified before opening the link: "not verified yet". Open the link, tap again: Add your first car | ☐ | ☐ |
 | 10 | Resend email is disabled for 60 seconds, then sends another email | ☐ | ☐ |
@@ -46,7 +46,7 @@ built before a change does not have it.
 | # | Check | Android | iOS |
 |---|---|---|---|
 | 18 | More shows your name and email; changing the name (1 to 40 characters) updates it in the Firestore console | ☐ | ☐ |
-| 19 | Change password: the dialog names your email, the email arrives, the link's page sets a new password, and Login works with it | ☐ | ☐ |
+| 19 | Change password: the dialog names your email, the email arrives, the link's page sets a new password, and Login works with it (Firebase's page does not apply the app's four-tick rule) | ☐ | ☐ |
 | 20 | Notifications switch: the first time it asks for permission (Android 13+ and iOS); deny, then the row says it is off in the phone's settings and offers to open them | ☐ | ☐ |
 | 21 | Delete account: wrong phrase or wrong password deletes nothing; with airplane mode on it says nothing was deleted | ☐ | ☐ |
 | 22 | Delete account with the right phrase and password: Login opens, users/{uid} and everything under it is gone in the Firestore console, and the user is gone in Authentication | ☐ | ☐ |

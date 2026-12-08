@@ -5,6 +5,7 @@ import 'package:car_maintenance/core/controllers/theme_controller.dart';
 import 'package:car_maintenance/core/data/repositories.dart';
 import 'package:car_maintenance/core/routes/app_routes.dart';
 import 'package:car_maintenance/core/services/auth_service.dart';
+import 'package:car_maintenance/core/theme/app_colors.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/core/widgets/adaptive/adaptive.dart';
 import 'package:car_maintenance/features/auth/widgets/password_strength_meter.dart';
@@ -195,8 +196,8 @@ void main() {
     final fields = find.byType(TextField);
     await tester.enterText(fields.at(0), 'إياد');
     await tester.enterText(fields.at(1), 'new@b.com');
-    await tester.enterText(fields.at(2), 'secret12');
-    await tester.enterText(fields.at(3), 'secret12');
+    await tester.enterText(fields.at(2), 'Secret12!');
+    await tester.enterText(fields.at(3), 'Secret12!');
     await tapVisible(tester, find.widgetWithText(FilledButton, 'إنشاء حساب'));
     await finishThroughSplash(tester, 'new@b.com');
 
@@ -243,8 +244,8 @@ void main() {
     final fields = find.byType(TextField);
     await tester.enterText(fields.at(0), 'Eyad');
     await tester.enterText(fields.at(1), 'a@b.com');
-    await tester.enterText(fields.at(2), 'secret12');
-    await tester.enterText(fields.at(3), 'secret12');
+    await tester.enterText(fields.at(2), 'Secret12!');
+    await tester.enterText(fields.at(3), 'Secret12!');
     await tapVisible(
       tester,
       find.widgetWithText(FilledButton, 'Create account'),
@@ -351,7 +352,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.text(
-        'من 8 إلى 64 حرفًا: حروف إنجليزية وأرقام ورموز مثل !@#\$% ومسافات.',
+        'من 8 إلى 64 حرفًا إنجليزيًا، فيها حرف كبير وحرف صغير ورقم ورمز مثل !@#\$%.',
       ),
       findsOneWidget,
     );
@@ -406,8 +407,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.text(
-        '8 to 64 characters: English letters, numbers, symbols like '
-        '!@#\$% and spaces.',
+        '8 to 64 English characters, with an uppercase letter, a lowercase '
+        'letter, a number and a symbol like !@#\$%.',
       ),
       findsOneWidget,
     );
@@ -450,7 +451,8 @@ void main() {
 
   // Regression for "sign up let me through": every hard rule blocks the
   // account, from the button and from the keyboard's Done key, even with
-  // fast repeated taps. The optional mix never blocks.
+  // fast repeated taps. Each of the four required kinds of character
+  // blocks it too.
   for (final (rule, email, password, confirm, message) in [
     (
       '7 characters',
@@ -504,10 +506,14 @@ void main() {
     (
       'a different confirmation',
       'new@b.com',
-      'blue tiger river',
-      'blue tiger rivers',
+      'Blue tiger river 7',
+      'Blue tiger river 77',
       "Passwords don't match.",
     ),
+    ('no uppercase letter', 'new@b.com', 'blue tiger 7', 'blue tiger 7', _mix),
+    ('no lowercase letter', 'new@b.com', 'BLUE TIGER 7', 'BLUE TIGER 7', _mix),
+    ('no number', 'new@b.com', 'Blue tiger!', 'Blue tiger!', _mix),
+    ('no symbol', 'new@b.com', 'BlueTiger7', 'BlueTiger7', _mix),
   ]) {
     for (final viaKeyboard in [false, true]) {
       testWidgets(
@@ -568,7 +574,24 @@ void main() {
     );
   }
 
-  testWidgets('a password with only some of the optional mix signs up', (
+  testWidgets('a password with all four kinds signs up', (tester) async {
+    await pumpAuth(tester);
+    await tester.tap(find.text('Create account'));
+    await tester.pumpAndSettle();
+    final fields = find.byType(TextField);
+    await tester.enterText(fields.at(0), 'Eyad');
+    await tester.enterText(fields.at(1), 'new@b.com');
+    await tester.enterText(fields.at(2), 'Blue tiger 7!');
+    await tester.enterText(fields.at(3), 'Blue tiger 7!');
+    await tapVisible(
+      tester,
+      find.widgetWithText(FilledButton, 'Create account'),
+    );
+    await finishThroughSplash(tester, 'new@b.com');
+    expect(auth.calls, contains('signUp'));
+  });
+
+  testWidgets('the missing kinds turn red after a refused submit', (
     tester,
   ) async {
     await pumpAuth(tester);
@@ -577,15 +600,27 @@ void main() {
     final fields = find.byType(TextField);
     await tester.enterText(fields.at(0), 'Eyad');
     await tester.enterText(fields.at(1), 'new@b.com');
-    // Lowercase only: the meter suggests more, but nothing is required.
     await tester.enterText(fields.at(2), 'bluetigerriver');
+    await tester.pumpAndSettle();
+
+    Color? iconColor(IconData icon) =>
+        tester.widget<Icon>(find.byIcon(icon).first).color;
+    final context = tester.element(find.byType(PasswordStrengthMeter));
+    final colors = context.colors;
+    // While typing the missing ones are muted, not errors.
+    expect(iconColor(Icons.radio_button_unchecked_rounded), colors.inkMuted);
     await tester.enterText(fields.at(3), 'bluetigerriver');
+
     await tapVisible(
       tester,
       find.widgetWithText(FilledButton, 'Create account'),
     );
-    await finishThroughSplash(tester, 'new@b.com');
-    expect(auth.calls, contains('signUp'));
+    await tester.pumpAndSettle();
+    expect(find.text(_mix), findsOneWidget);
+    expect(find.byIcon(Icons.radio_button_unchecked_rounded), findsNWidgets(3));
+    expect(iconColor(Icons.radio_button_unchecked_rounded), colors.danger);
+    expect(iconColor(Icons.check_circle_rounded), colors.ok);
+    expect(auth.calls, isEmpty);
   });
 
   for (final language in ['en', 'ar']) {
@@ -605,12 +640,22 @@ void main() {
       expect(find.byType(PasswordStrengthMeter), findsOneWidget);
       expect(find.text(language == 'en' ? 'Weak' : 'ضعيفة'), findsOneWidget);
 
+      // Uppercase is missing: still weak, with one unticked item.
       await tester.enterText(password, 'blue tiger 2 river');
       await tester.pumpAndSettle();
-      expect(find.text(language == 'en' ? 'Strong' : 'قوية'), findsOneWidget);
-      // The mix is shown as suggestions: uppercase is still unticked.
+      expect(find.text(language == 'en' ? 'Weak' : 'ضعيفة'), findsOneWidget);
       expect(find.byIcon(Icons.check_circle_rounded), findsNWidgets(3));
       expect(find.byIcon(Icons.radio_button_unchecked_rounded), findsOneWidget);
+      expect(
+        find.text(language == 'en' ? 'Must include:' : 'يجب أن تحتوي على:'),
+        findsOneWidget,
+      );
+
+      await tester.enterText(password, 'Blue tiger 2 river');
+      await tester.pumpAndSettle();
+      expect(find.text(language == 'en' ? 'Strong' : 'قوية'), findsOneWidget);
+      expect(find.byIcon(Icons.check_circle_rounded), findsNWidgets(4));
+      expect(find.byIcon(Icons.radio_button_unchecked_rounded), findsNothing);
 
       await tester.enterText(password, '');
       await tester.pumpAndSettle();
@@ -650,3 +695,6 @@ void main() {
     expect(find.text('name@example.com'), findsOneWidget);
   });
 }
+
+const _mix =
+    'Use at least one uppercase letter, lowercase letter, number and symbol.';

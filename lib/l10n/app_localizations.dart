@@ -485,7 +485,7 @@ abstract class AppLocalizations {
   /// Helper text under the Password field on Sign up: what a password may contain.
   ///
   /// In en, this message translates to:
-  /// **'{min} to {max} characters: English letters, numbers, symbols like !@#\$% and spaces.'**
+  /// **'{min} to {max} English characters, with an uppercase letter, a lowercase letter, a number and a symbol like !@#\$%.'**
   String passwordHelper(int min, int max);
 
   /// Form field error: the password is too long.
@@ -499,6 +499,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use English letters, numbers, symbols and spaces only.'**
   String get errorPasswordCharacters;
+
+  /// Form field error on Sign up: the password is missing one of the four required kinds of character.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least one uppercase letter, lowercase letter, number and symbol.'**
+  String get errorPasswordMix;
 
   /// Form field error on Sign up: the password is on the list of common leaked passwords.
   ///
@@ -554,31 +560,31 @@ abstract class AppLocalizations {
   /// **'Strong'**
   String get passwordStrengthStrong;
 
-  /// Above the list of suggested character kinds under the strength meter. None is required.
+  /// Above the checklist of required character kinds under the strength meter. All four are required.
   ///
   /// In en, this message translates to:
-  /// **'A mix makes it stronger (optional):'**
+  /// **'Must include:'**
   String get passwordMixTip;
 
-  /// Suggested character kind in the strength meter.
+  /// Required character kind in the checklist under the strength meter.
   ///
   /// In en, this message translates to:
   /// **'Uppercase A-Z'**
   String get passwordMixUppercase;
 
-  /// Suggested character kind in the strength meter.
+  /// Required character kind in the checklist under the strength meter.
   ///
   /// In en, this message translates to:
   /// **'Lowercase a-z'**
   String get passwordMixLowercase;
 
-  /// Suggested character kind in the strength meter.
+  /// Required character kind in the checklist under the strength meter.
   ///
   /// In en, this message translates to:
   /// **'Number 0-9'**
   String get passwordMixNumber;
 
-  /// Suggested character kind in the strength meter. Spaces count too.
+  /// Required character kind in the checklist under the strength meter. Spaces count too.
   ///
   /// In en, this message translates to:
   /// **'Symbol !@#'**

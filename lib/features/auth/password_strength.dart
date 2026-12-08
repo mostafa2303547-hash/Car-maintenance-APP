@@ -6,10 +6,9 @@ import 'dart:math' as math;
 
 import 'validators.dart';
 
-enum PasswordStrength { weak, fair, good, strong }
+export 'validators.dart' show PasswordCharKind, passwordKinds;
 
-/// The kinds of character the meter suggests mixing. None is required.
-enum PasswordCharKind { uppercase, lowercase, number, symbol }
+enum PasswordStrength { weak, fair, good, strong }
 
 /// A password's score and what would make it stronger.
 class PasswordStrengthResult {
@@ -56,22 +55,6 @@ const _poolSize = {
 /// [kStrongBits] is good, from it on strong.
 const kGoodBits = 60.0;
 const kStrongBits = 80.0;
-
-Set<PasswordCharKind> passwordKinds(String password) {
-  final kinds = <PasswordCharKind>{};
-  for (final c in password.codeUnits) {
-    if (c >= 0x41 && c <= 0x5a) {
-      kinds.add(PasswordCharKind.uppercase);
-    } else if (c >= 0x61 && c <= 0x7a) {
-      kinds.add(PasswordCharKind.lowercase);
-    } else if (c >= 0x30 && c <= 0x39) {
-      kinds.add(PasswordCharKind.number);
-    } else {
-      kinds.add(PasswordCharKind.symbol);
-    }
-  }
-  return kinds;
-}
 
 /// Scores [password] the usual way for a client meter: length times the
 /// bits per character of the kinds it uses (log2 of 26, 26, 10 and 33).

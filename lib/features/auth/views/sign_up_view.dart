@@ -155,7 +155,10 @@ class _SignUpFormState extends State<_SignUpForm> {
                 ),
               ),
               if (controller.strength case final strength?)
-                PasswordStrengthMeter(result: strength),
+                PasswordStrengthMeter(
+                  result: strength,
+                  flagMissing: controller.flagMissingKinds,
+                ),
               const SizedBox(height: AppSpace.s4),
               AppTextField(
                 controller: _confirm,

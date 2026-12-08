@@ -58,6 +58,11 @@ class SignUpController extends ChangeNotifier {
   /// The strength meter's reading; null while the password is empty.
   PasswordStrengthResult? get strength => _strength;
 
+  /// True once the password was checked (on leaving the field or on
+  /// submit) and refused: the checklist then shows the missing kinds of
+  /// character as errors.
+  bool get flagMissingKinds => _passwordError != null;
+
   Future<void> _loadCommon() async {
     if (_commonLoaded) return;
     _common = await commonPasswords.load();
