@@ -16,8 +16,8 @@ import '../../../core/widgets/adaptive/adaptive.dart';
 import '../../../core/widgets/brand_wordmark.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../cars/widgets/car_messages.dart';
-import '../app_info.dart';
 import '../controllers/more_controller.dart';
+import '../widgets/about_content.dart';
 
 /// The More tab, titled Settings: profile, My cars, km per week, language,
 /// notifications, appearance, About and Log out.
@@ -305,13 +305,13 @@ class _MoreBodyState extends State<_MoreBody> {
         AppListGroup(
           children: [
             AppListRow(
-              leading: AppIconImageTile(BrandAssets.appIcon, small: ios),
+              leading: BrandAppIcon(size: ios ? 32 : AppSize.iconTile),
               title: l10n.aboutTitle,
               onTap: () => showAppMessageDialog(
                 context,
-                icon: const AppIconImageTile(BrandAssets.appIcon, size: 64),
+                icon: const BrandAppIcon(size: kAboutIconSize),
                 title: l10n.aboutTitle,
-                message: l10n.aboutMessage(kAppVersion),
+                content: const AboutContent(),
               ),
             ),
             AppListRow(

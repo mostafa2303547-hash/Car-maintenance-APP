@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#2F6FE8</color>
-    <!-- The dark theme background (AppColors bg): launch screen and the
-         window behind Flutter, so starting the app never flashes white. -->
-    <color name="splash_background">#0E1522</color>
+    <!-- The light theme background (AppColors.light bg): launch screen and
+         the window behind Flutter when the phone is in light mode. The dark
+         one is in values-night. -->
+    <color name="splash_background">#F3F6FB</color>
 </resources>

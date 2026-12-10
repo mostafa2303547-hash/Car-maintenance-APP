@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The dark theme background (AppColors.dark bg), used when the phone
+         is in dark mode, so starting the app never flashes white. -->
+    <color name="splash_background">#0E1522</color>
+</resources>

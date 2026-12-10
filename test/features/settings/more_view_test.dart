@@ -3,6 +3,7 @@ import 'package:car_maintenance/core/services/notification_permission.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/core/widgets/brand_wordmark.dart';
 import 'package:car_maintenance/features/settings/views/more_view.dart';
+import 'package:car_maintenance/features/settings/widgets/about_content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -148,21 +149,81 @@ void main() {
     expect(find.text('Welcome back'), findsOneWidget);
   });
 
-  testWidgets('About shows the 3addad app icon in the row and the dialog', (
-    tester,
-  ) async {
-    await pumpMore(tester);
-    bool isAppIcon(Widget w) =>
-        w is Image &&
-        w.image is AssetImage &&
-        (w.image as AssetImage).assetName == BrandAssets.appIcon;
-    await tester.scrollUntilVisible(find.text('Log out'), 200);
-    await tester.pumpAndSettle();
-    expect(find.byWidgetPredicate(isAppIcon), findsOneWidget);
-    await tester.tap(find.text('About 3addad'));
-    await tester.pumpAndSettle();
-    expect(find.byWidgetPredicate(isAppIcon), findsNWidgets(2));
-  });
+  /// The asset of every app icon image on screen.
+  List<String> appIconAssets(WidgetTester tester) => [
+    for (final w in tester.widgetList<Image>(
+      find.descendant(
+        of: find.byType(BrandAppIcon),
+        matching: find.byType(Image),
+      ),
+    ))
+      (w.image as AssetImage).assetName,
+  ];
+
+  for (final language in ['en', 'ar']) {
+    for (final dark in [false, true]) {
+      final mode = dark ? 'dark' : 'light';
+      testWidgets('About in $language $mode: new icon, lockup and tagline', (
+        tester,
+      ) async {
+        await pumpMore(
+          tester,
+          language: language,
+          theme: dark ? AppTheme.dark : AppTheme.light,
+        );
+        final brightness = dark ? Brightness.dark : Brightness.light;
+        final icon = BrandAssets.appIcon(brightness);
+        final about = language == 'ar' ? 'عن عدّاد' : 'About 3addad';
+        await reveal(tester, about);
+        // The row uses the new app icon for this theme.
+        expect(appIconAssets(tester), [icon]);
+
+        await tester.tap(find.text(about));
+        await tester.pumpAndSettle();
+        // The dialog: the same icon, larger, then the lockup for the
+        // language, the tagline and the version.
+        expect(appIconAssets(tester), [icon, icon]);
+        final big = tester.getSize(
+          find
+              .descendant(
+                of: find.byType(BrandAppIcon).last,
+                matching: find.byType(Image),
+              )
+              .first,
+        );
+        expect(big, const Size(kAboutIconSize, kAboutIconSize));
+        expect(find.byType(BrandWordmark), findsOneWidget);
+        final letters = tester
+            .widgetList<Image>(
+              find.descendant(
+                of: find.byType(BrandWordmark),
+                matching: find.byType(Image),
+              ),
+            )
+            .map((w) => (w.image as AssetImage).assetName);
+        expect(
+          letters,
+          containsAll([
+            BrandAssets.letters(brightness, arabic: language == 'ar'),
+            BrandAssets.mark(brightness),
+          ]),
+        );
+        expect(
+          find.text(
+            language == 'ar'
+                ? 'عدّاد. كل كيلومتر محسوب.'
+                : 'Every kilometre, counted.',
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.text(language == 'ar' ? 'الإصدار 1.0.0' : 'Version 1.0.0'),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
 
   testWidgets('shows the email and a name longer than 40 is refused', (
     tester,

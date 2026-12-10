@@ -180,11 +180,13 @@ Future<bool> showAppConfirmDialog(
   return result ?? false;
 }
 
-/// A message with one OK button (About, errors that block).
+/// A message with one OK button (About, errors that block). [content]
+/// goes under the message, such as the logo and version in About.
 Future<void> showAppMessageDialog(
   BuildContext context, {
   required String title,
-  required String message,
+  String? message,
+  Widget? content,
   Widget? icon,
 }) {
   return showDialog<void>(
@@ -194,6 +196,7 @@ Future<void> showAppMessageDialog(
       icon: icon,
       title: title,
       message: message,
+      content: content,
       actions: [
         _DialogAction(
           MaterialLocalizations.of(dialogContext).okButtonLabel,

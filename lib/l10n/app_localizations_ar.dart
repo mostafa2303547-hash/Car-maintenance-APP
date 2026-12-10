@@ -490,9 +490,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get aboutTitle => 'عن عدّاد';
 
   @override
-  String aboutMessage(String version) {
-    return 'الإصدار $version. يتابع صيانة سيارتك بالكيلومترات ويذكّرك قبل موعد كل قطعة.';
+  String aboutVersion(String version) {
+    return 'الإصدار $version';
   }
+
+  @override
+  String get aboutDescription =>
+      'يتابع صيانة سيارتك بالكيلومترات ويذكّرك قبل موعد كل قطعة.';
+
+  @override
+  String get brandTagline => 'عدّاد. كل كيلومتر محسوب.';
 
   @override
   String get logoutTitle => 'تسجيل الخروج';

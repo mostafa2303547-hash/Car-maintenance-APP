@@ -21,7 +21,7 @@ class NotificationService {
     tz.setLocalLocation(tz.getLocation(localTimezone.identifier));
 
     const settings = InitializationSettings(
-      android: AndroidInitializationSettings('ic_launcher_foreground'),
+      android: AndroidInitializationSettings('ic_notification'),
       iOS: DarwinInitializationSettings(
         requestAlertPermission: false,
         requestBadgePermission: false,

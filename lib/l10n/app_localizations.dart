@@ -962,11 +962,23 @@ abstract class AppLocalizations {
   /// **'About 3addad'**
   String get aboutTitle;
 
+  /// About dialog: the app version under the logo.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String aboutVersion(String version);
+
   /// About dialog body.
   ///
   /// In en, this message translates to:
-  /// **'Version {version}. Tracks your car\'s maintenance by kilometres and reminds you before each part is due.'**
-  String aboutMessage(String version);
+  /// **'Tracks your car\'s maintenance by kilometres and reminds you before each part is due.'**
+  String get aboutDescription;
+
+  /// The 3addad tagline under the logo on the splash screen and in About.
+  ///
+  /// In en, this message translates to:
+  /// **'Every kilometre, counted.'**
+  String get brandTagline;
 
   /// More: log out row.
   ///

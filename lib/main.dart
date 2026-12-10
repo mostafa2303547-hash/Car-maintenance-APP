@@ -18,12 +18,15 @@ import 'core/services/notification_service.dart';
 import 'core/services/reminder_scheduler.dart';
 import 'core/theme/app_scroll_behavior.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/brand_wordmark.dart';
 import 'features/home/controllers/reminder_source.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Decoded while Firebase starts, for the intro's first frame.
+  final brandImages = precacheBrandImages();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   // Offline mode: keep a copy of the user's data on the phone so the app
   // works without internet and syncs later. Must be set before any read or
@@ -51,6 +54,7 @@ Future<void> main() async {
     prefs: prefs,
   );
   await reminderScheduler.start();
+  await brandImages;
 
   runApp(
     MultiProvider(

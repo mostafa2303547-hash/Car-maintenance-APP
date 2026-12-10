@@ -488,9 +488,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutTitle => 'About 3addad';
 
   @override
-  String aboutMessage(String version) {
-    return 'Version $version. Tracks your car\'s maintenance by kilometres and reminds you before each part is due.';
+  String aboutVersion(String version) {
+    return 'Version $version';
   }
+
+  @override
+  String get aboutDescription =>
+      'Tracks your car\'s maintenance by kilometres and reminds you before each part is due.';
+
+  @override
+  String get brandTagline => 'Every kilometre, counted.';
 
   @override
   String get logoutTitle => 'Log out';

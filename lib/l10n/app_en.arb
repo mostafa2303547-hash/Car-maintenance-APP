@@ -640,15 +640,23 @@
   "@aboutTitle": {
     "description": "More: About row."
   },
-  "aboutMessage": "Version {version}. Tracks your car's maintenance by kilometres and reminds you before each part is due.",
-  "@aboutMessage": {
-    "description": "About dialog body.",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "description": "About dialog: the app version under the logo.",
     "placeholders": {
       "version": {
         "type": "String",
         "example": "1.0.0"
       }
     }
+  },
+  "aboutDescription": "Tracks your car's maintenance by kilometres and reminds you before each part is due.",
+  "@aboutDescription": {
+    "description": "About dialog body."
+  },
+  "brandTagline": "Every kilometre, counted.",
+  "@brandTagline": {
+    "description": "The 3addad tagline under the logo on the splash screen and in About."
   },
   "logoutTitle": "Log out",
   "@logoutTitle": {
