@@ -54,8 +54,25 @@ class ScanView extends StatelessWidget {
   }
 }
 
-class _ScanBody extends StatelessWidget {
+class _ScanBody extends StatefulWidget {
   const _ScanBody();
+
+  @override
+  State<_ScanBody> createState() => _ScanBodyState();
+}
+
+class _ScanBodyState extends State<_ScanBody> {
+  @override
+  void initState() {
+    super.initState();
+    // A photo taken just before Android closed the app goes straight to
+    // the confirm screen.
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      final ready = await context.read<ScanController>().recoverLostPhoto();
+      if (ready && mounted) await _confirm(context);
+    });
+  }
 
   Future<void> _confirm(BuildContext context) async {
     final controller = context.read<ScanController>();

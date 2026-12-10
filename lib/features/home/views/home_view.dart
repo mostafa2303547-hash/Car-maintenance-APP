@@ -41,9 +41,14 @@ class HomeView extends StatelessWidget {
   }
 }
 
-class _HomeBody extends StatelessWidget {
+class _HomeBody extends StatefulWidget {
   const _HomeBody();
 
+  @override
+  State<_HomeBody> createState() => _HomeBodyState();
+}
+
+class _HomeBodyState extends State<_HomeBody> {
   /// The full reminders list comes with module 3.
   static bool get _canSeeAll =>
       AppRoutes.routes.containsKey(AppRoutes.reminders);
@@ -51,11 +56,24 @@ class _HomeBody extends StatelessWidget {
   /// Opens Scan odometer for the selected car; says so when a reading is
   /// saved.
   Future<void> _scan(BuildContext context) async {
-    final saved = await Navigator.pushNamed<bool>(context, AppRoutes.scan);
-    if (saved == true && context.mounted) {
-      showAppToast(context, AppLocalizations.of(context)!.readingSaved);
+    // A second tap while Scan is opening would open it twice.
+    if (_scanOpen) return;
+    _scanOpen = true;
+    try {
+      final saved = await Navigator.of(
+        context,
+        rootNavigator: true,
+      ).pushNamed<bool>(AppRoutes.scan);
+      if (saved == true && context.mounted) {
+        showAppToast(context, AppLocalizations.of(context)!.readingSaved);
+      }
+    } finally {
+      _scanOpen = false;
     }
   }
+
+  /// True while Scan is open.
+  bool _scanOpen = false;
 
   void _addCar(BuildContext context) =>
       Navigator.pushNamed(context, AppRoutes.carForm);
@@ -99,7 +117,8 @@ class _HomeBody extends StatelessWidget {
     final weeklyKm = car.weeklyKm;
     return AppPage(
       title: car.name,
-      subtitle: weeklyKm == null
+      // Km per week is optional; nothing to show when it is empty or 0.
+      subtitle: weeklyKm == null || weeklyKm <= 0
           ? null
           : l10n.weeklyKmLine(formatNumber(weeklyKm, language)),
       leading: AppBarAction(

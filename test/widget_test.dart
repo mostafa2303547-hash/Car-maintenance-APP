@@ -6,6 +6,7 @@ import 'package:car_maintenance/core/routes/app_routes.dart';
 import 'package:car_maintenance/core/routes/main_shell.dart';
 import 'package:car_maintenance/core/services/auth_service.dart';
 import 'package:car_maintenance/core/services/notification_permission.dart';
+import 'package:car_maintenance/core/theme/app_scroll_behavior.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/core/widgets/category_icon.dart';
 import 'package:car_maintenance/features/home/controllers/reminder_source.dart';
@@ -114,6 +115,16 @@ void main() {
       Brightness.dark,
     );
     expect(find.text('Add your first car'), findsOneWidget);
+  });
+
+  testWidgets('the app turns off the Android stretch on every screen', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+    expect(app.scrollBehavior, isA<AppScrollBehavior>());
+    expect(find.byType(StretchingOverscrollIndicator), findsNothing);
+    expect(find.byType(GlowingOverscrollIndicator), findsNothing);
   });
 
   testWidgets('Services shows the Repairs and Shops tabs', (tester) async {

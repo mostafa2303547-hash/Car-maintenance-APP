@@ -193,4 +193,53 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('a photo Android kept after closing the app opens to confirm', (
+    tester,
+  ) async {
+    final scanner = FakeOdometerScanner(number: '52900')
+      ..lost = '/fake/lost.jpg';
+    await pumpScan(tester, scanner);
+    await openScan(tester);
+
+    expect(find.byType(ConfirmReadingView), findsOneWidget);
+    expect(find.widgetWithText(TextField, '52,900'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a failing reader still opens the confirm screen', (
+    tester,
+  ) async {
+    final scanner = FakeOdometerScanner(number: '52900')..readFails = true;
+    await pumpScan(tester, scanner);
+    await openScan(tester);
+
+    await tester.tap(find.text('Take photo'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ConfirmReadingView), findsOneWidget);
+    expect(
+      find.textContaining('could not detect the odometer number'),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Android back from confirm returns to Scan, then out', (
+    tester,
+  ) async {
+    await pumpScan(tester, FakeOdometerScanner(number: '52900'));
+    await openScan(tester);
+    await tester.tap(find.text('Take photo'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ConfirmReadingView), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(ConfirmReadingView), findsNothing);
+    expect(find.byType(ScanView), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('open'), findsOneWidget);
+  });
 }

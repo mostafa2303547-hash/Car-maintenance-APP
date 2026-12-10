@@ -174,4 +174,40 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('the Scan button opens Scan once, even on a double tap', (
+    tester,
+  ) async {
+    await pumpHome(tester);
+    final scan = find.text('Scan odometer');
+    await tester.tap(scan);
+    await tester.tap(scan, warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(find.byType(ScanView), findsOneWidget);
+
+    // Back on Home, Scan opens again.
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(ScanView), findsNothing);
+    await tester.tap(find.text('Scan odometer'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ScanView), findsOneWidget);
+  });
+
+  for (final weeklyKm in [null, 0]) {
+    testWidgets('km per week $weeklyKm: no "km a week" line, reminders show', (
+      tester,
+    ) async {
+      await pumpApp(
+        tester,
+        initialRoute: '/home',
+        extraRoutes: {'/home': (_) => const HomeView()},
+        cars: [testCar('c1', name: 'Toyota Corolla', weeklyKm: weeklyKm)],
+        reminders: FakeReminderSource({'c1': _reminders}),
+      );
+      expect(find.textContaining('km a week'), findsNothing);
+      expect(find.text('Engine oil'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
 }

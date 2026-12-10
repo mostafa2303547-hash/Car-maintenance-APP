@@ -142,6 +142,8 @@ class _Photo extends StatelessWidget {
           child: Image.file(
             File(path),
             fit: BoxFit.cover,
+            // Decoded small: a full camera photo can take hundreds of MB.
+            cacheWidth: 1200,
             excludeFromSemantics: true,
             errorBuilder: (_, _, _) => Center(
               child: Icon(

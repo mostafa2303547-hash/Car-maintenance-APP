@@ -357,10 +357,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldOdometer => 'Current odometer (km)';
 
   @override
-  String get fieldWeeklyKm => 'Average km per week';
+  String get fieldWeeklyKm => 'Average km per week (optional)';
 
   @override
-  String get weeklyKmHelper => 'Used to predict the date each part is due.';
+  String get weeklyKmHelper =>
+      'Leave it empty if you don\'t know. Reminders still work by km; with it, they also show a date.';
 
   @override
   String get odometerReadOnlyHelper =>

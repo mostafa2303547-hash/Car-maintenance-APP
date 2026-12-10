@@ -737,13 +737,13 @@ abstract class AppLocalizations {
   /// Text field label. Optional.
   ///
   /// In en, this message translates to:
-  /// **'Average km per week'**
+  /// **'Average km per week (optional)'**
   String get fieldWeeklyKm;
 
   /// Helper under Average km per week.
   ///
   /// In en, this message translates to:
-  /// **'Used to predict the date each part is due.'**
+  /// **'Leave it empty if you don\'t know. Reminders still work by km; with it, they also show a date.'**
   String get weeklyKmHelper;
 
   /// Helper under the read-only odometer when editing a car.

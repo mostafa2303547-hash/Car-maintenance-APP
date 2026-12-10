@@ -90,6 +90,10 @@ Finder _categoryCard(String name) =>
 
 /// Scrolls the screen's page (not a chip row) until [finder] shows.
 Future<void> _scrollTo(WidgetTester tester, Finder finder) async {
+  // On a phone the keyboard stays up after typing and covers the form;
+  // close it first, as the user would.
+  FocusManager.instance.primaryFocus?.unfocus();
+  await tester.pumpAndSettle();
   await tester.scrollUntilVisible(
     finder,
     300,

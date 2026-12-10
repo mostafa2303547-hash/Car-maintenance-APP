@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:car_maintenance/features/scan/controllers/odometer_scanner.dart';
 
 /// A phone with a pretend camera: [access] is the permission answer,
@@ -35,8 +37,28 @@ class FakeOdometerScanner implements OdometerScanner {
     return photoPath;
   }
 
+  /// A photo Android kept when it closed the app during the camera.
+  String? lost;
+
+  /// Set to make the reader throw.
+  bool readFails = false;
+
+  /// Set to make the reader never answer.
+  bool readHangs = false;
+
   @override
-  Future<String?> readNumber(String photoPath) async => number;
+  Future<String?> lostPhoto() async {
+    final path = lost;
+    lost = null;
+    return path;
+  }
+
+  @override
+  Future<String?> readNumber(String photoPath) async {
+    if (readFails) throw StateError('reader failed');
+    if (readHangs) return Completer<String?>().future;
+    return number;
+  }
 
   @override
   Future<void> openSettings() async => settingsOpened++;

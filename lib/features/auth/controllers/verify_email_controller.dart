@@ -16,16 +16,25 @@ class VerifyEmailController extends ChangeNotifier {
   VerifyEmailController(
     this._authService, {
     this.cooldown = const Duration(seconds: 60),
-  }) {
-    // The sign-up email was just sent, so resending waits a minute.
-    _startCooldown();
+    DateTime Function()? clock,
+  }) : _clock = clock ?? DateTime.now {
+    // Resending waits [cooldown] after the last email this app run sent
+    // (sign up or an earlier resend). Without one, it works at once.
+    final sentAt = _authService.verificationEmailSentAt;
+    if (sentAt != null) _readyAt = sentAt.add(cooldown);
+    _scheduleTick();
   }
 
   final AuthService _authService;
   final Duration cooldown;
+  final DateTime Function() _clock;
 
+  /// When "Resend email" works again; null when it already does. The
+  /// countdown is worked out from the clock on every tick, so it stays
+  /// right after the app was in the background (for example while the
+  /// user opened the email), when timers do not run.
+  DateTime? _readyAt;
   Timer? _timer;
-  int _secondsLeft = 0;
   bool _busy = false;
   VerifyEmailMessage? _message;
   AuthFailureCode? _error;
@@ -34,8 +43,17 @@ class VerifyEmailController extends ChangeNotifier {
   String get email => _authService.currentEmail ?? '';
 
   /// Seconds until "Resend email" works again; 0 when it does.
-  int get secondsLeft => _secondsLeft;
-  bool get canResend => _secondsLeft == 0 && !_busy;
+  int get secondsLeft {
+    final readyAt = _readyAt;
+    if (readyAt == null) return 0;
+    final left = readyAt.difference(_clock()).inMilliseconds;
+    if (left <= 0) return 0;
+    // Rounded up, so it shows 1 until the wait is really over, and never
+    // more than the full wait (if the phone's clock was moved back).
+    return ((left + 999) ~/ 1000).clamp(0, cooldown.inSeconds);
+  }
+
+  bool get canResend => secondsLeft == 0 && !_busy;
   bool get isBusy => _busy;
 
   /// The note under the buttons; null for none.
@@ -66,9 +84,13 @@ class VerifyEmailController extends ChangeNotifier {
     try {
       await _authService.sendEmailVerification();
       _message = VerifyEmailMessage.sent;
+      _error = null;
       _startCooldown();
     } on AuthFailure catch (failure) {
       _fail(failure.code);
+      // Firebase refused because emails were sent too often: wait again
+      // instead of letting the user hit the same error on every tap.
+      if (failure.code == AuthFailureCode.tooManyRequests) _startCooldown();
     } finally {
       _setBusy(false);
     }
@@ -90,16 +112,27 @@ class VerifyEmailController extends ChangeNotifier {
   }
 
   void _startCooldown() {
+    _readyAt = _clock().add(cooldown);
+    _scheduleTick();
+  }
+
+  /// One timer at a time, firing when the shown number of seconds changes;
+  /// none once the wait is over.
+  void _scheduleTick() {
     _timer?.cancel();
-    _secondsLeft = cooldown.inSeconds;
-    if (_secondsLeft == 0) return;
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      _secondsLeft--;
-      if (_secondsLeft <= 0) {
-        _secondsLeft = 0;
-        timer.cancel();
-      }
-      if (!_disposed) notifyListeners();
+    _timer = null;
+    final readyAt = _readyAt;
+    if (_disposed || readyAt == null) return;
+    final left = readyAt.difference(_clock()).inMilliseconds;
+    if (left <= 0) {
+      _readyAt = null;
+      return;
+    }
+    final untilNextSecond = left % 1000 == 0 ? 1000 : left % 1000;
+    _timer = Timer(Duration(milliseconds: untilNextSecond), () {
+      if (_disposed) return;
+      _scheduleTick();
+      notifyListeners();
     });
   }
 

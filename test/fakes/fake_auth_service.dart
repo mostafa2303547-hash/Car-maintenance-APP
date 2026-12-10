@@ -6,7 +6,15 @@ import 'package:car_maintenance/core/services/auth_service.dart';
 /// In-memory [AuthService] for controller tests. Set [nextError] to make the
 /// next call fail; [calls] records every method called, in order.
 class FakeAuthService implements AuthService {
-  FakeAuthService({Map<String, String>? users}) : users = users ?? {};
+  FakeAuthService({Map<String, String>? users, DateTime Function()? clock})
+    : users = users ?? {},
+      clock = clock ?? DateTime.now;
+
+  /// When emails are sent; tests can pass a clock they move by hand.
+  DateTime Function() clock;
+
+  @override
+  DateTime? verificationEmailSentAt;
 
   /// email -> password.
   final Map<String, String> users;
@@ -62,6 +70,7 @@ class FakeAuthService implements AuthService {
     calls.add('sendEmailVerification');
     _throwIfError();
     if (_currentEmail != null) verificationEmails.add(_currentEmail!);
+    verificationEmailSentAt = clock();
   }
 
   @override
@@ -85,6 +94,7 @@ class FakeAuthService implements AuthService {
     users[email] = password;
     unverified.add(email);
     verificationEmails.add(email);
+    verificationEmailSentAt = clock();
     _signInAs(email);
     return uidFor(email);
   }

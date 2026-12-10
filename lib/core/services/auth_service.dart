@@ -5,9 +5,17 @@ import 'auth_failure.dart';
 /// The only code that talks to Firebase Authentication (email and password).
 /// Every method throws [AuthFailure] instead of [FirebaseAuthException].
 class AuthService {
-  AuthService(this._auth);
+  AuthService(this._auth, {DateTime Function()? clock})
+    : _clock = clock ?? DateTime.now;
 
   final FirebaseAuth _auth;
+  final DateTime Function() _clock;
+  DateTime? _verificationEmailSentAt;
+
+  /// When this app run last sent a verification email (sign up or resend),
+  /// or null. The Verify email screen counts its resend wait from it, so
+  /// leaving and reopening the screen does not restart the wait.
+  DateTime? get verificationEmailSentAt => _verificationEmailSentAt;
 
   /// The signed-in user's uid, or null when signed out. Emits the current
   /// state first.
@@ -28,6 +36,7 @@ class AuthService {
       final user = _auth.currentUser;
       if (user == null) throw const AuthFailure(AuthFailureCode.unknown);
       await user.sendEmailVerification();
+      _verificationEmailSentAt = _clock();
     });
   }
 
@@ -55,6 +64,7 @@ class AuthService {
       if (user == null) throw const AuthFailure(AuthFailureCode.unknown);
       try {
         await user.sendEmailVerification();
+        _verificationEmailSentAt = _clock();
       } on FirebaseAuthException catch (_) {
         // Resent from the Verify email screen.
       }

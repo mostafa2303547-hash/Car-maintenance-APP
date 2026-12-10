@@ -470,11 +470,11 @@
   "@fieldOdometer": {
     "description": "Text field label."
   },
-  "fieldWeeklyKm": "Average km per week",
+  "fieldWeeklyKm": "Average km per week (optional)",
   "@fieldWeeklyKm": {
     "description": "Text field label. Optional."
   },
-  "weeklyKmHelper": "Used to predict the date each part is due.",
+  "weeklyKmHelper": "Leave it empty if you don't know. Reminders still work by km; with it, they also show a date.",
   "@weeklyKmHelper": {
     "description": "Helper under Average km per week."
   },

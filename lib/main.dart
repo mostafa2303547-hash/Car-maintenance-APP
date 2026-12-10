@@ -16,6 +16,7 @@ import 'core/services/auth_service.dart';
 import 'core/services/notification_permission.dart';
 import 'core/services/notification_service.dart';
 import 'core/services/reminder_scheduler.dart';
+import 'core/theme/app_scroll_behavior.dart';
 import 'core/theme/app_theme.dart';
 import 'features/home/controllers/reminder_source.dart';
 import 'firebase_options.dart';
@@ -107,6 +108,8 @@ class MyApp extends StatelessWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: themeMode,
+      // No Material 3 stretch when a list is pulled past its end on Android.
+      scrollBehavior: const AppScrollBehavior(),
       initialRoute: initialRoute,
       routes: AppRoutes.routes,
     );

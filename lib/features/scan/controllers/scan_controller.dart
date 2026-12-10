@@ -46,8 +46,12 @@ class ScanController extends ChangeNotifier {
     required CarRepository carRepository,
     required this._scanner,
     DateTime Function()? clock,
+    this.readTimeout = const Duration(seconds: 20),
   }) : _cars = carRepository,
        _clock = clock ?? DateTime.now;
+
+  /// How long the reader may take before the user types the number instead.
+  final Duration readTimeout;
 
   /// The selected car when the screen opened.
   final Car car;
@@ -158,13 +162,50 @@ class ScanController extends ChangeNotifier {
     _setReadingError(value < car.currentOdometer ? readingErrorLower : null);
   }
 
+  /// When Android closed the app while the camera was open, picks up the
+  /// photo that was taken. Returns true when it is ready for the confirm
+  /// screen.
+  Future<bool> recoverLostPhoto() async {
+    if (isBusy) return false;
+    _start();
+    try {
+      final path = await _scanner.lostPhoto();
+      if (path == null) return false;
+      await _read(path);
+      return true;
+    } catch (_) {
+      // Nothing to recover: the screen simply starts as usual.
+      return false;
+    } finally {
+      _finish();
+    }
+  }
+
   Future<bool> _readPhoto({required bool fromCamera}) async {
     final path = await _scanner.pickPhoto(fromCamera: fromCamera);
     if (path == null) return false;
-    photoPath = path;
-    detectedNumber = await _scanner.readNumber(path);
-    if (detectedNumber == null) issue = ScanIssue.noNumber;
+    await _read(path);
     return true;
+  }
+
+  /// Reads [path]. A reader that fails or never answers is treated like a
+  /// photo without a number: the confirm screen still opens so the user can
+  /// type it, instead of the photo being lost.
+  Future<void> _read(String path) async {
+    photoPath = path;
+    try {
+      detectedNumber = await _scanner
+          .readNumber(path)
+          .timeout(readTimeout, onTimeout: () => null);
+    } catch (_) {
+      detectedNumber = null;
+    }
+    // Keep only a number the field can hold.
+    final number = detectedNumber;
+    if (number != null && validateOdometer(number) != null) {
+      detectedNumber = null;
+    }
+    if (detectedNumber == null) issue = ScanIssue.noNumber;
   }
 
   void _start() {

@@ -166,6 +166,77 @@ void main() {
     expect(controller.readingError, isNull);
   });
 
+  group('crash fixes', () {
+    test(
+      'a failing reader keeps the photo and asks the user to type',
+      () async {
+        scanner.readFails = true;
+
+        expect(await controller.takePhoto(), isTrue);
+        expect(controller.photoPath, '/fake/odometer.jpg');
+        expect(controller.detectedNumber, isNull);
+        expect(controller.issue, ScanIssue.noNumber);
+        expect(controller.isBusy, isFalse);
+      },
+    );
+
+    testWidgets('a reader that never answers times out instead of hanging', (
+      tester,
+    ) async {
+      scanner.readHangs = true;
+      bool? ready;
+      controller.pickFromGallery().then((value) => ready = value);
+      await tester.pump(const Duration(seconds: 19));
+      expect(ready, isNull);
+      expect(controller.isBusy, isTrue);
+      await tester.pump(const Duration(seconds: 2));
+      expect(ready, isTrue);
+      expect(controller.issue, ScanIssue.noNumber);
+      expect(controller.isBusy, isFalse);
+    });
+
+    test('a number too long for an odometer is not offered', () async {
+      scanner.number = '12345678';
+
+      expect(await controller.takePhoto(), isTrue);
+      expect(controller.detectedNumber, isNull);
+      expect(controller.issue, ScanIssue.noNumber);
+    });
+
+    test(
+      'a photo kept by Android after closing the app is picked up',
+      () async {
+        scanner.lost = '/fake/lost.jpg';
+
+        expect(await controller.recoverLostPhoto(), isTrue);
+        expect(controller.photoPath, '/fake/lost.jpg');
+        expect(controller.detectedNumber, '50300');
+        // Only once.
+        expect(await controller.recoverLostPhoto(), isFalse);
+      },
+    );
+
+    test('nothing to recover leaves the screen as it was', () async {
+      expect(await controller.recoverLostPhoto(), isFalse);
+      expect(controller.photoPath, isNull);
+      expect(controller.issue, isNull);
+      expect(controller.isBusy, isFalse);
+    });
+
+    test('a second tap while busy does nothing', () async {
+      final first = controller.takePhoto();
+      expect(await controller.pickFromGallery(), isFalse);
+      expect(await first, isTrue);
+      expect(scanner.picks, [true]);
+    });
+
+    test('a photo finishing after the screen closed does not throw', () async {
+      final pending = controller.takePhoto();
+      controller.dispose();
+      expect(await pending, isTrue);
+    });
+  });
+
   test('closing the screen closes the reader', () {
     controller.dispose();
     expect(scanner.disposed, isTrue);

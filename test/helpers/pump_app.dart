@@ -10,6 +10,7 @@ import 'package:car_maintenance/core/models/part.dart';
 import 'package:car_maintenance/core/routes/app_routes.dart';
 import 'package:car_maintenance/core/services/auth_service.dart';
 import 'package:car_maintenance/core/services/notification_permission.dart';
+import 'package:car_maintenance/core/theme/app_scroll_behavior.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/features/home/controllers/reminder_source.dart';
 import 'package:car_maintenance/l10n/app_localizations.dart';
@@ -123,6 +124,7 @@ Future<TestApp> pumpApp(
                 .copyWith(textScaler: TextScaler.linear(textScale)),
             child: child!,
           ),
+          scrollBehavior: const AppScrollBehavior(),
           routes: routes,
           onGenerateInitialRoutes: (_) => [
             MaterialPageRoute(

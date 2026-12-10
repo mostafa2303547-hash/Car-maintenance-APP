@@ -357,10 +357,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fieldOdometer => 'قراءة العداد الحالية (كم)';
 
   @override
-  String get fieldWeeklyKm => 'متوسط الكيلومترات في الأسبوع';
+  String get fieldWeeklyKm => 'متوسط الكيلومترات في الأسبوع (اختياري)';
 
   @override
-  String get weeklyKmHelper => 'يُستخدم لتوقّع موعد كل قطعة.';
+  String get weeklyKmHelper =>
+      'اتركه فارغًا إن لم تكن تعرفه. التنبيهات تعمل بالكيلومترات، ومعه تظهر أيضًا بتاريخ.';
 
   @override
   String get odometerReadOnlyHelper => 'يتغير فقط عند حفظ قراءة جديدة.';
