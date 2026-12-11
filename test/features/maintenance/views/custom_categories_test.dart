@@ -197,6 +197,24 @@ void main() {
     expect(find.byType(AlertDialog), findsOneWidget);
   });
 
+  testWidgets('a double tap on Save adds one category and closes the dialog', (
+    tester,
+  ) async {
+    await pumpTab(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Add category'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Wipers');
+    await tester.tap(dialogButton('Save'));
+    await tester.tap(dialogButton('Save'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byType(MaintenanceScreen), findsOneWidget);
+    final cards = find.text('Wipers');
+    expect(cards, findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('rename starts with the name and changes the card', (
     tester,
   ) async {

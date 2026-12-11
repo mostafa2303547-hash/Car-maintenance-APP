@@ -3,6 +3,7 @@ import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/core/widgets/adaptive/adaptive.dart';
 import 'package:car_maintenance/features/cars/views/car_form_view.dart';
 import 'package:car_maintenance/features/cars/widgets/car_switcher_sheet.dart';
+import 'package:car_maintenance/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -68,6 +69,39 @@ void main() {
     expect(find.text('Elantra'), findsOneWidget);
     expect(app.repositories.users.user!.selectedCarId, 'car-0');
   });
+
+  for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+    for (final language in ['en', 'ar']) {
+      testWidgets('a double tap on Save adds one car and closes only the form '
+          '(${platform.name}, $language)', (tester) async {
+        final app = await pumpApp(
+          tester,
+          initialRoute: AppRoutes.carList,
+          platform: platform,
+          language: language,
+          cars: [testCar('c1', name: 'Corolla')],
+        );
+        final l10n = lookupAppLocalizations(Locale(language));
+        await tester.tap(find.byTooltip(l10n.addCar));
+        await tester.pumpAndSettle();
+        expect(find.byType(CarFormView), findsOneWidget);
+        final fields = find.byType(TextField);
+        await tester.enterText(fields.at(0), 'Elantra');
+        await tester.enterText(fields.at(1), '18900');
+        final save = find.text(l10n.saveCarButton);
+        await tester.tap(save);
+        await tester.tap(save, warnIfMissed: false);
+        await tester.pumpAndSettle();
+        expect(find.byType(CarFormView), findsNothing);
+        expect(app.repositories.cars.cars, hasLength(2));
+        // Still on My cars, with the new car.
+        expect(find.text('Elantra'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pumpAndSettle();
+      });
+    }
+  }
 
   testWidgets('invalid fields show their errors and save nothing', (
     tester,

@@ -278,9 +278,15 @@ class _TextDialogState extends State<_TextDialog> {
     super.dispose();
   }
 
+  /// True once saved: a second tap while the dialog closes must not save
+  /// again or close the screen under it.
+  bool _saved = false;
+
   void _save() {
+    if (_saved) return;
     final error = widget.onSave(_text.text);
     if (error == null) {
+      _saved = true;
       Navigator.pop(context, true);
     } else {
       setState(() => _error = error);

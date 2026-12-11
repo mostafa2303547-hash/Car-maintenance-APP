@@ -199,8 +199,13 @@ class _PartFormScreenState extends State<PartFormScreen> {
   void _save() {
     FocusScope.of(context).unfocus();
     if (!context.read<PartFormController>().save()) return;
-    showAppToast(context, AppLocalizations.of(context)!.partSavedMessage);
-    Navigator.maybePop(context);
+    final navigator = Navigator.of(context);
+    // The form closes once the part is saved, whatever happens after.
+    try {
+      showAppToast(context, AppLocalizations.of(context)!.partSavedMessage);
+    } finally {
+      navigator.pop();
+    }
   }
 
   Future<void> _delete() async {
