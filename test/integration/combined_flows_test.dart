@@ -12,7 +12,7 @@ import 'package:car_maintenance/features/maintenance/widgets/reminder_tile.dart'
 import 'package:car_maintenance/features/scan/views/confirm_reading_view.dart';
 import 'package:car_maintenance/features/scan/views/scan_view.dart';
 import 'package:car_maintenance/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../fakes/fake_odometer_scanner.dart';

@@ -1,7 +1,7 @@
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/core/widgets/brand_wordmark.dart';
 import 'package:car_maintenance/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 

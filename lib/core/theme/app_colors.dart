@@ -1,6 +1,6 @@
 // MyCar colour tokens, from the design system's tokens.json.
 // Screens never write colours: use Theme.of(context).colorScheme or context.colors.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Every colour token, for one theme. Registered as a ThemeExtension by AppTheme.
 @immutable

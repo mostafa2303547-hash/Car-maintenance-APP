@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../features/home/views/home_view.dart';
 import '../../features/maintenance/views/maintenance_view.dart';

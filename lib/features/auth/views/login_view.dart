@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/controllers/language_controller.dart';
@@ -138,7 +138,6 @@ class _LoginFormState extends State<_LoginForm> {
           isLoading: controller.isLoading,
           onPressed: _submit,
         ),
-        // TODO(2.2b): "or" divider and "Continue with Google" go here.
         const SizedBox(height: AppSpace.s2),
         if (ios)
           AuthSwitchLink(

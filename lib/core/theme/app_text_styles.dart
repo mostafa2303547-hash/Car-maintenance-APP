@@ -1,5 +1,5 @@
 // MyCar type scale, from the design system's tokens.json. One family: Cairo.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class AppText {
   static const String fontFamily = 'Cairo';

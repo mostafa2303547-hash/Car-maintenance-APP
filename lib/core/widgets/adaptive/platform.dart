@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Which look a widget takes. The same colours, type and spacing on both;
 /// only surfaces, shapes and motion change.

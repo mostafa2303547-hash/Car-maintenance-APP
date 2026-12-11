@@ -6,7 +6,7 @@ import 'package:car_maintenance/features/cars/views/car_form_view.dart';
 import 'package:car_maintenance/features/home/controllers/reminder_source.dart';
 import 'package:car_maintenance/features/home/views/home_view.dart';
 import 'package:car_maintenance/features/scan/views/scan_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/fake_odometer_scanner.dart';

@@ -4,7 +4,7 @@ Flutter app (Android and iPhone) that tracks car maintenance by odometer reading
 
 ## Tech stack
 
-- Flutter (stable channel), Dart 3, Material 3 (import `package:flutter/material.dart`)
+- Flutter 3.50 or newer (stable channel), Dart 3, Material 3 from the `material_ui` package: import `package:material_ui/material_ui.dart` (and `package:cupertino_ui/cupertino_ui.dart` for Cupertino widgets), never the deprecated `package:flutter/material.dart` or `package:flutter/cupertino.dart`
 - Architecture: MVC (see below). `provider` connects views to controllers (`ChangeNotifier`). Do not add Bloc, Riverpod or GetX.
 - Firebase Authentication (email and password) and Cloud Firestore, on the free Spark plan
 - `flutter_localizations` + `intl` with ARB files: Arabic and English, right-to-left (RTL) for Arabic

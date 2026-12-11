@@ -1,7 +1,7 @@
 // MyCar themes: dark (main) and light (option), built from the same tokens.
 // main.dart: MaterialApp(theme: AppTheme.light, darkTheme: AppTheme.dark,
 //            themeMode: ThemeMode.dark)
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
 import 'app_text_styles.dart';

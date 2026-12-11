@@ -11,7 +11,7 @@ import 'package:car_maintenance/core/widgets/adaptive/adaptive.dart';
 import 'package:car_maintenance/features/auth/widgets/password_strength_meter.dart';
 import 'package:car_maintenance/features/auth/views/login_view.dart';
 import 'package:car_maintenance/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
