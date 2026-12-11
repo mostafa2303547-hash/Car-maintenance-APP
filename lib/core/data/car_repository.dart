@@ -3,10 +3,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/car.dart';
 import '../models/odometer_reading.dart';
 import 'firestore_store.dart';
+import 'reading_repository.dart';
 
-/// Cars and their odometer readings: users/{uid}/cars/{carId} and
-/// .../readings. A reading always updates its car in the same batch, so the
-/// two live together.
+/// The user's cars: users/{uid}/cars/{carId}. Readings have their own
+/// [ReadingRepository].
 class CarRepository {
   CarRepository(this._store);
 
@@ -24,12 +24,13 @@ class CarRepository {
         );
   }
 
-  /// Saves a new car and its odometer as the first reading (manual). Adds no
-  /// parts: every category starts empty. Returns the new car's id.
+  /// Saves a new car and its odometer as the first reading (manual), in one
+  /// batch. Adds no parts: every category starts empty. Returns the new
+  /// car's id.
   String addCar(Car car) {
     final ref = _store.cars.doc();
     final batch = _store.batch()..set(ref, car.toMap());
-    _addReadingTo(
+    ReadingRepository(_store).addToBatch(
       batch,
       ref.id,
       car.currentOdometer,
@@ -41,7 +42,7 @@ class CarRepository {
   }
 
   /// Updates the car's name and weekly km. Editing a car never changes the
-  /// odometer: only [addReading] does.
+  /// odometer: only `ReadingRepository.addReading` does.
   void updateCar(Car car) {
     _store.commit(
       _store.batch()..update(_store.cars.doc(car.id), {
@@ -67,57 +68,5 @@ class CarRepository {
     }
     refs.add(_store.cars.doc(carId));
     _store.deleteAll(refs);
-  }
-
-  /// Newest first.
-  Stream<List<OdometerReading>> watchReadings(String carId) {
-    return _store
-        .readings(carId)
-        .orderBy('date', descending: true)
-        .snapshots()
-        .map(
-          (snapshot) => [
-            for (final doc in snapshot.docs)
-              OdometerReading.fromMap(doc.id, FirestoreStore.read(doc)),
-          ],
-        );
-  }
-
-  /// Saves a reading (scan or manual entry) and makes it the car's current
-  /// odometer, in one batch. Throws [ArgumentError] if [value] is lower than
-  /// the car's current odometer. The "unusually high" warning is the
-  /// controller's job.
-  void addReading(Car car, int value, ReadingSource source) {
-    if (value < car.currentOdometer) {
-      throw ArgumentError.value(
-        value,
-        'value',
-        'Lower than the current odometer (${car.currentOdometer} km)',
-      );
-    }
-    final batch = _store.batch();
-    _addReadingTo(batch, car.id, value, source, DateTime.now());
-    _store.commit(batch);
-  }
-
-  void _addReadingTo(
-    WriteBatch batch,
-    String carId,
-    int value,
-    ReadingSource source,
-    DateTime date,
-  ) {
-    final reading = OdometerReading(
-      id: '',
-      value: value,
-      date: date,
-      source: source,
-    );
-    batch
-      ..set(_store.readings(carId).doc(), reading.toMap())
-      ..update(_store.cars.doc(carId), {
-        'currentOdometer': value,
-        'lastReadingDate': date,
-      });
   }
 }

@@ -5,7 +5,9 @@ import 'package:car_maintenance/core/models/car.dart';
 import 'package:car_maintenance/core/models/odometer_reading.dart';
 
 /// In-memory [CarRepository] for controller tests. Set [watchError] to make
-/// [watchCars] fail.
+/// [watchCars] fail. Also holds the [readings], which
+/// [FakeReadingRepository] reads and writes, as both real repositories
+/// share Firestore.
 class FakeCarRepository implements CarRepository {
   FakeCarRepository({List<Car>? cars}) : cars = [...?cars];
 
@@ -55,34 +57,24 @@ class FakeCarRepository implements CarRepository {
     _emit();
   }
 
-  @override
-  Stream<List<OdometerReading>> watchReadings(String carId) async* {
-    final list = [...?readings[carId]]
-      ..sort((a, b) => b.date.compareTo(a.date));
-    yield list;
-  }
-
-  @override
-  void addReading(Car car, int value, ReadingSource source) {
-    if (value < car.currentOdometer) {
-      throw ArgumentError.value(value, 'value');
-    }
-    final now = DateTime.now();
+  /// For [FakeReadingRepository]: stores a reading and makes it the car's
+  /// odometer, like the real repository's single batch. Returns its id.
+  String storeReading(
+    String carId,
+    int value,
+    ReadingSource source,
+    DateTime date,
+  ) {
+    final id = 'reading-${_nextId++}';
     readings
-        .putIfAbsent(car.id, () => [])
-        .add(
-          OdometerReading(
-            id: 'reading-${_nextId++}',
-            value: value,
-            date: now,
-            source: source,
-          ),
-        );
-    final i = cars.indexWhere((c) => c.id == car.id);
+        .putIfAbsent(carId, () => [])
+        .add(OdometerReading(id: id, value: value, date: date, source: source));
+    final i = cars.indexWhere((c) => c.id == carId);
     if (i >= 0) {
-      cars[i] = cars[i].copyWith(currentOdometer: value, lastReadingDate: now);
+      cars[i] = cars[i].copyWith(currentOdometer: value, lastReadingDate: date);
     }
     _emit();
+    return id;
   }
 
   void _emit() => _changes.add(List.unmodifiable(cars));

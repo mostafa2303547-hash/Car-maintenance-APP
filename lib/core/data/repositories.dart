@@ -4,7 +4,9 @@ import 'car_repository.dart';
 import 'category_repository.dart';
 import 'firestore_store.dart';
 import 'part_repository.dart';
+import 'reading_repository.dart';
 import 'repair_repository.dart';
+import 'shop_repository.dart';
 import 'user_repository.dart';
 
 /// Builds a signed-in user's repositories. Provided in main.dart, so
@@ -19,10 +21,10 @@ class Repositories {
       FirestoreStore(firestore: _firestore, uid: uid);
 
   UserRepository user(String uid) => UserRepository(_store(uid));
-
   CarRepository car(String uid) => CarRepository(_store(uid));
-
-  RepairRepository repair(String uid) => RepairRepository(_store(uid));
-  PartRepository part(String uid) => PartRepository(_store(uid));
+  ReadingRepository reading(String uid) => ReadingRepository(_store(uid));
   CategoryRepository category(String uid) => CategoryRepository(_store(uid));
+  PartRepository part(String uid) => PartRepository(_store(uid));
+  RepairRepository repair(String uid) => RepairRepository(_store(uid));
+  ShopRepository shop(String uid) => ShopRepository(_store(uid));
 }

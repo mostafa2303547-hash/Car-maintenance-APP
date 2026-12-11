@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../../fakes/fake_car_repository.dart';
 import '../../../fakes/fake_odometer_scanner.dart';
+import '../../../fakes/fake_reading_repository.dart';
 
 void main() {
   final today = DateTime(2026, 12, 8, 10);
@@ -28,7 +29,7 @@ void main() {
     scanner = FakeOdometerScanner(number: '50300');
     controller = ScanController(
       car: car,
-      carRepository: cars,
+      readingRepository: FakeReadingRepository(cars),
       scanner: scanner,
       clock: () => today,
     );

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../core/data/car_repository.dart';
+import '../../../core/data/reading_repository.dart';
 import '../../../core/models/car.dart';
 import '../../../core/models/odometer_reading.dart';
 import '../../cars/car_form_validator.dart';
@@ -43,11 +43,11 @@ const readingErrorLower = 'readingLowerThan';
 class ScanController extends ChangeNotifier {
   ScanController({
     required this.car,
-    required CarRepository carRepository,
+    required ReadingRepository readingRepository,
     required this._scanner,
     DateTime Function()? clock,
     this.readTimeout = const Duration(seconds: 20),
-  }) : _cars = carRepository,
+  }) : _readings = readingRepository,
        _clock = clock ?? DateTime.now;
 
   /// How long the reader may take before the user types the number instead.
@@ -55,7 +55,7 @@ class ScanController extends ChangeNotifier {
 
   /// The selected car when the screen opened.
   final Car car;
-  final CarRepository _cars;
+  final ReadingRepository _readings;
   final OdometerScanner _scanner;
   final DateTime Function() _clock;
 
@@ -142,7 +142,7 @@ class ScanController extends ChangeNotifier {
     }
 
     try {
-      _cars.addReading(
+      _readings.addReading(
         car,
         value,
         photoPath == null ? ReadingSource.manual : ReadingSource.camera,

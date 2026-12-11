@@ -46,7 +46,9 @@ class ScanView extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (context) => ScanController(
         car: car,
-        carRepository: context.read<Repositories>().car(context.signedInUid),
+        readingRepository: context.read<Repositories>().reading(
+          context.signedInUid,
+        ),
         scanner: scanner ?? DeviceOdometerScanner(),
       ),
       child: const _ScanBody(),

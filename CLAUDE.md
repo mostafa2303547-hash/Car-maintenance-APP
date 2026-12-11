@@ -35,8 +35,8 @@ lib/
   main.dart
   core/
     models/         # AppUser, Car, Category, Part, OdometerReading, Repair, Shop
-    data/           # repositories, the only code that talks to Firebase: User, Car (cars + readings), Category, Part, Repair, Shop; firestore_store.dart holds the shared paths and helpers
-    services/       # reminder_calculator.dart, reminder_scheduler.dart, notification_service.dart, ocr_service.dart
+    data/           # repositories, the only code that talks to Firebase: User, Car, Reading, Category, Part, Repair, Shop (built by repositories.dart); firestore_store.dart holds the shared paths and helpers
+    services/       # auth_service.dart (the only code that talks to Firebase Auth; it is the auth repository), reminder_calculator.dart, reminder_scheduler.dart, notification_service.dart, ocr_service.dart
     controllers/    # app-wide controllers: AuthController, SelectedCarController, LanguageController, ThemeController
     theme/          # app_colors.dart, app_tokens.dart, app_text_styles.dart, app_theme.dart (dark + light)
     routes/         # route names and navigation

@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../fakes/fake_auth_service.dart';
 import '../../fakes/fake_car_repository.dart';
+import '../../fakes/fake_reading_repository.dart';
 import '../../fakes/fake_reminder_source.dart';
 import '../../fakes/fake_repair_repository.dart';
 import '../../fakes/fake_user_repository.dart';
@@ -150,7 +151,8 @@ void main() {
 
     test('a new reading reloads the reminders for the same car', () async {
       final before = reminders.watched.length;
-      cars.addReading(car('a'), 52500, ReadingSource.manual);
+      FakeReadingRepository(cars)
+          .addReading(car('a'), 52500, ReadingSource.manual);
       await pumpEventQueue();
       expect(reminders.watched.length, before + 1);
       expect(reminders.watched.last.currentOdometer, 52500);
