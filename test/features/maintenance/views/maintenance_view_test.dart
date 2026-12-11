@@ -1,3 +1,4 @@
+import 'package:car_maintenance/core/utils/app_localizations_delegates.dart';
 import 'package:car_maintenance/core/controllers/language_controller.dart';
 import 'package:car_maintenance/core/models/built_in_categories.dart';
 import 'package:car_maintenance/core/models/car.dart';
@@ -68,8 +69,8 @@ void main() {
           theme: theme ?? AppTheme.dark,
           locale: Locale(language),
           supportedLocales: AppLocalizations.supportedLocales,
-          // The same delegates as main.dart (flutter_localizations).
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          // The same delegates as main.dart.
+          localizationsDelegates: appLocalizationsDelegates,
           home: const MaintenanceScreen(),
         ),
       ),

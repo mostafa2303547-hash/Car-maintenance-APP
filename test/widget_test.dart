@@ -1,3 +1,4 @@
+import 'package:car_maintenance/core/utils/app_localizations_delegates.dart';
 import 'package:car_maintenance/core/controllers/language_controller.dart';
 import 'package:car_maintenance/core/controllers/selected_car_controller.dart';
 import 'package:car_maintenance/core/controllers/theme_controller.dart';
@@ -86,7 +87,7 @@ void main() {
         ],
         child: MaterialApp(
           theme: AppTheme.dark,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Directionality(textDirection: TextDirection.rtl, child: screen),
         ),

@@ -1,3 +1,4 @@
+import 'package:car_maintenance/core/utils/app_localizations_delegates.dart';
 import 'package:car_maintenance/core/controllers/language_controller.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/l10n/app_localizations.dart';
@@ -8,9 +9,9 @@ import 'package:provider/single_child_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The localization delegates the maintenance widget tests use: the same
-/// list as main.dart (AppLocalizations plus the flutter_localizations
+/// list as main.dart (AppLocalizations plus the material_ui
 /// Material, Cupertino and Widgets delegates).
-const testLocalizationsDelegates = AppLocalizations.localizationsDelegates;
+const testLocalizationsDelegates = appLocalizationsDelegates;
 
 /// Pumps [home] (or [routes] from [initialRoute]) in a MaterialApp with
 /// LanguageController and [providers] above it, in [language] and [theme],

@@ -18,6 +18,7 @@ import 'core/services/notification_service.dart';
 import 'core/services/reminder_scheduler.dart';
 import 'core/theme/app_scroll_behavior.dart';
 import 'core/theme/app_theme.dart';
+import 'core/utils/app_localizations_delegates.dart';
 import 'core/widgets/brand_wordmark.dart';
 import 'features/home/controllers/reminder_source.dart';
 import 'firebase_options.dart';
@@ -108,7 +109,7 @@ class MyApp extends StatelessWidget {
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       locale: language.locale,
       supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appLocalizationsDelegates,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: themeMode,

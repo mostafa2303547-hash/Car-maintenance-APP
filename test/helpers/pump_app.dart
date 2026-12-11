@@ -1,3 +1,4 @@
+import 'package:car_maintenance/core/utils/app_localizations_delegates.dart';
 import 'package:car_maintenance/core/controllers/auth_controller.dart';
 import 'package:car_maintenance/core/controllers/language_controller.dart';
 import 'package:car_maintenance/core/controllers/selected_car_controller.dart';
@@ -118,7 +119,7 @@ Future<TestApp> pumpApp(
           locale: context.watch<LanguageController>().locale,
           theme: (theme ?? AppTheme.dark).copyWith(platform: platform),
           supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(context)
                 .copyWith(textScaler: TextScaler.linear(textScale)),
