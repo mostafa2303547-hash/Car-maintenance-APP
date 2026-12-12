@@ -198,7 +198,7 @@ Follow the team's design system "MyCar" (https://claude.ai/artifact/UogGqtWu1trC
 
 ## Platform setup
 
-- **App ID:** chosen once in task 1.1 (`flutter create --org ...`). Never change the Android package name or iOS bundle ID afterwards; it breaks the Firebase config.
+- **App ID:** Android package name `com.carmaintenance.app` (task 1.1), iOS bundle ID `com.carmaintenance.app.ios` (task 1.6: Apple already had `com.carmaintenance.app` registered to another account). Never change either one again; it breaks the Firebase config.
 - **Firebase config files are committed:** `lib/firebase_options.dart`, `android/app/google-services.json`, `ios/Runner/GoogleService-Info.plist`. They are not secret (security rules protect the data). `flutterfire configure` generates them; never hand-edit them.
 - **Android** (task 1.1): `minSdk` 21 or higher, core library desugaring enabled (needed by `flutter_local_notifications`), and `CAMERA`, `POST_NOTIFICATIONS` and `RECEIVE_BOOT_COMPLETED` in `AndroidManifest.xml`.
 - **iOS uses Swift Package Manager, not CocoaPods.** `google_mlkit_text_recognition` only supports Swift Package Manager, so there is no `ios/Podfile` and no `pod install`: Xcode downloads the iOS packages on the first build. Never set `enable-swift-package-manager: false`. Commit the two `swiftpm/Package.resolved` files (they pin the package versions).

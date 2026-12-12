@@ -1,0 +1,5 @@
+/* Shown when the app asks for the camera (scanning the odometer). */
+"NSCameraUsageDescription" = "تُستخدم الكاميرا لقراءة عداد الكيلومترات. تبقى الصورة على هاتفك.";
+
+/* Shown when the app asks for photos (picking an odometer photo). */
+"NSPhotoLibraryUsageDescription" = "اختر صورة لعداد الكيلومترات لقراءة الرقم. تبقى الصورة على هاتفك.";

@@ -58,10 +58,11 @@ class DefaultFirebaseOptions {
   );
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDSNYONjkjPrxEZu7tkZy-7lT24H4rhmRo',
-    appId: '1:534494185201:ios:b2e9e66082250517d94b50',
+    appId: '1:534494185201:ios:880f800adf89c6fad94b50',
     messagingSenderId: '534494185201',
     projectId: 'car-maintenance-91ec7',
     storageBucket: 'car-maintenance-91ec7.firebasestorage.app',
-    iosBundleId: 'com.carmaintenance.app',
+    iosClientId: '534494185201-fkvapdejtmd2vk6jv8ediueecqtun86n.apps.googleusercontent.com',
+    iosBundleId: 'com.carmaintenance.app.ios',
   );
 }

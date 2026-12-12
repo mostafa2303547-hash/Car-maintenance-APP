@@ -12,7 +12,12 @@
           "package_name": "com.carmaintenance.app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "534494185201-fest48mef0q3e9ro03ot61k0jndgnua5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyAnXs-CX2d7EIkLpnd9H6rHaXofuRxicpA"
@@ -20,7 +25,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "534494185201-fest48mef0q3e9ro03ot61k0jndgnua5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "534494185201-54utu7mmlrp3213h6opat2a3qnqgc5il.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.carmaintenance.app"
+              }
+            }
+          ]
         }
       }
     }

@@ -1,0 +1,5 @@
+/* Shown when the app asks for the camera (scanning the odometer). */
+"NSCameraUsageDescription" = "The camera is used to read your odometer. The photo stays on your phone.";
+
+/* Shown when the app asks for photos (picking an odometer photo). */
+"NSPhotoLibraryUsageDescription" = "Pick a photo of your odometer to read the number. The photo stays on your phone.";
