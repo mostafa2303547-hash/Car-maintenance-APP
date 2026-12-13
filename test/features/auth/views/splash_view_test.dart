@@ -1,3 +1,4 @@
+import 'package:car_maintenance/core/utils/app_localizations_delegates.dart';
 import 'package:car_maintenance/core/data/repositories.dart';
 import 'package:car_maintenance/core/routes/app_routes.dart';
 import 'package:car_maintenance/core/services/auth_service.dart';
@@ -42,7 +43,7 @@ void main() {
           // The app itself is dark: the splash must still follow the phone.
           theme: AppTheme.dark,
           supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(context)
                 .copyWith(disableAnimations: reduceMotion),

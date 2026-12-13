@@ -1,3 +1,4 @@
+import 'package:car_maintenance/core/utils/app_localizations_delegates.dart';
 import 'package:car_maintenance/core/controllers/language_controller.dart';
 import 'package:car_maintenance/core/controllers/selected_car_controller.dart';
 import 'package:car_maintenance/core/models/car.dart';
@@ -73,7 +74,7 @@ void main() {
               child: child!,
             ),
             supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            localizationsDelegates: appLocalizationsDelegates,
             initialRoute: initialRoute,
             routes: {
               ...AppRoutes.routes,

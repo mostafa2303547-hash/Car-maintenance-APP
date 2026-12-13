@@ -1,3 +1,4 @@
+import 'package:car_maintenance/core/utils/app_localizations_delegates.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/core/widgets/brand_wordmark.dart';
 import 'package:car_maintenance/l10n/app_localizations.dart';
@@ -17,7 +18,7 @@ void main() {
         locale: Locale(language),
         theme: dark ? AppTheme.dark : AppTheme.light,
         supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         home: Scaffold(body: Center(child: logo)),
       ),
     );

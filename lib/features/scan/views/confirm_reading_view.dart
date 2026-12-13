@@ -46,7 +46,12 @@ class _ConfirmReadingViewState extends State<ConfirmReadingView> {
     super.dispose();
   }
 
+  /// True once the reading is saved: a second tap while the screen closes
+  /// must not save it twice or close the screen under it.
+  bool _saved = false;
+
   Future<void> _save() async {
+    if (_saved) return;
     FocusScope.of(context).unfocus();
     final controller = context.read<ScanController>();
     var result = controller.save(_reading.text);
@@ -62,6 +67,7 @@ class _ConfirmReadingViewState extends State<ConfirmReadingView> {
       result = controller.save(_reading.text, confirmed: true);
     }
     if (result == ReadingSaveResult.saved && mounted) {
+      _saved = true;
       Navigator.pop(context, true);
     }
   }

@@ -1,3 +1,4 @@
+import 'package:car_maintenance/core/utils/app_localizations_delegates.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/core/widgets/adaptive/adaptive.dart';
 import 'package:car_maintenance/l10n/app_localizations.dart';
@@ -14,7 +15,7 @@ void main() {
     return tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.dark.copyWith(platform: platform),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, app) => MediaQuery(
           data: MediaQuery.of(context).copyWith(highContrast: highContrast),

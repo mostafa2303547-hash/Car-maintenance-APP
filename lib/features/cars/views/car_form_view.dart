@@ -87,7 +87,12 @@ class _CarFormState extends State<_CarForm> {
     super.dispose();
   }
 
+  /// True once the car is saved: a second tap while the form closes must
+  /// not save it twice or close the screen under it.
+  bool _saved = false;
+
   void _save() {
+    if (_saved) return;
     FocusScope.of(context).unfocus();
     final controller = context.read<CarFormController>();
     final id = controller.save(
@@ -96,14 +101,22 @@ class _CarFormState extends State<_CarForm> {
       weeklyKm: _weeklyKm.text,
     );
     if (id == null) return;
-    if (!controller.isEditing) context.read<SelectedCarController>().select(id);
+    _saved = true;
+    final navigator = Navigator.of(context);
     final l10n = AppLocalizations.of(context)!;
-    if (widget.args.firstCar) {
-      Navigator.pushNamedAndRemoveUntil(context, AppRoutes.main, (_) => false);
-      return;
+    // The form closes once the car is saved, whatever happens after.
+    try {
+      if (!controller.isEditing) {
+        context.read<SelectedCarController>().select(id);
+      }
+      if (!widget.args.firstCar) showAppToast(context, l10n.carSaved);
+    } finally {
+      if (widget.args.firstCar) {
+        navigator.pushNamedAndRemoveUntil(AppRoutes.main, (_) => false);
+      } else {
+        navigator.pop(id);
+      }
     }
-    showAppToast(context, l10n.carSaved);
-    Navigator.pop(context, id);
   }
 
   @override
