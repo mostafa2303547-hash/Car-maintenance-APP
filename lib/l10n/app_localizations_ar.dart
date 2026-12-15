@@ -1028,4 +1028,57 @@ class AppLocalizationsAr extends AppLocalizations {
   String readingLowerThan(String km) {
     return 'لا يمكن أن تكون أقل من القراءة الحالية ($km كم).';
   }
+
+  @override
+  String get shopFormAddTitle => 'إضافة ورشة';
+
+  @override
+  String get shopFormEditTitle => 'تعديل الورشة';
+
+  @override
+  String get shopFieldName => 'اسم الورشة';
+
+  @override
+  String get shopFieldMapsUrl => 'رابط خرائط جوجل (اختياري)';
+
+  @override
+  String get shopMapsUrlHelper =>
+      'في خرائط جوجل، اضغط مشاركة وانسخ الرابط والصقه هنا.';
+
+  @override
+  String get shopFieldWorksOn => 'ما الذي تعمل عليه هذه الورشة؟';
+
+  @override
+  String get shopWorksOnLoadError =>
+      'تعذّر تحميل فئاتك المخصصة. يمكنك حفظ الورشة رغم ذلك.';
+
+  @override
+  String get shopFormSave => 'حفظ الورشة';
+
+  @override
+  String get shopSaved => 'تم حفظ الورشة';
+
+  @override
+  String get shopErrorNameEmpty => 'أدخل اسم الورشة.';
+
+  @override
+  String get shopErrorMapsUrlInvalid => 'أدخل رابطًا كاملًا يبدأ بـ https://';
+
+  @override
+  String get deleteShopButton => 'حذف الورشة';
+
+  @override
+  String deleteShopTitle(String name) {
+    return 'حذف $name؟';
+  }
+
+  @override
+  String get deleteShopMessage =>
+      'ستبقى الإصلاحات التي تمت في هذه الورشة محفوظة، لكن لن يظهر اسمها. لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get deleteShopConfirm => 'حذف';
+
+  @override
+  String get shopDeleted => 'تم حذف الورشة';
 }

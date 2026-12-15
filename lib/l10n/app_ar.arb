@@ -280,5 +280,21 @@
   "manualReadingIntro": "اكتب الرقم الظاهر على العداد.",
   "saveReadingButton": "حفظ القراءة",
   "readingCurrentHelper": "الحالية: {km} كم",
-  "readingLowerThan": "لا يمكن أن تكون أقل من القراءة الحالية ({km} كم)."
+  "readingLowerThan": "لا يمكن أن تكون أقل من القراءة الحالية ({km} كم).",
+  "shopFormAddTitle": "إضافة ورشة",
+  "shopFormEditTitle": "تعديل الورشة",
+  "shopFieldName": "اسم الورشة",
+  "shopFieldMapsUrl": "رابط خرائط جوجل (اختياري)",
+  "shopMapsUrlHelper": "في خرائط جوجل، اضغط مشاركة وانسخ الرابط والصقه هنا.",
+  "shopFieldWorksOn": "ما الذي تعمل عليه هذه الورشة؟",
+  "shopWorksOnLoadError": "تعذّر تحميل فئاتك المخصصة. يمكنك حفظ الورشة رغم ذلك.",
+  "shopFormSave": "حفظ الورشة",
+  "shopSaved": "تم حفظ الورشة",
+  "shopErrorNameEmpty": "أدخل اسم الورشة.",
+  "shopErrorMapsUrlInvalid": "أدخل رابطًا كاملًا يبدأ بـ https://",
+  "deleteShopButton": "حذف الورشة",
+  "deleteShopTitle": "حذف {name}؟",
+  "deleteShopMessage": "ستبقى الإصلاحات التي تمت في هذه الورشة محفوظة، لكن لن يظهر اسمها. لا يمكن التراجع عن ذلك.",
+  "deleteShopConfirm": "حذف",
+  "shopDeleted": "تم حذف الورشة"
 }

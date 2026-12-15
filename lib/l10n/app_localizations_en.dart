@@ -1015,4 +1015,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String readingLowerThan(String km) {
     return 'Can\'t be lower than the current reading ($km km).';
   }
+
+  @override
+  String get shopFormAddTitle => 'Add shop';
+
+  @override
+  String get shopFormEditTitle => 'Edit shop';
+
+  @override
+  String get shopFieldName => 'Shop name';
+
+  @override
+  String get shopFieldMapsUrl => 'Google Maps link (optional)';
+
+  @override
+  String get shopMapsUrlHelper =>
+      'In Google Maps, tap Share, copy the link and paste it here.';
+
+  @override
+  String get shopFieldWorksOn => 'What does this shop work on?';
+
+  @override
+  String get shopWorksOnLoadError =>
+      'Couldn\'t load your custom categories. You can still save the shop.';
+
+  @override
+  String get shopFormSave => 'Save shop';
+
+  @override
+  String get shopSaved => 'Shop saved';
+
+  @override
+  String get shopErrorNameEmpty => 'Enter the shop\'s name.';
+
+  @override
+  String get shopErrorMapsUrlInvalid =>
+      'Enter a full link that starts with https://';
+
+  @override
+  String get deleteShopButton => 'Delete shop';
+
+  @override
+  String deleteShopTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteShopMessage =>
+      'Repairs done at this shop stay saved, but won\'t show its name. This can\'t be undone.';
+
+  @override
+  String get deleteShopConfirm => 'Delete';
+
+  @override
+  String get shopDeleted => 'Shop deleted';
 }

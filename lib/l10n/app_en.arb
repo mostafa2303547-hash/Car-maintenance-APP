@@ -1340,5 +1340,74 @@
         "type": "String"
       }
     }
+  },
+  "shopFormAddTitle": "Add shop",
+  "@shopFormAddTitle": {
+    "description": "Shop form title when adding."
+  },
+  "shopFormEditTitle": "Edit shop",
+  "@shopFormEditTitle": {
+    "description": "Shop form title when editing."
+  },
+  "shopFieldName": "Shop name",
+  "@shopFieldName": {
+    "description": "Shop form: name field."
+  },
+  "shopFieldMapsUrl": "Google Maps link (optional)",
+  "@shopFieldMapsUrl": {
+    "description": "Shop form: Maps link field."
+  },
+  "shopMapsUrlHelper": "In Google Maps, tap Share, copy the link and paste it here.",
+  "@shopMapsUrlHelper": {
+    "description": "Shop form: help under the Maps link field."
+  },
+  "shopFieldWorksOn": "What does this shop work on?",
+  "@shopFieldWorksOn": {
+    "description": "Shop form: title of the category tick boxes."
+  },
+  "shopWorksOnLoadError": "Couldn't load your custom categories. You can still save the shop.",
+  "@shopWorksOnLoadError": {
+    "description": "Shop form: the custom categories failed to load."
+  },
+  "shopFormSave": "Save shop",
+  "@shopFormSave": {
+    "description": "Shop form: save button."
+  },
+  "shopSaved": "Shop saved",
+  "@shopSaved": {
+    "description": "Toast after saving a shop."
+  },
+  "shopErrorNameEmpty": "Enter the shop's name.",
+  "@shopErrorNameEmpty": {
+    "description": "Shop form error: empty name."
+  },
+  "shopErrorMapsUrlInvalid": "Enter a full link that starts with https://",
+  "@shopErrorMapsUrlInvalid": {
+    "description": "Shop form error: the Maps link is not a link."
+  },
+  "deleteShopButton": "Delete shop",
+  "@deleteShopButton": {
+    "description": "Shop form: delete row."
+  },
+  "deleteShopTitle": "Delete {name}?",
+  "@deleteShopTitle": {
+    "description": "Delete shop dialog title. name: the shop's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteShopMessage": "Repairs done at this shop stay saved, but won't show its name. This can't be undone.",
+  "@deleteShopMessage": {
+    "description": "Delete shop dialog message."
+  },
+  "deleteShopConfirm": "Delete",
+  "@deleteShopConfirm": {
+    "description": "Delete shop dialog: confirm button."
+  },
+  "shopDeleted": "Shop deleted",
+  "@shopDeleted": {
+    "description": "Toast after deleting a shop."
   }
 }

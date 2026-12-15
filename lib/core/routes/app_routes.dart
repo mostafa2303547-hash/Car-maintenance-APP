@@ -12,6 +12,7 @@ import '../../features/maintenance/views/part_form_view.dart';
 import '../../features/maintenance/views/reminders_view.dart';
 import '../../features/scan/views/scan_view.dart';
 import '../../features/settings/views/delete_account_view.dart';
+import '../../features/shops/views/shop_form_view.dart';
 import 'main_shell.dart';
 
 /// Route names for Navigator.pushNamed. Register a screen's builder in
@@ -65,5 +66,6 @@ abstract final class AppRoutes {
     partDetails: (_) => const PartDetailsView(),
     partForm: (_) => const PartFormView(),
     scan: (_) => const ScanView(),
+    shopForm: (_) => const ShopFormView(),
   };
 }

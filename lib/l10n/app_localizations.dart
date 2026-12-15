@@ -1774,6 +1774,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Can\'t be lower than the current reading ({km} km).'**
   String readingLowerThan(String km);
+
+  /// Shop form title when adding.
+  ///
+  /// In en, this message translates to:
+  /// **'Add shop'**
+  String get shopFormAddTitle;
+
+  /// Shop form title when editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit shop'**
+  String get shopFormEditTitle;
+
+  /// Shop form: name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop name'**
+  String get shopFieldName;
+
+  /// Shop form: Maps link field.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Maps link (optional)'**
+  String get shopFieldMapsUrl;
+
+  /// Shop form: help under the Maps link field.
+  ///
+  /// In en, this message translates to:
+  /// **'In Google Maps, tap Share, copy the link and paste it here.'**
+  String get shopMapsUrlHelper;
+
+  /// Shop form: title of the category tick boxes.
+  ///
+  /// In en, this message translates to:
+  /// **'What does this shop work on?'**
+  String get shopFieldWorksOn;
+
+  /// Shop form: the custom categories failed to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your custom categories. You can still save the shop.'**
+  String get shopWorksOnLoadError;
+
+  /// Shop form: save button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save shop'**
+  String get shopFormSave;
+
+  /// Toast after saving a shop.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop saved'**
+  String get shopSaved;
+
+  /// Shop form error: empty name.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the shop\'s name.'**
+  String get shopErrorNameEmpty;
+
+  /// Shop form error: the Maps link is not a link.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a full link that starts with https://'**
+  String get shopErrorMapsUrlInvalid;
+
+  /// Shop form: delete row.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete shop'**
+  String get deleteShopButton;
+
+  /// Delete shop dialog title. name: the shop's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteShopTitle(String name);
+
+  /// Delete shop dialog message.
+  ///
+  /// In en, this message translates to:
+  /// **'Repairs done at this shop stay saved, but won\'t show its name. This can\'t be undone.'**
+  String get deleteShopMessage;
+
+  /// Delete shop dialog: confirm button.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteShopConfirm;
+
+  /// Toast after deleting a shop.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop deleted'**
+  String get shopDeleted;
 }
 
 class _AppLocalizationsDelegate
