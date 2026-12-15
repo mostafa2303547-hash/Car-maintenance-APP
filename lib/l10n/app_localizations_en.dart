@@ -1069,4 +1069,94 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopDeleted => 'Shop deleted';
+
+  @override
+  String get unitEgp => 'EGP';
+
+  @override
+  String get repairFormAddTitle => 'Add repair';
+
+  @override
+  String get repairFormEditTitle => 'Edit repair';
+
+  @override
+  String get repairFieldTitle => 'What was done';
+
+  @override
+  String get repairFieldCategory => 'Category';
+
+  @override
+  String get repairFieldShop => 'Shop (optional)';
+
+  @override
+  String get repairNoShop => 'No shop';
+
+  @override
+  String get repairFieldDate => 'Date';
+
+  @override
+  String get repairFieldOdometer => 'Odometer';
+
+  @override
+  String repairOdometerHelper(String km) {
+    return 'The car is at $km km now.';
+  }
+
+  @override
+  String get repairFieldCost => 'Cost';
+
+  @override
+  String get repairFieldNotes => 'Notes (optional)';
+
+  @override
+  String get repairFormSave => 'Save repair';
+
+  @override
+  String get repairSaved => 'Repair saved';
+
+  @override
+  String get repairErrorTitleEmpty => 'Write what was done.';
+
+  @override
+  String get repairErrorCategoryMissing => 'Choose a category.';
+
+  @override
+  String get repairErrorDateMissing => 'Choose the date.';
+
+  @override
+  String get repairErrorOdometerMissing => 'Enter the odometer.';
+
+  @override
+  String get repairErrorOdometerInvalid =>
+      'Enter whole kilometres, digits only.';
+
+  @override
+  String get repairErrorCostMissing => 'Enter the cost.';
+
+  @override
+  String get repairErrorCostInvalid => 'Enter an amount like 250 or 1250.50.';
+
+  @override
+  String get deleteRepairButton => 'Delete repair';
+
+  @override
+  String deleteRepairTitle(String title) {
+    return 'Delete $title?';
+  }
+
+  @override
+  String get deleteRepairMessage =>
+      'This repair and its cost are removed. This can\'t be undone.';
+
+  @override
+  String get deleteRepairConfirm => 'Delete';
+
+  @override
+  String get repairDeleted => 'Repair deleted';
+
+  @override
+  String get repairsLoadErrorTitle => 'Couldn\'t load repairs';
+
+  @override
+  String get repairsLoadErrorMessage => 'Check your connection and try again.';
 }

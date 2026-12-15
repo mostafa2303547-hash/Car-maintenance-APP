@@ -1870,6 +1870,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shop deleted'**
   String get shopDeleted;
+
+  /// Unit after a cost field: Egyptian pounds.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP'**
+  String get unitEgp;
+
+  /// Repair form title when adding.
+  ///
+  /// In en, this message translates to:
+  /// **'Add repair'**
+  String get repairFormAddTitle;
+
+  /// Repair form title when editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit repair'**
+  String get repairFormEditTitle;
+
+  /// Repair form: title field, e.g. Brake pads.
+  ///
+  /// In en, this message translates to:
+  /// **'What was done'**
+  String get repairFieldTitle;
+
+  /// Repair form: category picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get repairFieldCategory;
+
+  /// Repair form: shop picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop (optional)'**
+  String get repairFieldShop;
+
+  /// Repair form: shop picker option for no shop.
+  ///
+  /// In en, this message translates to:
+  /// **'No shop'**
+  String get repairNoShop;
+
+  /// Repair form: date picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get repairFieldDate;
+
+  /// Repair form: odometer when the repair was done.
+  ///
+  /// In en, this message translates to:
+  /// **'Odometer'**
+  String get repairFieldOdometer;
+
+  /// Repair form: help under the odometer. km: the car's current odometer, formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The car is at {km} km now.'**
+  String repairOdometerHelper(String km);
+
+  /// Repair form: cost field.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get repairFieldCost;
+
+  /// Repair form: notes field.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get repairFieldNotes;
+
+  /// Repair form: save button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save repair'**
+  String get repairFormSave;
+
+  /// Toast after saving a repair.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair saved'**
+  String get repairSaved;
+
+  /// Repair form error: empty title.
+  ///
+  /// In en, this message translates to:
+  /// **'Write what was done.'**
+  String get repairErrorTitleEmpty;
+
+  /// Repair form error: no category.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category.'**
+  String get repairErrorCategoryMissing;
+
+  /// Repair form error: no date.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the date.'**
+  String get repairErrorDateMissing;
+
+  /// Repair form error: no odometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the odometer.'**
+  String get repairErrorOdometerMissing;
+
+  /// Repair form error: the odometer is not a whole number.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter whole kilometres, digits only.'**
+  String get repairErrorOdometerInvalid;
+
+  /// Repair form error: no cost.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the cost.'**
+  String get repairErrorCostMissing;
+
+  /// Repair form error: the cost is not an amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount like 250 or 1250.50.'**
+  String get repairErrorCostInvalid;
+
+  /// Repair form: delete row.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete repair'**
+  String get deleteRepairButton;
+
+  /// Delete repair dialog title. title: the repair's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {title}?'**
+  String deleteRepairTitle(String title);
+
+  /// Delete repair dialog message.
+  ///
+  /// In en, this message translates to:
+  /// **'This repair and its cost are removed. This can\'t be undone.'**
+  String get deleteRepairMessage;
+
+  /// Delete repair dialog: confirm button.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteRepairConfirm;
+
+  /// Toast after deleting a repair.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair deleted'**
+  String get repairDeleted;
+
+  /// Repairs: loading failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load repairs'**
+  String get repairsLoadErrorTitle;
+
+  /// Repairs: loading failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get repairsLoadErrorMessage;
 }
 
 class _AppLocalizationsDelegate

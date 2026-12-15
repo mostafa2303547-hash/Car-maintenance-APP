@@ -1081,4 +1081,94 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shopDeleted => 'تم حذف الورشة';
+
+  @override
+  String get unitEgp => 'ج.م.';
+
+  @override
+  String get repairFormAddTitle => 'إضافة إصلاح';
+
+  @override
+  String get repairFormEditTitle => 'تعديل الإصلاح';
+
+  @override
+  String get repairFieldTitle => 'ما الذي تم';
+
+  @override
+  String get repairFieldCategory => 'الفئة';
+
+  @override
+  String get repairFieldShop => 'الورشة (اختياري)';
+
+  @override
+  String get repairNoShop => 'بدون ورشة';
+
+  @override
+  String get repairFieldDate => 'التاريخ';
+
+  @override
+  String get repairFieldOdometer => 'عداد المسافة';
+
+  @override
+  String repairOdometerHelper(String km) {
+    return 'السيارة الآن عند $km كم.';
+  }
+
+  @override
+  String get repairFieldCost => 'التكلفة';
+
+  @override
+  String get repairFieldNotes => 'ملاحظات (اختياري)';
+
+  @override
+  String get repairFormSave => 'حفظ الإصلاح';
+
+  @override
+  String get repairSaved => 'تم حفظ الإصلاح';
+
+  @override
+  String get repairErrorTitleEmpty => 'اكتب ما الذي تم.';
+
+  @override
+  String get repairErrorCategoryMissing => 'اختر فئة.';
+
+  @override
+  String get repairErrorDateMissing => 'اختر التاريخ.';
+
+  @override
+  String get repairErrorOdometerMissing => 'أدخل قراءة العداد.';
+
+  @override
+  String get repairErrorOdometerInvalid =>
+      'أدخل عدد كيلومترات صحيحًا، أرقام فقط.';
+
+  @override
+  String get repairErrorCostMissing => 'أدخل التكلفة.';
+
+  @override
+  String get repairErrorCostInvalid => 'أدخل مبلغًا مثل 250 أو 1250.50.';
+
+  @override
+  String get deleteRepairButton => 'حذف الإصلاح';
+
+  @override
+  String deleteRepairTitle(String title) {
+    return 'حذف $title؟';
+  }
+
+  @override
+  String get deleteRepairMessage =>
+      'سيُحذف هذا الإصلاح وتكلفته. لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get deleteRepairConfirm => 'حذف';
+
+  @override
+  String get repairDeleted => 'تم حذف الإصلاح';
+
+  @override
+  String get repairsLoadErrorTitle => 'تعذّر تحميل الإصلاحات';
+
+  @override
+  String get repairsLoadErrorMessage => 'تحقق من اتصالك وحاول مرة أخرى.';
 }

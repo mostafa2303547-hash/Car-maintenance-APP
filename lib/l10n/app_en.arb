@@ -1409,5 +1409,127 @@
   "shopDeleted": "Shop deleted",
   "@shopDeleted": {
     "description": "Toast after deleting a shop."
+  },
+  "unitEgp": "EGP",
+  "@unitEgp": {
+    "description": "Unit after a cost field: Egyptian pounds."
+  },
+  "repairFormAddTitle": "Add repair",
+  "@repairFormAddTitle": {
+    "description": "Repair form title when adding."
+  },
+  "repairFormEditTitle": "Edit repair",
+  "@repairFormEditTitle": {
+    "description": "Repair form title when editing."
+  },
+  "repairFieldTitle": "What was done",
+  "@repairFieldTitle": {
+    "description": "Repair form: title field, e.g. Brake pads."
+  },
+  "repairFieldCategory": "Category",
+  "@repairFieldCategory": {
+    "description": "Repair form: category picker."
+  },
+  "repairFieldShop": "Shop (optional)",
+  "@repairFieldShop": {
+    "description": "Repair form: shop picker."
+  },
+  "repairNoShop": "No shop",
+  "@repairNoShop": {
+    "description": "Repair form: shop picker option for no shop."
+  },
+  "repairFieldDate": "Date",
+  "@repairFieldDate": {
+    "description": "Repair form: date picker."
+  },
+  "repairFieldOdometer": "Odometer",
+  "@repairFieldOdometer": {
+    "description": "Repair form: odometer when the repair was done."
+  },
+  "repairOdometerHelper": "The car is at {km} km now.",
+  "@repairOdometerHelper": {
+    "description": "Repair form: help under the odometer. km: the car's current odometer, formatted.",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "repairFieldCost": "Cost",
+  "@repairFieldCost": {
+    "description": "Repair form: cost field."
+  },
+  "repairFieldNotes": "Notes (optional)",
+  "@repairFieldNotes": {
+    "description": "Repair form: notes field."
+  },
+  "repairFormSave": "Save repair",
+  "@repairFormSave": {
+    "description": "Repair form: save button."
+  },
+  "repairSaved": "Repair saved",
+  "@repairSaved": {
+    "description": "Toast after saving a repair."
+  },
+  "repairErrorTitleEmpty": "Write what was done.",
+  "@repairErrorTitleEmpty": {
+    "description": "Repair form error: empty title."
+  },
+  "repairErrorCategoryMissing": "Choose a category.",
+  "@repairErrorCategoryMissing": {
+    "description": "Repair form error: no category."
+  },
+  "repairErrorDateMissing": "Choose the date.",
+  "@repairErrorDateMissing": {
+    "description": "Repair form error: no date."
+  },
+  "repairErrorOdometerMissing": "Enter the odometer.",
+  "@repairErrorOdometerMissing": {
+    "description": "Repair form error: no odometer."
+  },
+  "repairErrorOdometerInvalid": "Enter whole kilometres, digits only.",
+  "@repairErrorOdometerInvalid": {
+    "description": "Repair form error: the odometer is not a whole number."
+  },
+  "repairErrorCostMissing": "Enter the cost.",
+  "@repairErrorCostMissing": {
+    "description": "Repair form error: no cost."
+  },
+  "repairErrorCostInvalid": "Enter an amount like 250 or 1250.50.",
+  "@repairErrorCostInvalid": {
+    "description": "Repair form error: the cost is not an amount."
+  },
+  "deleteRepairButton": "Delete repair",
+  "@deleteRepairButton": {
+    "description": "Repair form: delete row."
+  },
+  "deleteRepairTitle": "Delete {title}?",
+  "@deleteRepairTitle": {
+    "description": "Delete repair dialog title. title: the repair's title.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRepairMessage": "This repair and its cost are removed. This can't be undone.",
+  "@deleteRepairMessage": {
+    "description": "Delete repair dialog message."
+  },
+  "deleteRepairConfirm": "Delete",
+  "@deleteRepairConfirm": {
+    "description": "Delete repair dialog: confirm button."
+  },
+  "repairDeleted": "Repair deleted",
+  "@repairDeleted": {
+    "description": "Toast after deleting a repair."
+  },
+  "repairsLoadErrorTitle": "Couldn't load repairs",
+  "@repairsLoadErrorTitle": {
+    "description": "Repairs: loading failed."
+  },
+  "repairsLoadErrorMessage": "Check your connection and try again.",
+  "@repairsLoadErrorMessage": {
+    "description": "Repairs: loading failed."
   }
 }

@@ -11,6 +11,7 @@ import '../../features/maintenance/views/part_details_view.dart';
 import '../../features/maintenance/views/part_form_view.dart';
 import '../../features/maintenance/views/reminders_view.dart';
 import '../../features/scan/views/scan_view.dart';
+import '../../features/repairs/views/repair_form_view.dart';
 import '../../features/settings/views/delete_account_view.dart';
 import '../../features/shops/views/shop_form_view.dart';
 import 'main_shell.dart';
@@ -66,6 +67,7 @@ abstract final class AppRoutes {
     partDetails: (_) => const PartDetailsView(),
     partForm: (_) => const PartFormView(),
     scan: (_) => const ScanView(),
+    repairForm: (_) => const RepairFormView(),
     shopForm: (_) => const ShopFormView(),
   };
 }
