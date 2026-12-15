@@ -1774,6 +1774,444 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Can\'t be lower than the current reading ({km} km).'**
   String readingLowerThan(String km);
+
+  /// Shop form title when adding.
+  ///
+  /// In en, this message translates to:
+  /// **'Add shop'**
+  String get shopFormAddTitle;
+
+  /// Shop form title when editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit shop'**
+  String get shopFormEditTitle;
+
+  /// Shop form: name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop name'**
+  String get shopFieldName;
+
+  /// Shop form: Maps link field.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Maps link (optional)'**
+  String get shopFieldMapsUrl;
+
+  /// Shop form: help under the Maps link field.
+  ///
+  /// In en, this message translates to:
+  /// **'In Google Maps, tap Share, copy the link and paste it here.'**
+  String get shopMapsUrlHelper;
+
+  /// Shop form: title of the category tick boxes.
+  ///
+  /// In en, this message translates to:
+  /// **'What does this shop work on?'**
+  String get shopFieldWorksOn;
+
+  /// Shop form: the custom categories failed to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your custom categories. You can still save the shop.'**
+  String get shopWorksOnLoadError;
+
+  /// Shop form: save button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save shop'**
+  String get shopFormSave;
+
+  /// Toast after saving a shop.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop saved'**
+  String get shopSaved;
+
+  /// Shop form error: empty name.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the shop\'s name.'**
+  String get shopErrorNameEmpty;
+
+  /// Shop form error: the Maps link is not a link.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a full link that starts with https://'**
+  String get shopErrorMapsUrlInvalid;
+
+  /// Shop form: delete row.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete shop'**
+  String get deleteShopButton;
+
+  /// Delete shop dialog title. name: the shop's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteShopTitle(String name);
+
+  /// Delete shop dialog message.
+  ///
+  /// In en, this message translates to:
+  /// **'Repairs done at this shop stay saved, but won\'t show its name. This can\'t be undone.'**
+  String get deleteShopMessage;
+
+  /// Delete shop dialog: confirm button.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteShopConfirm;
+
+  /// Toast after deleting a shop.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop deleted'**
+  String get shopDeleted;
+
+  /// Unit after a cost field: Egyptian pounds.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP'**
+  String get unitEgp;
+
+  /// Repair form title when adding.
+  ///
+  /// In en, this message translates to:
+  /// **'Add repair'**
+  String get repairFormAddTitle;
+
+  /// Repair form title when editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit repair'**
+  String get repairFormEditTitle;
+
+  /// Repair form: title field, e.g. Brake pads.
+  ///
+  /// In en, this message translates to:
+  /// **'What was done'**
+  String get repairFieldTitle;
+
+  /// Repair form: category picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get repairFieldCategory;
+
+  /// Repair form: shop picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop (optional)'**
+  String get repairFieldShop;
+
+  /// Repair form: shop picker option for no shop.
+  ///
+  /// In en, this message translates to:
+  /// **'No shop'**
+  String get repairNoShop;
+
+  /// Repair form: date picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get repairFieldDate;
+
+  /// Repair form: odometer when the repair was done.
+  ///
+  /// In en, this message translates to:
+  /// **'Odometer'**
+  String get repairFieldOdometer;
+
+  /// Repair form: help under the odometer. km: the car's current odometer, formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The car is at {km} km now.'**
+  String repairOdometerHelper(String km);
+
+  /// Repair form: cost field.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get repairFieldCost;
+
+  /// Repair form: notes field.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get repairFieldNotes;
+
+  /// Repair form: save button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save repair'**
+  String get repairFormSave;
+
+  /// Toast after saving a repair.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair saved'**
+  String get repairSaved;
+
+  /// Repair form error: empty title.
+  ///
+  /// In en, this message translates to:
+  /// **'Write what was done.'**
+  String get repairErrorTitleEmpty;
+
+  /// Repair form error: no category.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category.'**
+  String get repairErrorCategoryMissing;
+
+  /// Repair form error: no date.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the date.'**
+  String get repairErrorDateMissing;
+
+  /// Repair form error: no odometer.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the odometer.'**
+  String get repairErrorOdometerMissing;
+
+  /// Repair form error: the odometer is not a whole number.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter whole kilometres, digits only.'**
+  String get repairErrorOdometerInvalid;
+
+  /// Repair form error: no cost.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the cost.'**
+  String get repairErrorCostMissing;
+
+  /// Repair form error: the cost is not an amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount like 250 or 1250.50.'**
+  String get repairErrorCostInvalid;
+
+  /// Repair form: delete row.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete repair'**
+  String get deleteRepairButton;
+
+  /// Delete repair dialog title. title: the repair's title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {title}?'**
+  String deleteRepairTitle(String title);
+
+  /// Delete repair dialog message.
+  ///
+  /// In en, this message translates to:
+  /// **'This repair and its cost are removed. This can\'t be undone.'**
+  String get deleteRepairMessage;
+
+  /// Delete repair dialog: confirm button.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteRepairConfirm;
+
+  /// Toast after deleting a repair.
+  ///
+  /// In en, this message translates to:
+  /// **'Repair deleted'**
+  String get repairDeleted;
+
+  /// Repairs: loading failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load repairs'**
+  String get repairsLoadErrorTitle;
+
+  /// Repairs: loading failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get repairsLoadErrorMessage;
+
+  /// Repairs tab: card with the total cost of the repairs shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Total repair cost'**
+  String get repairsTotalTitle;
+
+  /// Repairs tab: card with this year's cost of the repairs shown.
+  ///
+  /// In en, this message translates to:
+  /// **'This year'**
+  String get repairsThisYearTitle;
+
+  /// Repairs tab: number of repairs under a total.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No repairs} =1{1 repair} other{{count} repairs}}'**
+  String repairsCount(int count);
+
+  /// Repairs tab: search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by title or shop'**
+  String get repairsSearchLabel;
+
+  /// Repairs tab: button and sheet title for date, cost and shop filters.
+  ///
+  /// In en, this message translates to:
+  /// **'More filters'**
+  String get repairsMoreFilters;
+
+  /// Repairs tab: More filters button when some are set. count: how many, formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'More filters ({count})'**
+  String repairsMoreFiltersCount(String count);
+
+  /// Repairs tab: clears the search and every filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get repairsClearFilters;
+
+  /// Repairs tab: the search and filters match nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching repairs'**
+  String get repairsNoMatchTitle;
+
+  /// Repairs tab: the search and filters match nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another search or clear the filters.'**
+  String get repairsNoMatchMessage;
+
+  /// More filters: date range field.
+  ///
+  /// In en, this message translates to:
+  /// **'Date range'**
+  String get repairsFilterDateRange;
+
+  /// More filters: chosen date range. from, to: formatted dates.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String repairsDateRangeValue(String from, String to);
+
+  /// More filters: lowest cost.
+  ///
+  /// In en, this message translates to:
+  /// **'Min cost'**
+  String get repairsFilterMinCost;
+
+  /// More filters: highest cost.
+  ///
+  /// In en, this message translates to:
+  /// **'Max cost'**
+  String get repairsFilterMaxCost;
+
+  /// More filters error: the cost range is reversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Min can\'t be above max.'**
+  String get repairsCostRangeInvalid;
+
+  /// More filters: shop field.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get repairsFilterShop;
+
+  /// More filters: no shop filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Any shop'**
+  String get repairsFilterAnyShop;
+
+  /// More filters: apply button.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get repairsApplyFilters;
+
+  /// More filters: clears the date, cost and shop filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get repairsResetFilters;
+
+  /// Shops tab: button that opens the shop's Google Maps link.
+  ///
+  /// In en, this message translates to:
+  /// **'Maps'**
+  String get shopOpenMaps;
+
+  /// Toast when the Maps link can't be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the Maps link.'**
+  String get shopMapsFailed;
+
+  /// Shops tab: a shop with no ticked categories.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories chosen'**
+  String get shopWorksOnNothing;
+
+  /// Separator between category names on a shop card.
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get shopWorksOnSeparator;
+
+  /// Shops tab: loading failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load shops'**
+  String get shopsLoadErrorTitle;
+
+  /// Repairs tab: expandable card with spending charts.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending insights'**
+  String get insightsTitle;
+
+  /// Spending insights subtitle. amount: total of the filtered repairs, formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} for the repairs shown'**
+  String insightsSubtitle(String amount);
+
+  /// Spending insights: chart by month.
+  ///
+  /// In en, this message translates to:
+  /// **'By month'**
+  String get insightsByMonth;
+
+  /// Spending insights: chart by category.
+  ///
+  /// In en, this message translates to:
+  /// **'By category'**
+  String get insightsByCategory;
+
+  /// Spending insights: chart by shop.
+  ///
+  /// In en, this message translates to:
+  /// **'By shop'**
+  String get insightsByShop;
+
+  /// Spending insights: a chart's total. amount: formatted EGP.
+  ///
+  /// In en, this message translates to:
+  /// **'Total {amount}'**
+  String insightsTotal(String amount);
 }
 
 class _AppLocalizationsDelegate

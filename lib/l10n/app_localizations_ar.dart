@@ -1028,4 +1028,255 @@ class AppLocalizationsAr extends AppLocalizations {
   String readingLowerThan(String km) {
     return 'لا يمكن أن تكون أقل من القراءة الحالية ($km كم).';
   }
+
+  @override
+  String get shopFormAddTitle => 'إضافة ورشة';
+
+  @override
+  String get shopFormEditTitle => 'تعديل الورشة';
+
+  @override
+  String get shopFieldName => 'اسم الورشة';
+
+  @override
+  String get shopFieldMapsUrl => 'رابط خرائط جوجل (اختياري)';
+
+  @override
+  String get shopMapsUrlHelper =>
+      'في خرائط جوجل، اضغط مشاركة وانسخ الرابط والصقه هنا.';
+
+  @override
+  String get shopFieldWorksOn => 'ما الذي تعمل عليه هذه الورشة؟';
+
+  @override
+  String get shopWorksOnLoadError =>
+      'تعذّر تحميل فئاتك المخصصة. يمكنك حفظ الورشة رغم ذلك.';
+
+  @override
+  String get shopFormSave => 'حفظ الورشة';
+
+  @override
+  String get shopSaved => 'تم حفظ الورشة';
+
+  @override
+  String get shopErrorNameEmpty => 'أدخل اسم الورشة.';
+
+  @override
+  String get shopErrorMapsUrlInvalid => 'أدخل رابطًا كاملًا يبدأ بـ https://';
+
+  @override
+  String get deleteShopButton => 'حذف الورشة';
+
+  @override
+  String deleteShopTitle(String name) {
+    return 'حذف $name؟';
+  }
+
+  @override
+  String get deleteShopMessage =>
+      'ستبقى الإصلاحات التي تمت في هذه الورشة محفوظة، لكن لن يظهر اسمها. لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get deleteShopConfirm => 'حذف';
+
+  @override
+  String get shopDeleted => 'تم حذف الورشة';
+
+  @override
+  String get unitEgp => 'ج.م.';
+
+  @override
+  String get repairFormAddTitle => 'إضافة إصلاح';
+
+  @override
+  String get repairFormEditTitle => 'تعديل الإصلاح';
+
+  @override
+  String get repairFieldTitle => 'ما الذي تم';
+
+  @override
+  String get repairFieldCategory => 'الفئة';
+
+  @override
+  String get repairFieldShop => 'الورشة (اختياري)';
+
+  @override
+  String get repairNoShop => 'بدون ورشة';
+
+  @override
+  String get repairFieldDate => 'التاريخ';
+
+  @override
+  String get repairFieldOdometer => 'عداد المسافة';
+
+  @override
+  String repairOdometerHelper(String km) {
+    return 'السيارة الآن عند $km كم.';
+  }
+
+  @override
+  String get repairFieldCost => 'التكلفة';
+
+  @override
+  String get repairFieldNotes => 'ملاحظات (اختياري)';
+
+  @override
+  String get repairFormSave => 'حفظ الإصلاح';
+
+  @override
+  String get repairSaved => 'تم حفظ الإصلاح';
+
+  @override
+  String get repairErrorTitleEmpty => 'اكتب ما الذي تم.';
+
+  @override
+  String get repairErrorCategoryMissing => 'اختر فئة.';
+
+  @override
+  String get repairErrorDateMissing => 'اختر التاريخ.';
+
+  @override
+  String get repairErrorOdometerMissing => 'أدخل قراءة العداد.';
+
+  @override
+  String get repairErrorOdometerInvalid =>
+      'أدخل عدد كيلومترات صحيحًا، أرقام فقط.';
+
+  @override
+  String get repairErrorCostMissing => 'أدخل التكلفة.';
+
+  @override
+  String get repairErrorCostInvalid => 'أدخل مبلغًا مثل 250 أو 1250.50.';
+
+  @override
+  String get deleteRepairButton => 'حذف الإصلاح';
+
+  @override
+  String deleteRepairTitle(String title) {
+    return 'حذف $title؟';
+  }
+
+  @override
+  String get deleteRepairMessage =>
+      'سيُحذف هذا الإصلاح وتكلفته. لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get deleteRepairConfirm => 'حذف';
+
+  @override
+  String get repairDeleted => 'تم حذف الإصلاح';
+
+  @override
+  String get repairsLoadErrorTitle => 'تعذّر تحميل الإصلاحات';
+
+  @override
+  String get repairsLoadErrorMessage => 'تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get repairsTotalTitle => 'إجمالي تكلفة الإصلاحات';
+
+  @override
+  String get repairsThisYearTitle => 'هذا العام';
+
+  @override
+  String repairsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إصلاح',
+      many: '$count إصلاحًا',
+      few: '$count إصلاحات',
+      two: 'إصلاحان',
+      one: 'إصلاح واحد',
+      zero: 'لا توجد إصلاحات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repairsSearchLabel => 'ابحث بالعنوان أو الورشة';
+
+  @override
+  String get repairsMoreFilters => 'فلاتر إضافية';
+
+  @override
+  String repairsMoreFiltersCount(String count) {
+    return 'فلاتر إضافية ($count)';
+  }
+
+  @override
+  String get repairsClearFilters => 'مسح الفلاتر';
+
+  @override
+  String get repairsNoMatchTitle => 'لا توجد إصلاحات مطابقة';
+
+  @override
+  String get repairsNoMatchMessage => 'جرّب بحثًا آخر أو امسح الفلاتر.';
+
+  @override
+  String get repairsFilterDateRange => 'الفترة';
+
+  @override
+  String repairsDateRangeValue(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get repairsFilterMinCost => 'أقل تكلفة';
+
+  @override
+  String get repairsFilterMaxCost => 'أعلى تكلفة';
+
+  @override
+  String get repairsCostRangeInvalid =>
+      'لا يمكن أن تكون أقل تكلفة أكبر من أعلى تكلفة.';
+
+  @override
+  String get repairsFilterShop => 'الورشة';
+
+  @override
+  String get repairsFilterAnyShop => 'أي ورشة';
+
+  @override
+  String get repairsApplyFilters => 'تطبيق';
+
+  @override
+  String get repairsResetFilters => 'إعادة ضبط';
+
+  @override
+  String get shopOpenMaps => 'الخريطة';
+
+  @override
+  String get shopMapsFailed => 'تعذّر فتح رابط الخريطة.';
+
+  @override
+  String get shopWorksOnNothing => 'لم تُحدَّد فئات';
+
+  @override
+  String get shopWorksOnSeparator => '، ';
+
+  @override
+  String get shopsLoadErrorTitle => 'تعذّر تحميل الورش';
+
+  @override
+  String get insightsTitle => 'تحليل الإنفاق';
+
+  @override
+  String insightsSubtitle(String amount) {
+    return '$amount للإصلاحات المعروضة';
+  }
+
+  @override
+  String get insightsByMonth => 'حسب الشهر';
+
+  @override
+  String get insightsByCategory => 'حسب الفئة';
+
+  @override
+  String get insightsByShop => 'حسب الورشة';
+
+  @override
+  String insightsTotal(String amount) {
+    return 'الإجمالي $amount';
+  }
 }

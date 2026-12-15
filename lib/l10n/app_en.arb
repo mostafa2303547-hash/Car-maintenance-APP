@@ -1340,5 +1340,341 @@
         "type": "String"
       }
     }
+  },
+  "shopFormAddTitle": "Add shop",
+  "@shopFormAddTitle": {
+    "description": "Shop form title when adding."
+  },
+  "shopFormEditTitle": "Edit shop",
+  "@shopFormEditTitle": {
+    "description": "Shop form title when editing."
+  },
+  "shopFieldName": "Shop name",
+  "@shopFieldName": {
+    "description": "Shop form: name field."
+  },
+  "shopFieldMapsUrl": "Google Maps link (optional)",
+  "@shopFieldMapsUrl": {
+    "description": "Shop form: Maps link field."
+  },
+  "shopMapsUrlHelper": "In Google Maps, tap Share, copy the link and paste it here.",
+  "@shopMapsUrlHelper": {
+    "description": "Shop form: help under the Maps link field."
+  },
+  "shopFieldWorksOn": "What does this shop work on?",
+  "@shopFieldWorksOn": {
+    "description": "Shop form: title of the category tick boxes."
+  },
+  "shopWorksOnLoadError": "Couldn't load your custom categories. You can still save the shop.",
+  "@shopWorksOnLoadError": {
+    "description": "Shop form: the custom categories failed to load."
+  },
+  "shopFormSave": "Save shop",
+  "@shopFormSave": {
+    "description": "Shop form: save button."
+  },
+  "shopSaved": "Shop saved",
+  "@shopSaved": {
+    "description": "Toast after saving a shop."
+  },
+  "shopErrorNameEmpty": "Enter the shop's name.",
+  "@shopErrorNameEmpty": {
+    "description": "Shop form error: empty name."
+  },
+  "shopErrorMapsUrlInvalid": "Enter a full link that starts with https://",
+  "@shopErrorMapsUrlInvalid": {
+    "description": "Shop form error: the Maps link is not a link."
+  },
+  "deleteShopButton": "Delete shop",
+  "@deleteShopButton": {
+    "description": "Shop form: delete row."
+  },
+  "deleteShopTitle": "Delete {name}?",
+  "@deleteShopTitle": {
+    "description": "Delete shop dialog title. name: the shop's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteShopMessage": "Repairs done at this shop stay saved, but won't show its name. This can't be undone.",
+  "@deleteShopMessage": {
+    "description": "Delete shop dialog message."
+  },
+  "deleteShopConfirm": "Delete",
+  "@deleteShopConfirm": {
+    "description": "Delete shop dialog: confirm button."
+  },
+  "shopDeleted": "Shop deleted",
+  "@shopDeleted": {
+    "description": "Toast after deleting a shop."
+  },
+  "unitEgp": "EGP",
+  "@unitEgp": {
+    "description": "Unit after a cost field: Egyptian pounds."
+  },
+  "repairFormAddTitle": "Add repair",
+  "@repairFormAddTitle": {
+    "description": "Repair form title when adding."
+  },
+  "repairFormEditTitle": "Edit repair",
+  "@repairFormEditTitle": {
+    "description": "Repair form title when editing."
+  },
+  "repairFieldTitle": "What was done",
+  "@repairFieldTitle": {
+    "description": "Repair form: title field, e.g. Brake pads."
+  },
+  "repairFieldCategory": "Category",
+  "@repairFieldCategory": {
+    "description": "Repair form: category picker."
+  },
+  "repairFieldShop": "Shop (optional)",
+  "@repairFieldShop": {
+    "description": "Repair form: shop picker."
+  },
+  "repairNoShop": "No shop",
+  "@repairNoShop": {
+    "description": "Repair form: shop picker option for no shop."
+  },
+  "repairFieldDate": "Date",
+  "@repairFieldDate": {
+    "description": "Repair form: date picker."
+  },
+  "repairFieldOdometer": "Odometer",
+  "@repairFieldOdometer": {
+    "description": "Repair form: odometer when the repair was done."
+  },
+  "repairOdometerHelper": "The car is at {km} km now.",
+  "@repairOdometerHelper": {
+    "description": "Repair form: help under the odometer. km: the car's current odometer, formatted.",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "repairFieldCost": "Cost",
+  "@repairFieldCost": {
+    "description": "Repair form: cost field."
+  },
+  "repairFieldNotes": "Notes (optional)",
+  "@repairFieldNotes": {
+    "description": "Repair form: notes field."
+  },
+  "repairFormSave": "Save repair",
+  "@repairFormSave": {
+    "description": "Repair form: save button."
+  },
+  "repairSaved": "Repair saved",
+  "@repairSaved": {
+    "description": "Toast after saving a repair."
+  },
+  "repairErrorTitleEmpty": "Write what was done.",
+  "@repairErrorTitleEmpty": {
+    "description": "Repair form error: empty title."
+  },
+  "repairErrorCategoryMissing": "Choose a category.",
+  "@repairErrorCategoryMissing": {
+    "description": "Repair form error: no category."
+  },
+  "repairErrorDateMissing": "Choose the date.",
+  "@repairErrorDateMissing": {
+    "description": "Repair form error: no date."
+  },
+  "repairErrorOdometerMissing": "Enter the odometer.",
+  "@repairErrorOdometerMissing": {
+    "description": "Repair form error: no odometer."
+  },
+  "repairErrorOdometerInvalid": "Enter whole kilometres, digits only.",
+  "@repairErrorOdometerInvalid": {
+    "description": "Repair form error: the odometer is not a whole number."
+  },
+  "repairErrorCostMissing": "Enter the cost.",
+  "@repairErrorCostMissing": {
+    "description": "Repair form error: no cost."
+  },
+  "repairErrorCostInvalid": "Enter an amount like 250 or 1250.50.",
+  "@repairErrorCostInvalid": {
+    "description": "Repair form error: the cost is not an amount."
+  },
+  "deleteRepairButton": "Delete repair",
+  "@deleteRepairButton": {
+    "description": "Repair form: delete row."
+  },
+  "deleteRepairTitle": "Delete {title}?",
+  "@deleteRepairTitle": {
+    "description": "Delete repair dialog title. title: the repair's title.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRepairMessage": "This repair and its cost are removed. This can't be undone.",
+  "@deleteRepairMessage": {
+    "description": "Delete repair dialog message."
+  },
+  "deleteRepairConfirm": "Delete",
+  "@deleteRepairConfirm": {
+    "description": "Delete repair dialog: confirm button."
+  },
+  "repairDeleted": "Repair deleted",
+  "@repairDeleted": {
+    "description": "Toast after deleting a repair."
+  },
+  "repairsLoadErrorTitle": "Couldn't load repairs",
+  "@repairsLoadErrorTitle": {
+    "description": "Repairs: loading failed."
+  },
+  "repairsLoadErrorMessage": "Check your connection and try again.",
+  "@repairsLoadErrorMessage": {
+    "description": "Repairs: loading failed."
+  },
+  "repairsTotalTitle": "Total repair cost",
+  "@repairsTotalTitle": {
+    "description": "Repairs tab: card with the total cost of the repairs shown."
+  },
+  "repairsThisYearTitle": "This year",
+  "@repairsThisYearTitle": {
+    "description": "Repairs tab: card with this year's cost of the repairs shown."
+  },
+  "repairsCount": "{count, plural, =0{No repairs} =1{1 repair} other{{count} repairs}}",
+  "@repairsCount": {
+    "description": "Repairs tab: number of repairs under a total.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "repairsSearchLabel": "Search by title or shop",
+  "@repairsSearchLabel": {
+    "description": "Repairs tab: search field."
+  },
+  "repairsMoreFilters": "More filters",
+  "@repairsMoreFilters": {
+    "description": "Repairs tab: button and sheet title for date, cost and shop filters."
+  },
+  "repairsMoreFiltersCount": "More filters ({count})",
+  "@repairsMoreFiltersCount": {
+    "description": "Repairs tab: More filters button when some are set. count: how many, formatted.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "repairsClearFilters": "Clear filters",
+  "@repairsClearFilters": {
+    "description": "Repairs tab: clears the search and every filter."
+  },
+  "repairsNoMatchTitle": "No matching repairs",
+  "@repairsNoMatchTitle": {
+    "description": "Repairs tab: the search and filters match nothing."
+  },
+  "repairsNoMatchMessage": "Try another search or clear the filters.",
+  "@repairsNoMatchMessage": {
+    "description": "Repairs tab: the search and filters match nothing."
+  },
+  "repairsFilterDateRange": "Date range",
+  "@repairsFilterDateRange": {
+    "description": "More filters: date range field."
+  },
+  "repairsDateRangeValue": "{from} – {to}",
+  "@repairsDateRangeValue": {
+    "description": "More filters: chosen date range. from, to: formatted dates.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "repairsFilterMinCost": "Min cost",
+  "@repairsFilterMinCost": {
+    "description": "More filters: lowest cost."
+  },
+  "repairsFilterMaxCost": "Max cost",
+  "@repairsFilterMaxCost": {
+    "description": "More filters: highest cost."
+  },
+  "repairsCostRangeInvalid": "Min can't be above max.",
+  "@repairsCostRangeInvalid": {
+    "description": "More filters error: the cost range is reversed."
+  },
+  "repairsFilterShop": "Shop",
+  "@repairsFilterShop": {
+    "description": "More filters: shop field."
+  },
+  "repairsFilterAnyShop": "Any shop",
+  "@repairsFilterAnyShop": {
+    "description": "More filters: no shop filter."
+  },
+  "repairsApplyFilters": "Apply",
+  "@repairsApplyFilters": {
+    "description": "More filters: apply button."
+  },
+  "repairsResetFilters": "Reset",
+  "@repairsResetFilters": {
+    "description": "More filters: clears the date, cost and shop filters."
+  },
+  "shopOpenMaps": "Maps",
+  "@shopOpenMaps": {
+    "description": "Shops tab: button that opens the shop's Google Maps link."
+  },
+  "shopMapsFailed": "Couldn't open the Maps link.",
+  "@shopMapsFailed": {
+    "description": "Toast when the Maps link can't be opened."
+  },
+  "shopWorksOnNothing": "No categories chosen",
+  "@shopWorksOnNothing": {
+    "description": "Shops tab: a shop with no ticked categories."
+  },
+  "shopWorksOnSeparator": ", ",
+  "@shopWorksOnSeparator": {
+    "description": "Separator between category names on a shop card."
+  },
+  "shopsLoadErrorTitle": "Couldn't load shops",
+  "@shopsLoadErrorTitle": {
+    "description": "Shops tab: loading failed."
+  },
+  "insightsTitle": "Spending insights",
+  "@insightsTitle": {
+    "description": "Repairs tab: expandable card with spending charts."
+  },
+  "insightsSubtitle": "{amount} for the repairs shown",
+  "@insightsSubtitle": {
+    "description": "Spending insights subtitle. amount: total of the filtered repairs, formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsByMonth": "By month",
+  "@insightsByMonth": {
+    "description": "Spending insights: chart by month."
+  },
+  "insightsByCategory": "By category",
+  "@insightsByCategory": {
+    "description": "Spending insights: chart by category."
+  },
+  "insightsByShop": "By shop",
+  "@insightsByShop": {
+    "description": "Spending insights: chart by shop."
+  },
+  "insightsTotal": "Total {amount}",
+  "@insightsTotal": {
+    "description": "Spending insights: a chart's total. amount: formatted EGP.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

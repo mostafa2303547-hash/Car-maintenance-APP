@@ -1015,4 +1015,253 @@ class AppLocalizationsEn extends AppLocalizations {
   String readingLowerThan(String km) {
     return 'Can\'t be lower than the current reading ($km km).';
   }
+
+  @override
+  String get shopFormAddTitle => 'Add shop';
+
+  @override
+  String get shopFormEditTitle => 'Edit shop';
+
+  @override
+  String get shopFieldName => 'Shop name';
+
+  @override
+  String get shopFieldMapsUrl => 'Google Maps link (optional)';
+
+  @override
+  String get shopMapsUrlHelper =>
+      'In Google Maps, tap Share, copy the link and paste it here.';
+
+  @override
+  String get shopFieldWorksOn => 'What does this shop work on?';
+
+  @override
+  String get shopWorksOnLoadError =>
+      'Couldn\'t load your custom categories. You can still save the shop.';
+
+  @override
+  String get shopFormSave => 'Save shop';
+
+  @override
+  String get shopSaved => 'Shop saved';
+
+  @override
+  String get shopErrorNameEmpty => 'Enter the shop\'s name.';
+
+  @override
+  String get shopErrorMapsUrlInvalid =>
+      'Enter a full link that starts with https://';
+
+  @override
+  String get deleteShopButton => 'Delete shop';
+
+  @override
+  String deleteShopTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get deleteShopMessage =>
+      'Repairs done at this shop stay saved, but won\'t show its name. This can\'t be undone.';
+
+  @override
+  String get deleteShopConfirm => 'Delete';
+
+  @override
+  String get shopDeleted => 'Shop deleted';
+
+  @override
+  String get unitEgp => 'EGP';
+
+  @override
+  String get repairFormAddTitle => 'Add repair';
+
+  @override
+  String get repairFormEditTitle => 'Edit repair';
+
+  @override
+  String get repairFieldTitle => 'What was done';
+
+  @override
+  String get repairFieldCategory => 'Category';
+
+  @override
+  String get repairFieldShop => 'Shop (optional)';
+
+  @override
+  String get repairNoShop => 'No shop';
+
+  @override
+  String get repairFieldDate => 'Date';
+
+  @override
+  String get repairFieldOdometer => 'Odometer';
+
+  @override
+  String repairOdometerHelper(String km) {
+    return 'The car is at $km km now.';
+  }
+
+  @override
+  String get repairFieldCost => 'Cost';
+
+  @override
+  String get repairFieldNotes => 'Notes (optional)';
+
+  @override
+  String get repairFormSave => 'Save repair';
+
+  @override
+  String get repairSaved => 'Repair saved';
+
+  @override
+  String get repairErrorTitleEmpty => 'Write what was done.';
+
+  @override
+  String get repairErrorCategoryMissing => 'Choose a category.';
+
+  @override
+  String get repairErrorDateMissing => 'Choose the date.';
+
+  @override
+  String get repairErrorOdometerMissing => 'Enter the odometer.';
+
+  @override
+  String get repairErrorOdometerInvalid =>
+      'Enter whole kilometres, digits only.';
+
+  @override
+  String get repairErrorCostMissing => 'Enter the cost.';
+
+  @override
+  String get repairErrorCostInvalid => 'Enter an amount like 250 or 1250.50.';
+
+  @override
+  String get deleteRepairButton => 'Delete repair';
+
+  @override
+  String deleteRepairTitle(String title) {
+    return 'Delete $title?';
+  }
+
+  @override
+  String get deleteRepairMessage =>
+      'This repair and its cost are removed. This can\'t be undone.';
+
+  @override
+  String get deleteRepairConfirm => 'Delete';
+
+  @override
+  String get repairDeleted => 'Repair deleted';
+
+  @override
+  String get repairsLoadErrorTitle => 'Couldn\'t load repairs';
+
+  @override
+  String get repairsLoadErrorMessage => 'Check your connection and try again.';
+
+  @override
+  String get repairsTotalTitle => 'Total repair cost';
+
+  @override
+  String get repairsThisYearTitle => 'This year';
+
+  @override
+  String repairsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repairs',
+      one: '1 repair',
+      zero: 'No repairs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repairsSearchLabel => 'Search by title or shop';
+
+  @override
+  String get repairsMoreFilters => 'More filters';
+
+  @override
+  String repairsMoreFiltersCount(String count) {
+    return 'More filters ($count)';
+  }
+
+  @override
+  String get repairsClearFilters => 'Clear filters';
+
+  @override
+  String get repairsNoMatchTitle => 'No matching repairs';
+
+  @override
+  String get repairsNoMatchMessage =>
+      'Try another search or clear the filters.';
+
+  @override
+  String get repairsFilterDateRange => 'Date range';
+
+  @override
+  String repairsDateRangeValue(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get repairsFilterMinCost => 'Min cost';
+
+  @override
+  String get repairsFilterMaxCost => 'Max cost';
+
+  @override
+  String get repairsCostRangeInvalid => 'Min can\'t be above max.';
+
+  @override
+  String get repairsFilterShop => 'Shop';
+
+  @override
+  String get repairsFilterAnyShop => 'Any shop';
+
+  @override
+  String get repairsApplyFilters => 'Apply';
+
+  @override
+  String get repairsResetFilters => 'Reset';
+
+  @override
+  String get shopOpenMaps => 'Maps';
+
+  @override
+  String get shopMapsFailed => 'Couldn\'t open the Maps link.';
+
+  @override
+  String get shopWorksOnNothing => 'No categories chosen';
+
+  @override
+  String get shopWorksOnSeparator => ', ';
+
+  @override
+  String get shopsLoadErrorTitle => 'Couldn\'t load shops';
+
+  @override
+  String get insightsTitle => 'Spending insights';
+
+  @override
+  String insightsSubtitle(String amount) {
+    return '$amount for the repairs shown';
+  }
+
+  @override
+  String get insightsByMonth => 'By month';
+
+  @override
+  String get insightsByCategory => 'By category';
+
+  @override
+  String get insightsByShop => 'By shop';
+
+  @override
+  String insightsTotal(String amount) {
+    return 'Total $amount';
+  }
 }
