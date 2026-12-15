@@ -1531,5 +1531,96 @@
   "repairsLoadErrorMessage": "Check your connection and try again.",
   "@repairsLoadErrorMessage": {
     "description": "Repairs: loading failed."
+  },
+  "repairsTotalTitle": "Total repair cost",
+  "@repairsTotalTitle": {
+    "description": "Repairs tab: card with the total cost of the repairs shown."
+  },
+  "repairsThisYearTitle": "This year",
+  "@repairsThisYearTitle": {
+    "description": "Repairs tab: card with this year's cost of the repairs shown."
+  },
+  "repairsCount": "{count, plural, =0{No repairs} =1{1 repair} other{{count} repairs}}",
+  "@repairsCount": {
+    "description": "Repairs tab: number of repairs under a total.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "repairsSearchLabel": "Search by title or shop",
+  "@repairsSearchLabel": {
+    "description": "Repairs tab: search field."
+  },
+  "repairsMoreFilters": "More filters",
+  "@repairsMoreFilters": {
+    "description": "Repairs tab: button and sheet title for date, cost and shop filters."
+  },
+  "repairsMoreFiltersCount": "More filters ({count})",
+  "@repairsMoreFiltersCount": {
+    "description": "Repairs tab: More filters button when some are set. count: how many, formatted.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "repairsClearFilters": "Clear filters",
+  "@repairsClearFilters": {
+    "description": "Repairs tab: clears the search and every filter."
+  },
+  "repairsNoMatchTitle": "No matching repairs",
+  "@repairsNoMatchTitle": {
+    "description": "Repairs tab: the search and filters match nothing."
+  },
+  "repairsNoMatchMessage": "Try another search or clear the filters.",
+  "@repairsNoMatchMessage": {
+    "description": "Repairs tab: the search and filters match nothing."
+  },
+  "repairsFilterDateRange": "Date range",
+  "@repairsFilterDateRange": {
+    "description": "More filters: date range field."
+  },
+  "repairsDateRangeValue": "{from} – {to}",
+  "@repairsDateRangeValue": {
+    "description": "More filters: chosen date range. from, to: formatted dates.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "repairsFilterMinCost": "Min cost",
+  "@repairsFilterMinCost": {
+    "description": "More filters: lowest cost."
+  },
+  "repairsFilterMaxCost": "Max cost",
+  "@repairsFilterMaxCost": {
+    "description": "More filters: highest cost."
+  },
+  "repairsCostRangeInvalid": "Min can't be above max.",
+  "@repairsCostRangeInvalid": {
+    "description": "More filters error: the cost range is reversed."
+  },
+  "repairsFilterShop": "Shop",
+  "@repairsFilterShop": {
+    "description": "More filters: shop field."
+  },
+  "repairsFilterAnyShop": "Any shop",
+  "@repairsFilterAnyShop": {
+    "description": "More filters: no shop filter."
+  },
+  "repairsApplyFilters": "Apply",
+  "@repairsApplyFilters": {
+    "description": "More filters: apply button."
+  },
+  "repairsResetFilters": "Reset",
+  "@repairsResetFilters": {
+    "description": "More filters: clears the date, cost and shop filters."
   }
 }

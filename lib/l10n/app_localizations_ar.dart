@@ -1171,4 +1171,75 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get repairsLoadErrorMessage => 'تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get repairsTotalTitle => 'إجمالي تكلفة الإصلاحات';
+
+  @override
+  String get repairsThisYearTitle => 'هذا العام';
+
+  @override
+  String repairsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إصلاح',
+      many: '$count إصلاحًا',
+      few: '$count إصلاحات',
+      two: 'إصلاحان',
+      one: 'إصلاح واحد',
+      zero: 'لا توجد إصلاحات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repairsSearchLabel => 'ابحث بالعنوان أو الورشة';
+
+  @override
+  String get repairsMoreFilters => 'فلاتر إضافية';
+
+  @override
+  String repairsMoreFiltersCount(String count) {
+    return 'فلاتر إضافية ($count)';
+  }
+
+  @override
+  String get repairsClearFilters => 'مسح الفلاتر';
+
+  @override
+  String get repairsNoMatchTitle => 'لا توجد إصلاحات مطابقة';
+
+  @override
+  String get repairsNoMatchMessage => 'جرّب بحثًا آخر أو امسح الفلاتر.';
+
+  @override
+  String get repairsFilterDateRange => 'الفترة';
+
+  @override
+  String repairsDateRangeValue(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get repairsFilterMinCost => 'أقل تكلفة';
+
+  @override
+  String get repairsFilterMaxCost => 'أعلى تكلفة';
+
+  @override
+  String get repairsCostRangeInvalid =>
+      'لا يمكن أن تكون أقل تكلفة أكبر من أعلى تكلفة.';
+
+  @override
+  String get repairsFilterShop => 'الورشة';
+
+  @override
+  String get repairsFilterAnyShop => 'أي ورشة';
+
+  @override
+  String get repairsApplyFilters => 'تطبيق';
+
+  @override
+  String get repairsResetFilters => 'إعادة ضبط';
 }

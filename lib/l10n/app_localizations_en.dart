@@ -1159,4 +1159,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get repairsLoadErrorMessage => 'Check your connection and try again.';
+
+  @override
+  String get repairsTotalTitle => 'Total repair cost';
+
+  @override
+  String get repairsThisYearTitle => 'This year';
+
+  @override
+  String repairsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repairs',
+      one: '1 repair',
+      zero: 'No repairs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get repairsSearchLabel => 'Search by title or shop';
+
+  @override
+  String get repairsMoreFilters => 'More filters';
+
+  @override
+  String repairsMoreFiltersCount(String count) {
+    return 'More filters ($count)';
+  }
+
+  @override
+  String get repairsClearFilters => 'Clear filters';
+
+  @override
+  String get repairsNoMatchTitle => 'No matching repairs';
+
+  @override
+  String get repairsNoMatchMessage =>
+      'Try another search or clear the filters.';
+
+  @override
+  String get repairsFilterDateRange => 'Date range';
+
+  @override
+  String repairsDateRangeValue(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String get repairsFilterMinCost => 'Min cost';
+
+  @override
+  String get repairsFilterMaxCost => 'Max cost';
+
+  @override
+  String get repairsCostRangeInvalid => 'Min can\'t be above max.';
+
+  @override
+  String get repairsFilterShop => 'Shop';
+
+  @override
+  String get repairsFilterAnyShop => 'Any shop';
+
+  @override
+  String get repairsApplyFilters => 'Apply';
+
+  @override
+  String get repairsResetFilters => 'Reset';
 }

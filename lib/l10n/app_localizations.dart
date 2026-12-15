@@ -2038,6 +2038,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check your connection and try again.'**
   String get repairsLoadErrorMessage;
+
+  /// Repairs tab: card with the total cost of the repairs shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Total repair cost'**
+  String get repairsTotalTitle;
+
+  /// Repairs tab: card with this year's cost of the repairs shown.
+  ///
+  /// In en, this message translates to:
+  /// **'This year'**
+  String get repairsThisYearTitle;
+
+  /// Repairs tab: number of repairs under a total.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No repairs} =1{1 repair} other{{count} repairs}}'**
+  String repairsCount(int count);
+
+  /// Repairs tab: search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by title or shop'**
+  String get repairsSearchLabel;
+
+  /// Repairs tab: button and sheet title for date, cost and shop filters.
+  ///
+  /// In en, this message translates to:
+  /// **'More filters'**
+  String get repairsMoreFilters;
+
+  /// Repairs tab: More filters button when some are set. count: how many, formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'More filters ({count})'**
+  String repairsMoreFiltersCount(String count);
+
+  /// Repairs tab: clears the search and every filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get repairsClearFilters;
+
+  /// Repairs tab: the search and filters match nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching repairs'**
+  String get repairsNoMatchTitle;
+
+  /// Repairs tab: the search and filters match nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another search or clear the filters.'**
+  String get repairsNoMatchMessage;
+
+  /// More filters: date range field.
+  ///
+  /// In en, this message translates to:
+  /// **'Date range'**
+  String get repairsFilterDateRange;
+
+  /// More filters: chosen date range. from, to: formatted dates.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} – {to}'**
+  String repairsDateRangeValue(String from, String to);
+
+  /// More filters: lowest cost.
+  ///
+  /// In en, this message translates to:
+  /// **'Min cost'**
+  String get repairsFilterMinCost;
+
+  /// More filters: highest cost.
+  ///
+  /// In en, this message translates to:
+  /// **'Max cost'**
+  String get repairsFilterMaxCost;
+
+  /// More filters error: the cost range is reversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Min can\'t be above max.'**
+  String get repairsCostRangeInvalid;
+
+  /// More filters: shop field.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get repairsFilterShop;
+
+  /// More filters: no shop filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Any shop'**
+  String get repairsFilterAnyShop;
+
+  /// More filters: apply button.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get repairsApplyFilters;
+
+  /// More filters: clears the date, cost and shop filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get repairsResetFilters;
 }
 
 class _AppLocalizationsDelegate
