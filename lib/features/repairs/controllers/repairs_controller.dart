@@ -14,6 +14,7 @@ import '../../../core/models/shop.dart';
 import '../../maintenance/controllers/reminders_controller.dart'
     show CategoryFilter;
 import 'repair_filter.dart';
+import 'spending_insights.dart';
 
 /// The Repairs tab (task 5.3): the selected car's repairs, newest first,
 /// with the totals, search, category chips and More filters.
@@ -85,6 +86,11 @@ class RepairsController extends ChangeNotifier {
 
   /// Totals of the repairs shown, so they always agree with the list.
   RepairTotals get totals => RepairTotals.of(repairs, _now());
+
+  /// Spending by month, category and shop of the repairs shown (task 5.5),
+  /// so every chart's total equals the list total.
+  SpendingInsights get insights =>
+      SpendingInsights.of(repairs, shopNames.keys.toSet());
 
   /// The name of the repair's shop, or null when it has none or the shop
   /// was deleted.

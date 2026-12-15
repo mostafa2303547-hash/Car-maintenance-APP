@@ -1257,4 +1257,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shopsLoadErrorTitle => 'تعذّر تحميل الورش';
+
+  @override
+  String get insightsTitle => 'تحليل الإنفاق';
+
+  @override
+  String insightsSubtitle(String amount) {
+    return '$amount للإصلاحات المعروضة';
+  }
+
+  @override
+  String get insightsByMonth => 'حسب الشهر';
+
+  @override
+  String get insightsByCategory => 'حسب الفئة';
+
+  @override
+  String get insightsByShop => 'حسب الورشة';
+
+  @override
+  String insightsTotal(String amount) {
+    return 'الإجمالي $amount';
+  }
 }

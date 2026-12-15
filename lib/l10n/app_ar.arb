@@ -347,5 +347,11 @@
   "shopMapsFailed": "تعذّر فتح رابط الخريطة.",
   "shopWorksOnNothing": "لم تُحدَّد فئات",
   "shopWorksOnSeparator": "، ",
-  "shopsLoadErrorTitle": "تعذّر تحميل الورش"
+  "shopsLoadErrorTitle": "تعذّر تحميل الورش",
+  "insightsTitle": "تحليل الإنفاق",
+  "insightsSubtitle": "{amount} للإصلاحات المعروضة",
+  "insightsByMonth": "حسب الشهر",
+  "insightsByCategory": "حسب الفئة",
+  "insightsByShop": "حسب الورشة",
+  "insightsTotal": "الإجمالي {amount}"
 }

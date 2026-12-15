@@ -1242,4 +1242,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopsLoadErrorTitle => 'Couldn\'t load shops';
+
+  @override
+  String get insightsTitle => 'Spending insights';
+
+  @override
+  String insightsSubtitle(String amount) {
+    return '$amount for the repairs shown';
+  }
+
+  @override
+  String get insightsByMonth => 'By month';
+
+  @override
+  String get insightsByCategory => 'By category';
+
+  @override
+  String get insightsByShop => 'By shop';
+
+  @override
+  String insightsTotal(String amount) {
+    return 'Total $amount';
+  }
 }

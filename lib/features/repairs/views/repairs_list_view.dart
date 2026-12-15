@@ -18,6 +18,7 @@ import '../../maintenance/widgets/category_filter_chips.dart';
 import '../controllers/repairs_controller.dart';
 import '../widgets/repair_filters_sheet.dart';
 import '../widgets/repair_totals_cards.dart';
+import '../widgets/spending_insights_section.dart';
 
 /// The Repairs tab inside Services (task 5.3). Creates [RepairsController]
 /// on the selected car; [RepairsScreen] draws it.
@@ -176,6 +177,14 @@ class _RepairsScreenState extends State<RepairsScreen> {
           ],
         ),
         const SizedBox(height: AppSpace.s4),
+        if (repairs.isNotEmpty) ...[
+          SpendingInsightsSection(
+            insights: controller.insights,
+            customNameOf: controller.customNameOf,
+            shopNameOf: (shopId) => controller.shopNames[shopId],
+          ),
+          const SizedBox(height: AppSpace.s4),
+        ],
         if (repairs.isEmpty)
           EmptyState(
             icon: Icons.search_off_rounded,

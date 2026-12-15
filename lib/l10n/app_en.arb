@@ -1642,5 +1642,39 @@
   "shopsLoadErrorTitle": "Couldn't load shops",
   "@shopsLoadErrorTitle": {
     "description": "Shops tab: loading failed."
+  },
+  "insightsTitle": "Spending insights",
+  "@insightsTitle": {
+    "description": "Repairs tab: expandable card with spending charts."
+  },
+  "insightsSubtitle": "{amount} for the repairs shown",
+  "@insightsSubtitle": {
+    "description": "Spending insights subtitle. amount: total of the filtered repairs, formatted.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsByMonth": "By month",
+  "@insightsByMonth": {
+    "description": "Spending insights: chart by month."
+  },
+  "insightsByCategory": "By category",
+  "@insightsByCategory": {
+    "description": "Spending insights: chart by category."
+  },
+  "insightsByShop": "By shop",
+  "@insightsByShop": {
+    "description": "Spending insights: chart by shop."
+  },
+  "insightsTotal": "Total {amount}",
+  "@insightsTotal": {
+    "description": "Spending insights: a chart's total. amount: formatted EGP.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -163,4 +163,19 @@ void main() {
     expect(controller.hasCar, isFalse);
     expect(controller.repairs, isEmpty);
   });
+
+  test(
+    'spending insights follow the filters and match the list total',
+    () async {
+      final controller = create();
+      await pumpEventQueue();
+      expect(controller.insights.total, controller.totals.totalCost);
+
+      controller.selectCategory(BuiltInCategories.brakes);
+      expect(controller.insights.total, 2000);
+      expect(controller.insights.total, controller.totals.totalCost);
+      // The deleted shop 'gone' counts as no shop.
+      expect([for (final g in controller.insights.byShop) g.key], ['fast', '']);
+    },
+  );
 }

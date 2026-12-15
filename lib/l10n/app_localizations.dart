@@ -2176,6 +2176,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load shops'**
   String get shopsLoadErrorTitle;
+
+  /// Repairs tab: expandable card with spending charts.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending insights'**
+  String get insightsTitle;
+
+  /// Spending insights subtitle. amount: total of the filtered repairs, formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} for the repairs shown'**
+  String insightsSubtitle(String amount);
+
+  /// Spending insights: chart by month.
+  ///
+  /// In en, this message translates to:
+  /// **'By month'**
+  String get insightsByMonth;
+
+  /// Spending insights: chart by category.
+  ///
+  /// In en, this message translates to:
+  /// **'By category'**
+  String get insightsByCategory;
+
+  /// Spending insights: chart by shop.
+  ///
+  /// In en, this message translates to:
+  /// **'By shop'**
+  String get insightsByShop;
+
+  /// Spending insights: a chart's total. amount: formatted EGP.
+  ///
+  /// In en, this message translates to:
+  /// **'Total {amount}'**
+  String insightsTotal(String amount);
 }
 
 class _AppLocalizationsDelegate
