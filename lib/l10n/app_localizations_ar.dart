@@ -1242,4 +1242,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get repairsResetFilters => 'إعادة ضبط';
+
+  @override
+  String get shopOpenMaps => 'الخريطة';
+
+  @override
+  String get shopMapsFailed => 'تعذّر فتح رابط الخريطة.';
+
+  @override
+  String get shopWorksOnNothing => 'لم تُحدَّد فئات';
+
+  @override
+  String get shopWorksOnSeparator => '، ';
+
+  @override
+  String get shopsLoadErrorTitle => 'تعذّر تحميل الورش';
 }

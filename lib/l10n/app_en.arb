@@ -1622,5 +1622,25 @@
   "repairsResetFilters": "Reset",
   "@repairsResetFilters": {
     "description": "More filters: clears the date, cost and shop filters."
+  },
+  "shopOpenMaps": "Maps",
+  "@shopOpenMaps": {
+    "description": "Shops tab: button that opens the shop's Google Maps link."
+  },
+  "shopMapsFailed": "Couldn't open the Maps link.",
+  "@shopMapsFailed": {
+    "description": "Toast when the Maps link can't be opened."
+  },
+  "shopWorksOnNothing": "No categories chosen",
+  "@shopWorksOnNothing": {
+    "description": "Shops tab: a shop with no ticked categories."
+  },
+  "shopWorksOnSeparator": ", ",
+  "@shopWorksOnSeparator": {
+    "description": "Separator between category names on a shop card."
+  },
+  "shopsLoadErrorTitle": "Couldn't load shops",
+  "@shopsLoadErrorTitle": {
+    "description": "Shops tab: loading failed."
   }
 }

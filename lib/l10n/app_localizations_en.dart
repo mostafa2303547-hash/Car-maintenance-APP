@@ -1227,4 +1227,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get repairsResetFilters => 'Reset';
+
+  @override
+  String get shopOpenMaps => 'Maps';
+
+  @override
+  String get shopMapsFailed => 'Couldn\'t open the Maps link.';
+
+  @override
+  String get shopWorksOnNothing => 'No categories chosen';
+
+  @override
+  String get shopWorksOnSeparator => ', ';
+
+  @override
+  String get shopsLoadErrorTitle => 'Couldn\'t load shops';
 }

@@ -342,5 +342,10 @@
   "repairsFilterShop": "الورشة",
   "repairsFilterAnyShop": "أي ورشة",
   "repairsApplyFilters": "تطبيق",
-  "repairsResetFilters": "إعادة ضبط"
+  "repairsResetFilters": "إعادة ضبط",
+  "shopOpenMaps": "الخريطة",
+  "shopMapsFailed": "تعذّر فتح رابط الخريطة.",
+  "shopWorksOnNothing": "لم تُحدَّد فئات",
+  "shopWorksOnSeparator": "، ",
+  "shopsLoadErrorTitle": "تعذّر تحميل الورش"
 }

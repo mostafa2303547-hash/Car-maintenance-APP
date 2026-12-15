@@ -2146,6 +2146,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reset'**
   String get repairsResetFilters;
+
+  /// Shops tab: button that opens the shop's Google Maps link.
+  ///
+  /// In en, this message translates to:
+  /// **'Maps'**
+  String get shopOpenMaps;
+
+  /// Toast when the Maps link can't be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the Maps link.'**
+  String get shopMapsFailed;
+
+  /// Shops tab: a shop with no ticked categories.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories chosen'**
+  String get shopWorksOnNothing;
+
+  /// Separator between category names on a shop card.
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get shopWorksOnSeparator;
+
+  /// Shops tab: loading failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load shops'**
+  String get shopsLoadErrorTitle;
 }
 
 class _AppLocalizationsDelegate
