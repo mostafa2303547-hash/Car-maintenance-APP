@@ -22,11 +22,24 @@ import '../widgets/spending_insights_section.dart';
 
 /// The Repairs tab inside Services (task 5.3). Creates [RepairsController]
 /// on the selected car; [RepairsScreen] draws it.
-class RepairsListView extends StatelessWidget {
+///
+/// Kept alive while the Shops tab is shown, so the search, the filters and
+/// the loaded repairs are still there when the user comes back.
+class RepairsListView extends StatefulWidget {
   const RepairsListView({super.key});
 
   @override
+  State<RepairsListView> createState() => _RepairsListViewState();
+}
+
+class _RepairsListViewState extends State<RepairsListView>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
   Widget build(BuildContext context) {
+    super.build(context);
     return ChangeNotifierProvider(
       create: (context) {
         final uid = context.signedInUid;

@@ -14,12 +14,22 @@ import '../controllers/shops_controller.dart';
 import '../widgets/shop_messages.dart';
 
 /// The Shops tab inside Services (task 5.4). Creates [ShopsController];
-/// [ShopsScreen] draws it.
-class ShopsListView extends StatelessWidget {
+/// [ShopsScreen] draws it. Kept alive while the Repairs tab is shown.
+class ShopsListView extends StatefulWidget {
   const ShopsListView({super.key});
 
   @override
+  State<ShopsListView> createState() => _ShopsListViewState();
+}
+
+class _ShopsListViewState extends State<ShopsListView>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
   Widget build(BuildContext context) {
+    super.build(context);
     return ChangeNotifierProvider(
       create: (context) => ShopsController(
         context.read<Repositories>().shop(context.signedInUid),

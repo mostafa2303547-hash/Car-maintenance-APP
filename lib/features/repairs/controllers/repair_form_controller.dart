@@ -32,8 +32,9 @@ enum RepairFormError {
 /// car: title, category, optional shop, date, odometer, cost in EGP and
 /// notes.
 ///
-/// Saving a repair never changes a part or the car's odometer. Nothing is
-/// pre-filled when adding (CLAUDE.md: the user enters everything).
+/// Saving a repair never changes a part or the car's odometer. When adding,
+/// only the date is pre-filled, with today (most repairs are logged the day
+/// they are done); everything else the user enters.
 ///
 /// The view keeps the text fields and reports every change with the
 /// `update...` methods; errors show after the first [save].
@@ -44,11 +45,12 @@ class RepairFormController extends ChangeNotifier {
     required this._categories,
     required ShopRepository shops,
     Repair? repair,
+    DateTime Function()? now,
   }) : _repair = repair,
        _title = repair?.title ?? '',
        _category = repair?.category,
        _shopId = repair?.shopId,
-       _date = repair?.date,
+       _date = repair?.date ?? _dateOnly((now ?? DateTime.now)()),
        _odometerText = repair?.odometer.toString() ?? '',
        _costText = repair == null ? '' : _costToText(repair.costEgp),
        _notes = repair?.notes ?? '' {
@@ -244,6 +246,9 @@ class RepairFormController extends ChangeNotifier {
       return String.fromCharCode(0x30 + code - zero);
     });
   }
+
+  static DateTime _dateOnly(DateTime date) =>
+      DateTime(date.year, date.month, date.day);
 
   /// A saved cost as the form shows it: `250` or `1250.5`.
   static String _costToText(double cost) =>

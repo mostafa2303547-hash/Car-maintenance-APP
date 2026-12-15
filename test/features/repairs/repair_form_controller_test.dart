@@ -39,6 +39,7 @@ void main() {
     categories: data,
     shops: shops,
     repair: repair,
+    now: () => DateTime(2026, 12, 15, 10, 30),
   );
 
   /// A valid repair at Fast Fix.
@@ -81,13 +82,13 @@ void main() {
     expect(controller.shops.single.name, 'Fast Fix');
   });
 
-  test('nothing is pre-filled when adding', () async {
+  test('only the date is pre-filled when adding, with today', () async {
     final controller = create();
     await pumpEventQueue();
     expect(controller.title, isEmpty);
     expect(controller.category, isNull);
     expect(controller.shop, isNull);
-    expect(controller.date, isNull);
+    expect(controller.date, DateTime(2026, 12, 15));
     expect(controller.odometerText, isEmpty);
     expect(controller.costText, isEmpty);
   });
@@ -107,7 +108,8 @@ void main() {
       expect(controller.save(), isFalse);
       expect(controller.titleError, RepairFormError.titleEmpty);
       expect(controller.categoryError, RepairFormError.categoryMissing);
-      expect(controller.dateError, RepairFormError.dateMissing);
+      // The date starts as today, so it never shows an error.
+      expect(controller.dateError, isNull);
       expect(controller.odometerError, RepairFormError.odometerMissing);
       expect(controller.costError, RepairFormError.costMissing);
       expect(repairs.repairs, isEmpty);
