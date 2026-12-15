@@ -11,6 +11,7 @@ import 'package:car_maintenance/core/theme/app_scroll_behavior.dart';
 import 'package:car_maintenance/core/theme/app_theme.dart';
 import 'package:car_maintenance/core/widgets/category_icon.dart';
 import 'package:car_maintenance/features/home/controllers/reminder_source.dart';
+import 'package:car_maintenance/features/repairs/views/repairs_list_view.dart';
 import 'package:car_maintenance/core/models/built_in_categories.dart';
 import 'package:car_maintenance/core/models/part_status.dart';
 import 'package:car_maintenance/core/widgets/status_chip.dart';
@@ -135,7 +136,15 @@ void main() {
 
     expect(find.widgetWithText(Tab, 'Repairs'), findsOneWidget);
     expect(find.widgetWithText(Tab, 'Shops'), findsOneWidget);
-    expect(find.text('No repairs yet'), findsOneWidget);
+    // Repairs belong to a car: with no car yet, the Repairs tab asks for one
+    // (task 5.3). Shops belong to the user, so they need no car.
+    expect(
+      find.descendant(
+        of: find.byType(RepairsListView),
+        matching: find.text('Add your first car'),
+      ),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('Shops'));
     await tester.pumpAndSettle();
