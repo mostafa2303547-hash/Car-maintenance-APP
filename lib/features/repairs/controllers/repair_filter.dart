@@ -34,6 +34,11 @@ class RepairFilter {
 
   static const none = RepairFilter();
 
+  /// False when both ends are set and the minimum is above the maximum: the
+  /// More filters sheet then shows an error instead of applying the range.
+  static bool isCostRangeValid(double? minCost, double? maxCost) =>
+      minCost == null || maxCost == null || minCost <= maxCost;
+
   /// How many of the "More filters" (date range, cost range, shop) are set:
   /// shown on the More filters button.
   int get moreFiltersCount => [

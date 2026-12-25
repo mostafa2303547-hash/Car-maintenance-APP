@@ -130,7 +130,7 @@ class _RepairFiltersSheetState extends State<_RepairFiltersSheet> {
   void _apply() {
     final min = RepairFormController.parseCost(_minCost.text);
     final max = RepairFormController.parseCost(_maxCost.text);
-    if (min != null && max != null && min > max) {
+    if (!RepairFilter.isCostRangeValid(min, max)) {
       setState(() => _costRangeInvalid = true);
       return;
     }
