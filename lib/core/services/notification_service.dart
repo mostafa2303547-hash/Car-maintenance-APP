@@ -73,6 +73,10 @@ class NotificationService {
     );
   }
 
+  /// Shows a reminder at [date]. With [repeatMonthly] the phone shows it
+  /// again on the same day of every month at the same time, even when the
+  /// app is never opened; [date]'s day must then be 28 or less (iOS skips
+  /// months without that day).
   Future<void> schedule({
     required int id,
     required String title,
@@ -81,6 +85,7 @@ class NotificationService {
     required bool isArabic,
     required String channelName,
     required String channelDescription,
+    bool repeatMonthly = false,
   }) async {
     final scheduledDate = tz.TZDateTime.from(date, tz.local);
     if (!scheduledDate.isAfter(tz.TZDateTime.now(tz.local))) return;
@@ -101,6 +106,9 @@ class NotificationService {
         iOS: const DarwinNotificationDetails(),
       ),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      matchDateTimeComponents: repeatMonthly
+          ? DateTimeComponents.dayOfMonthAndTime
+          : null,
     );
   }
 

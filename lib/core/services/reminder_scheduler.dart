@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -173,7 +174,13 @@ class ReminderScheduler {
 
     final now = _clock();
     final candidates = buildCandidates(_cars.values, _parts, now: now);
-    final nearest = keepNearest(candidates, now: now, limit: 60);
+    final readingDate = readingReminderDate(_cars.values, now: now);
+    // The odometer reminder keeps its slot; parts share the rest.
+    final nearest = keepNearest(
+      candidates,
+      now: now,
+      limit: readingDate == null ? maxScheduled : maxScheduled - 1,
+    );
     final shown = _prefs.getStringList(shownLateKey) ?? const <String>[];
     final canShow = await _permission.status() == DevicePermission.granted;
     final late = lateToShow(candidates, shown, canShow: canShow);
@@ -219,6 +226,21 @@ class ReminderScheduler {
         _refreshReminders();
         return;
       }
+    }
+
+    if (readingDate != null) {
+      if (generation != _sessionGeneration) return;
+      await _notifications.schedule(
+        id: readingReminderId,
+        title: l10n.readingReminderTitle,
+        body: l10n.readingReminderBody,
+        date: readingDate,
+        repeatMonthly: true,
+        isArabic: isArabic,
+        channelName: l10n.notificationChannelName,
+        channelDescription: l10n.notificationChannelDescription,
+      );
+      if (generation != _sessionGeneration) _refreshReminders();
     }
   }
 
@@ -290,6 +312,40 @@ class ReminderScheduler {
   /// The hour of the day reminders arrive. The calculator gives calendar
   /// days (midnight); nobody wants a reminder at midnight.
   static const reminderHour = 9;
+
+  /// At most this many scheduled notifications (iOS allows 64 pending).
+  static const maxScheduled = 60;
+
+  /// The one "update your odometer" reminder, for the whole account.
+  static final readingReminderId = notificationId('odometer-reading');
+
+  /// When the "update your odometer" reminder first shows: about a month
+  /// after the newest reading of any car, on the reading's day of the month
+  /// (29-31 become 28) at [reminderHour]. The phone then repeats it monthly
+  /// until a new reading moves it. Always a day and time that repeats, so
+  /// Android (first shows on this date) and iOS (first shows on the next
+  /// matching day) agree. If that day has passed, the next month's.
+  /// Null when there are no cars.
+  static DateTime? readingReminderDate(
+    Iterable<Car> cars, {
+    required DateTime now,
+  }) {
+    DateTime? newest;
+    for (final car in cars) {
+      if (newest == null || car.lastReadingDate.isAfter(newest)) {
+        newest = car.lastReadingDate;
+      }
+    }
+    if (newest == null) return null;
+    final day = math.min(newest.day, 28);
+    var months = 1;
+    var date = DateTime(newest.year, newest.month + months, day, reminderHour);
+    while (!date.isAfter(now)) {
+      months++;
+      date = DateTime(newest.year, newest.month + months, day, reminderHour);
+    }
+    return date;
+  }
 
   static DateTime? _atReminderTime(DateTime? day) =>
       day == null ? null : DateTime(day.year, day.month, day.day, reminderHour);

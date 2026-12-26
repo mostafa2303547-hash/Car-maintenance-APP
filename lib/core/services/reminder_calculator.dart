@@ -259,6 +259,21 @@ class ReminderCalculator {
     );
   }
 
+  /// The odometer predicted for [today]: the last reading plus
+  /// weeklyKm / 7 for each whole day since it. Null when [weeklyKm] is
+  /// empty or 0. Only a hint for the user: every reminder still uses the
+  /// real reading.
+  int? estimatedOdometer({
+    required int currentOdometer,
+    required DateTime lastReadingDate,
+    int? weeklyKm,
+    required DateTime today,
+  }) {
+    if (weeklyKm == null || weeklyKm <= 0) return null;
+    final days = math.max(0, _daysBetween(lastReadingDate, today));
+    return currentOdometer + _roundHalfUp(days * weeklyKm / 7);
+  }
+
   /// False for a part with no interval above 0. The part form never saves
   /// one, but [calculate] would throw for it.
   static bool hasInterval(Part part) =>

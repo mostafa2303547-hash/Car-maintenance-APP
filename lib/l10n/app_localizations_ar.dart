@@ -530,6 +530,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String estimatedOdometer(String km) {
+    return 'حوالي $km كم الآن (تقديري)';
+  }
+
+  @override
   String get scanOdometer => 'مسح العدّاد';
 
   @override
@@ -999,6 +1004,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get maintenanceApproachingText => 'اقترب موعد الصيانة';
+
+  @override
+  String get readingReminderTitle => 'حدّث العدّاد';
+
+  @override
+  String get readingReminderBody =>
+      'مرّ أكثر من شهر منذ آخر تحديث للعدّاد. امسحه لتبقى التذكيرات دقيقة.';
 
   @override
   String get scanIntro =>

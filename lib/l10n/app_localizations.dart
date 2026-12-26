@@ -1025,6 +1025,12 @@ abstract class AppLocalizations {
   /// **'Updated {date}'**
   String updatedOn(String date);
 
+  /// Home: where the odometer probably is now, from km per week. km is already formatted and rounded to 100.
+  ///
+  /// In en, this message translates to:
+  /// **'About {km} km now (estimated)'**
+  String estimatedOdometer(String km);
+
   /// Home: button that opens the odometer camera.
   ///
   /// In en, this message translates to:
@@ -1726,6 +1732,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'maintenance is approaching'**
   String get maintenanceApproachingText;
+
+  /// Notification title, monthly while no car's odometer has been updated for a month.
+  ///
+  /// In en, this message translates to:
+  /// **'Update your odometer'**
+  String get readingReminderTitle;
+
+  /// Notification text under readingReminderTitle. It repeats every month, so it says 'over a month'.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s been over a month since you updated your odometer. Scan it to keep your reminders accurate.'**
+  String get readingReminderBody;
 
   /// Scan: the line under the title.
   ///

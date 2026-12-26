@@ -528,6 +528,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String estimatedOdometer(String km) {
+    return 'About $km km now (estimated)';
+  }
+
+  @override
   String get scanOdometer => 'Scan odometer';
 
   @override
@@ -985,6 +990,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get maintenanceApproachingText => 'maintenance is approaching';
+
+  @override
+  String get readingReminderTitle => 'Update your odometer';
+
+  @override
+  String get readingReminderBody =>
+      'It\'s been over a month since you updated your odometer. Scan it to keep your reminders accurate.';
 
   @override
   String get scanIntro =>

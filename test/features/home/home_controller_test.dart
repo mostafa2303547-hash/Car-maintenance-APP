@@ -15,12 +15,17 @@ import '../../fakes/fake_reminder_source.dart';
 import '../../fakes/fake_repair_repository.dart';
 import '../../fakes/fake_user_repository.dart';
 
-Car car(String id, {int km = 52000, DateTime? readingDate}) => Car(
+Car car(
+  String id, {
+  int km = 52000,
+  DateTime? readingDate,
+  int? weeklyKm = 400,
+}) => Car(
   id: id,
   name: 'Car $id',
   currentOdometer: km,
   lastReadingDate: readingDate ?? DateTime(2026, 12, 7, 9),
-  weeklyKm: 400,
+  weeklyKm: weeklyKm,
   createdAt: DateTime(2026, 1, 1),
 );
 
@@ -189,5 +194,54 @@ void main() {
     controller.dispose();
     selected.dispose();
     await auth.close();
+  });
+
+  group('estimatedOdometer', () {
+    /// Car 'a' read at 52,000 km on 7 Dec 2026; Home opened on [now].
+    Future<int?> estimate(DateTime now, {int? weeklyKm = 400}) async {
+      final auth = FakeAuthService();
+      final users = FakeUserRepository(
+        user: const AppUser(id: 'u1', name: 'Eyad', email: 'e@x.com'),
+      );
+      final cars = FakeCarRepository(cars: [car('a', weeklyKm: weeklyKm)]);
+      final selected = SelectedCarController(auth, (_) => cars, (_) => users);
+      final controller = HomeController(
+        uid: 'u1',
+        selectedCar: selected,
+        repairs: FakeRepairRepository(),
+        reminders: FakeReminderSource(),
+        now: () => now,
+      );
+      auth.emitAuthState('u1');
+      await pumpEventQueue();
+      final km = controller.estimatedOdometer;
+      controller.dispose();
+      selected.dispose();
+      await auth.close();
+      return km;
+    }
+
+    test('30 days at 400 km a week: 53,714 rounded to 53,700', () async {
+      expect(await estimate(DateTime(2027, 1, 6, 10)), 53700);
+    });
+
+    test('shows from 7 days after the reading', () async {
+      // 400 km in 7 days: 52,400.
+      expect(await estimate(DateTime(2026, 12, 14, 8)), 52400);
+    });
+
+    test('hidden when the reading is under 7 days old', () async {
+      expect(await estimate(DateTime(2026, 12, 13, 22)), isNull);
+    });
+
+    test('hidden without km per week', () async {
+      expect(await estimate(DateTime(2027, 1, 6), weeklyKm: null), isNull);
+      expect(await estimate(DateTime(2027, 1, 6), weeklyKm: 0), isNull);
+    });
+
+    test('hidden when rounding leaves it at the reading', () async {
+      // 7 km a week for 30 days is 30 km: rounds back to 52,000.
+      expect(await estimate(DateTime(2027, 1, 6), weeklyKm: 7), isNull);
+    });
   });
 }

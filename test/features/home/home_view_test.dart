@@ -97,6 +97,8 @@ void main() {
     expect(find.text('Toyota Corolla'), findsWidgets);
     expect(find.text('400 km a week'), findsOneWidget);
     expect(find.text('52,340 km'), findsOneWidget);
+    // Read on 7 Dec 2026, so always over 7 days old: the estimate shows.
+    expect(find.textContaining('km now (estimated)'), findsOneWidget);
     expect(find.text('Due now (200 km over)'), findsOneWidget);
     expect(find.text('Due in 20 days (time limit)'), findsOneWidget);
     expect(find.text('Due in about 53 days (3,000 km left)'), findsOneWidget);
@@ -165,6 +167,7 @@ void main() {
         textScale: 2,
       );
       expect(find.text('العدّاد'), findsOneWidget);
+      expect(find.textContaining('كم الآن (تقديري)'), findsOneWidget);
       await tester.scrollUntilVisible(
         find.text('مستحق الآن (تجاوز 200 كم)'),
         200,
@@ -206,6 +209,7 @@ void main() {
         reminders: FakeReminderSource({'c1': _reminders}),
       );
       expect(find.textContaining('km a week'), findsNothing);
+      expect(find.textContaining('(estimated)'), findsNothing);
       expect(find.text('Engine oil'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });

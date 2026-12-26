@@ -374,6 +374,34 @@ void main() {
     });
   });
 
+  group('estimated odometer', () {
+    int? estimate({int? weeklyKm = 400, required DateTime on}) =>
+        calculator.estimatedOdometer(
+          currentOdometer: 52000,
+          lastReadingDate: DateTime(2026, 6, 1, 18),
+          weeklyKm: weeklyKm,
+          today: on,
+        );
+
+    test('last reading plus km per week for the days since it', () {
+      // 400 / 7 * 30 = 1,714.3 km.
+      expect(estimate(on: DateTime(2026, 7, 1, 8)), 53714);
+    });
+
+    test('the reading itself on the day of the reading', () {
+      expect(estimate(on: DateTime(2026, 6, 1, 23)), 52000);
+    });
+
+    test('a date before the reading counts as 0 days', () {
+      expect(estimate(on: DateTime(2026, 5, 20)), 52000);
+    });
+
+    test('none when km per week is empty or 0', () {
+      expect(estimate(weeklyKm: null, on: DateTime(2026, 7, 1)), isNull);
+      expect(estimate(weeklyKm: 0, on: DateTime(2026, 7, 1)), isNull);
+    });
+  });
+
   group('sort order', () {
     test('status, then earliest due date, then lowest km left', () {
       final items = [

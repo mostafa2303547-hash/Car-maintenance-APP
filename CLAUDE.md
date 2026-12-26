@@ -174,7 +174,8 @@ Required test case: last change at 50,000 km, interval 5,000 km, no time interva
 - `ReminderScheduler` is app-wide and **listens by itself** to the signed-in user, `notificationsEnabled`, and every car's document and parts. No screen calls it.
 - On any change, and every time the app opens, it cancels and reschedules: for each part one notification on its notifyDate and one on its dueDate, skipping dates in the past.
 - Stable notification IDs derived from the part ID. Text in the app language, for example "Oil & Filter: about 500 km left".
-- Cancel everything on logout or when notifications are off. If there are more than 60, keep only the nearest 60 (iOS allows 64 pending).
+- **Update-your-odometer reminder:** one for the whole account, not per car. About a month after the newest reading of any car (that reading's day of the month, 29-31 become 28, at 9:00), repeating monthly on the phone by itself (`DateTimeComponents.dayOfMonthAndTime`) until a new reading moves it. Plain text, no car name.
+- Cancel everything on logout or when notifications are off. If there are more than 60, keep only the nearest 60 (iOS allows 64 pending); the odometer reminder always keeps its slot.
 - Use `AndroidScheduleMode.inexactAllowWhileIdle` (exact alarms need an extra permission). Ask for notification permission on Android 13+ and iOS.
 
 ## Arabic and RTL (applies to every screen)

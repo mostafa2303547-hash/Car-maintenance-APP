@@ -7,6 +7,7 @@ import '../../../core/data/repair_repository.dart';
 import '../../../core/models/car.dart';
 import '../../../core/models/part_status.dart';
 import '../../../core/models/repair.dart';
+import '../../../core/services/reminder_calculator.dart';
 import 'reminder_source.dart';
 
 /// Home: the selected car with its odometer, its most urgent reminders and
@@ -70,6 +71,28 @@ class HomeController extends ChangeNotifier {
     final day = DateTime(date.year, date.month, date.day);
     final days = today.difference(day).inHours ~/ 24;
     return days < 0 ? 0 : days;
+  }
+
+  /// The estimate shows only once the last reading is this many days old.
+  static const estimateAfterDays = 7;
+
+  /// About where the odometer is now, from km per week, rounded to the
+  /// nearest 100 km. Null (nothing to show) without km per week, when the
+  /// reading is newer than [estimateAfterDays] days, or when the estimate
+  /// adds nothing to the reading.
+  int? get estimatedOdometer {
+    final car = this.car;
+    final days = daysSinceReading;
+    if (car == null || days == null || days < estimateAfterDays) return null;
+    final km = const ReminderCalculator().estimatedOdometer(
+      currentOdometer: car.currentOdometer,
+      lastReadingDate: car.lastReadingDate,
+      weeklyKm: car.weeklyKm,
+      today: _now(),
+    );
+    if (km == null) return null;
+    final rounded = (km / 100).round() * 100;
+    return rounded > car.currentOdometer ? rounded : null;
   }
 
   /// Due first, then Approaching, then Not yet due; then the earliest due
