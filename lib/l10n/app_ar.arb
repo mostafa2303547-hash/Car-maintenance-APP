@@ -274,6 +274,8 @@
   "maintenanceReminderTitle": "تذكير صيانة السيارة",
   "maintenanceDueText": "حان موعد الصيانة",
   "maintenanceApproachingText": "اقترب موعد الصيانة",
+  "readingReminderTitle": "حدّث العدّاد",
+  "readingReminderBody": "مرّ أكثر من شهر منذ آخر تحديث للعدّاد. امسحه لتبقى التذكيرات دقيقة.",
   "scanIntro": "التقط صورة واضحة للعداد. تبقى الصورة على هاتفك، ولا يُحفظ إلا الرقم.",
   "scanCurrentReading": "القراءة الحالية",
   "manualReadingTitle": "إدخال القراءة",

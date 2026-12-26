@@ -992,6 +992,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get maintenanceApproachingText => 'maintenance is approaching';
 
   @override
+  String get readingReminderTitle => 'Update your odometer';
+
+  @override
+  String get readingReminderBody =>
+      'It\'s been over a month since you updated your odometer. Scan it to keep your reminders accurate.';
+
+  @override
   String get scanIntro =>
       'Take a clear photo of the odometer. The photo stays on your phone; only the number is saved.';
 

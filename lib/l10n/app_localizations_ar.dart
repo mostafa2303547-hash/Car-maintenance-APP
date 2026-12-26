@@ -1006,6 +1006,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get maintenanceApproachingText => 'اقترب موعد الصيانة';
 
   @override
+  String get readingReminderTitle => 'حدّث العدّاد';
+
+  @override
+  String get readingReminderBody =>
+      'مرّ أكثر من شهر منذ آخر تحديث للعدّاد. امسحه لتبقى التذكيرات دقيقة.';
+
+  @override
   String get scanIntro =>
       'التقط صورة واضحة للعداد. تبقى الصورة على هاتفك، ولا يُحفظ إلا الرقم.';
 

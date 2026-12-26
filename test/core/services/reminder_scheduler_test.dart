@@ -211,6 +211,87 @@ void main() {
     expect(result.last.date, fakeNow.add(const Duration(days: 60)));
   });
 
+  group('odometer reminder date', () {
+    Car carRead(String id, DateTime readingDate) => Car(
+      id: id,
+      name: 'Car $id',
+      currentOdometer: 52000,
+      lastReadingDate: readingDate,
+      createdAt: DateTime(2026, 1, 1),
+    );
+
+    DateTime? dateFor(List<Car> cars, DateTime now) =>
+        ReminderScheduler.readingReminderDate(cars, now: now);
+
+    test('a month after the reading, on its day at 9:00', () {
+      final read = DateTime(2026, 12, 26, 18);
+      expect(dateFor([carRead('a', read)], read), DateTime(2027, 1, 26, 9));
+    });
+
+    test('a reading before 9:00 does not fire the same morning', () {
+      final read = DateTime(2026, 12, 26, 7);
+      expect(dateFor([carRead('a', read)], read), DateTime(2027, 1, 26, 9));
+    });
+
+    test('days 29 to 31 become the 28th, so no month is skipped', () {
+      final read = DateTime(2027, 1, 31, 12);
+      expect(dateFor([carRead('a', read)], read), DateTime(2027, 2, 28, 9));
+      final read30 = DateTime(2027, 3, 30, 12);
+      expect(dateFor([carRead('a', read30)], read30), DateTime(2027, 4, 28, 9));
+    });
+
+    test('over a month without a reading: the next monthly day ahead', () {
+      final read = DateTime(2026, 11, 11, 18);
+      // 11 Dec at 9:00 has passed.
+      expect(
+        dateFor([carRead('a', read)], DateTime(2026, 12, 26)),
+        DateTime(2027, 1, 11, 9),
+      );
+      // The same day, before 9:00: still today's.
+      expect(
+        dateFor([carRead('a', read)], DateTime(2026, 12, 11, 8)),
+        DateTime(2026, 12, 11, 9),
+      );
+    });
+
+    test('counts from the newest reading of any car', () {
+      final cars = [
+        carRead('old', DateTime(2026, 10, 3)),
+        carRead('new', DateTime(2026, 12, 20, 10)),
+      ];
+      expect(dateFor(cars, DateTime(2026, 12, 26)), DateTime(2027, 1, 20, 9));
+    });
+
+    test('a new reading moves it a month on', () {
+      final now = DateTime(2027, 1, 15, 12);
+      expect(
+        dateFor([carRead('a', DateTime(2026, 12, 20))], now),
+        DateTime(2027, 1, 20, 9),
+      );
+      expect(dateFor([carRead('a', now)], now), DateTime(2027, 2, 15, 9));
+    });
+
+    test('across the new year', () {
+      final read = DateTime(2026, 12, 5, 10);
+      expect(dateFor([carRead('a', read)], read), DateTime(2027, 1, 5, 9));
+    });
+
+    test('none without cars', () {
+      expect(dateFor(const [], DateTime(2026, 12, 26)), isNull);
+    });
+
+    test('its ID is fixed and not a part reminder ID', () {
+      expect(
+        ReminderScheduler.readingReminderId,
+        ReminderScheduler.notificationId('odometer-reading'),
+      );
+      expect(
+        ReminderScheduler.readingReminderId,
+        isNot(ReminderScheduler.notificationId('a:p1:due')),
+      );
+    });
+  });
+
   test('notification IDs are stable and positive', () {
     final first = ReminderScheduler.notificationId('car1:part1:notify');
     final second = ReminderScheduler.notificationId('car1:part1:notify');

@@ -1309,6 +1309,14 @@
   "maintenanceReminderTitle": "Car maintenance reminder",
   "maintenanceDueText": "maintenance is due",
   "maintenanceApproachingText": "maintenance is approaching",
+  "readingReminderTitle": "Update your odometer",
+  "@readingReminderTitle": {
+    "description": "Notification title, monthly while no car's odometer has been updated for a month."
+  },
+  "readingReminderBody": "It's been over a month since you updated your odometer. Scan it to keep your reminders accurate.",
+  "@readingReminderBody": {
+    "description": "Notification text under readingReminderTitle. It repeats every month, so it says 'over a month'."
+  },
   "scanIntro": "Take a clear photo of the odometer. The photo stays on your phone; only the number is saved.",
   "@scanIntro": {
     "description": "Scan: the line under the title."
