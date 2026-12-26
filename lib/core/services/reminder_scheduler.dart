@@ -14,6 +14,7 @@ import '../models/car.dart';
 import '../models/part.dart';
 import '../models/part_status.dart';
 import '../../l10n/app_localizations.dart';
+import 'notification_permission.dart';
 import 'notification_service.dart';
 import 'reminder_calculator.dart';
 
@@ -50,6 +51,7 @@ class ReminderScheduler {
     required this._auth,
     required this._firestore,
     required this._notifications,
+    required this._permission,
     required this._languageController,
     required this._prefs,
     DateTime Function()? clock,
@@ -61,6 +63,7 @@ class ReminderScheduler {
   final FirebaseAuth _auth;
   final FirebaseFirestore _firestore;
   final NotificationService _notifications;
+  final NotificationPermission _permission;
   final LanguageController _languageController;
   final SharedPreferences _prefs;
   final DateTime Function() _clock;
@@ -172,7 +175,8 @@ class ReminderScheduler {
     final candidates = buildCandidates(_cars.values, _parts, now: now);
     final nearest = keepNearest(candidates, now: now, limit: 60);
     final shown = _prefs.getStringList(shownLateKey) ?? const <String>[];
-    final late = lateToShow(candidates, shown);
+    final canShow = await _permission.status() == DevicePermission.granted;
+    final late = lateToShow(candidates, shown, canShow: canShow);
     if (generation != _sessionGeneration) return;
     // Only the scheduled ones: a late reminder already in the tray stays.
     await _notifications.cancelScheduled();
@@ -299,11 +303,15 @@ class ReminderScheduler {
     return hash == 0 ? 1 : hash;
   }
 
-  /// The late reminders not shown yet, from the keys in [shown].
+  /// The late reminders not shown yet, from the keys in [shown]. None when
+  /// the phone does not allow notifications ([canShow] false): the phone
+  /// would drop them, so they are not marked as shown and come once it does.
   static List<ReminderCandidate> lateToShow(
     List<ReminderCandidate> candidates,
-    List<String> shown,
-  ) {
+    List<String> shown, {
+    bool canShow = true,
+  }) {
+    if (!canShow) return const [];
     final seen = shown.toSet();
     return candidates
         .where((c) => c.isLate && !seen.contains(c.lateKey))
@@ -332,7 +340,9 @@ class ReminderScheduler {
     return upcoming.take(limit).toList();
   }
 
-  Future<void> refreshNow() => _scheduleCurrentReminders();
+  /// Looks again, for example when the app comes back to the screen: the
+  /// user may have just allowed notifications.
+  void refresh() => _refreshReminders();
 
   void _clearUserSubscriptions() {
     final userSubscription = _userSubscription;

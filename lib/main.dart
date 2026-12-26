@@ -51,10 +51,14 @@ Future<void> main() async {
     auth: FirebaseAuth.instance,
     firestore: FirebaseFirestore.instance,
     notifications: notificationService,
+    permission: const NotificationPermission(),
     languageController: languageController,
     prefs: prefs,
   );
   await reminderScheduler.start();
+  // Back on the screen (after the Allow prompt or the phone's settings):
+  // late reminders held back while notifications were not allowed show now.
+  AppLifecycleListener(onResume: reminderScheduler.refresh);
   await brandImages;
 
   runApp(

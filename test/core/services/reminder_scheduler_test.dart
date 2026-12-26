@@ -133,6 +133,30 @@ void main() {
       );
     });
 
+    test(
+      'held back, not marked shown, while notifications are not allowed',
+      () {
+        final candidates = build(55200);
+
+        // The phone would drop it: nothing to show, so nothing is remembered.
+        final blocked = ReminderScheduler.lateToShow(
+          candidates,
+          const [],
+          canShow: false,
+        );
+        expect(blocked, isEmpty);
+        final shown = ReminderScheduler.rememberShown(
+          const [],
+          blocked.map((c) => c.lateKey!),
+        );
+        expect(shown, isEmpty);
+
+        // Once the phone allows notifications, the same reminder comes.
+        final allowed = ReminderScheduler.lateToShow(candidates, shown);
+        expect(allowed.single.isDueDate, isTrue);
+      },
+    );
+
     test('the heads-up and the due reminder are each shown once', () {
       final heads = ReminderScheduler.lateToShow(build(54800), const []);
       final shown = ReminderScheduler.rememberShown(const [], [
