@@ -116,6 +116,16 @@ class MyApp extends StatelessWidget {
       // No Material 3 stretch when a list is pulled past its end on Android.
       scrollBehavior: const AppScrollBehavior(),
       initialRoute: initialRoute,
+      // Only the initial route. By default a name like '/splash' also pushes
+      // '/' (the main shell) under it, which left a second main screen
+      // behind once the splash replaced itself.
+      onGenerateInitialRoutes: (name) => [
+        MaterialPageRoute<void>(
+          settings: RouteSettings(name: name),
+          builder:
+              AppRoutes.routes[name] ?? AppRoutes.routes[AppRoutes.splash]!,
+        ),
+      ],
       routes: AppRoutes.routes,
     );
   }

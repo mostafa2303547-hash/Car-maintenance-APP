@@ -119,6 +119,35 @@ void main() {
     expect(find.text('Add your first car'), findsOneWidget);
   });
 
+  testWidgets('starts on the initial route alone, with nothing under it', (
+    tester,
+  ) async {
+    // A route name like '/login' must not also push '/' (the main shell)
+    // under it: after the splash replaced itself, that left two main
+    // screens, so Back on Home showed Home again.
+    final prefs = await freshPrefs();
+    final providers = await signedInProviders();
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider(
+            create: (_) => LanguageController(prefs, deviceLanguageCode: 'en'),
+          ),
+          ChangeNotifierProvider(create: (_) => ThemeController(prefs)),
+          ...providers,
+        ],
+        child: const MyApp(initialRoute: AppRoutes.login),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(MainShell, skipOffstage: false), findsNothing);
+    final navigator = tester.state<NavigatorState>(
+      find.byType(Navigator).first,
+    );
+    expect(navigator.canPop(), isFalse);
+  });
+
   testWidgets('the app turns off the Android stretch on every screen', (
     tester,
   ) async {
