@@ -146,6 +146,7 @@ class _HomeBodyState extends State<_HomeBody> {
           km: car.currentOdometer,
           lastReadingDate: car.lastReadingDate,
           daysSinceReading: controller.daysSinceReading,
+          estimatedKm: controller.estimatedOdometer,
           onScan: ios ? () => _scan(context) : null,
         ),
         const SizedBox(height: AppSpace.s4),

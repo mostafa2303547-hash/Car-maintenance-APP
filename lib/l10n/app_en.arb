@@ -702,6 +702,16 @@
       }
     }
   },
+  "estimatedOdometer": "About {km} km now (estimated)",
+  "@estimatedOdometer": {
+    "description": "Home: where the odometer probably is now, from km per week. km is already formatted and rounded to 100.",
+    "placeholders": {
+      "km": {
+        "type": "String",
+        "example": "53,700"
+      }
+    }
+  },
   "scanOdometer": "Scan odometer",
   "@scanOdometer": {
     "description": "Home: button that opens the odometer camera."

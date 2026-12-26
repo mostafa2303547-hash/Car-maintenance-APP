@@ -155,6 +155,7 @@
   "updatedToday": "تم التحديث اليوم",
   "updatedYesterday": "تم التحديث أمس",
   "updatedOn": "آخر تحديث {date}",
+  "estimatedOdometer": "حوالي {km} كم الآن (تقديري)",
   "scanOdometer": "مسح العدّاد",
   "upcomingTitle": "القادم",
   "noRemindersTitle": "لا توجد تذكيرات بعد",

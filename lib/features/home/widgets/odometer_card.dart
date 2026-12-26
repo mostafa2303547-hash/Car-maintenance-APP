@@ -17,12 +17,16 @@ class OdometerCard extends StatelessWidget {
     required this.km,
     required this.lastReadingDate,
     required this.daysSinceReading,
+    this.estimatedKm,
     this.onScan,
   });
 
   final int km;
   final DateTime lastReadingDate;
   final int? daysSinceReading;
+
+  /// Where the odometer probably is now; the line is hidden when null.
+  final int? estimatedKm;
 
   /// Shows the scan button inside the card when set.
   final VoidCallback? onScan;
@@ -88,6 +92,13 @@ class OdometerCard extends StatelessWidget {
                   updated,
                   style: textTheme.bodyMedium?.copyWith(color: muted),
                 ),
+                if (estimatedKm != null)
+                  Text(
+                    l10n.estimatedOdometer(
+                      formatNumber(estimatedKm!, language),
+                    ),
+                    style: textTheme.bodyMedium?.copyWith(color: muted),
+                  ),
               ],
             ),
           ),

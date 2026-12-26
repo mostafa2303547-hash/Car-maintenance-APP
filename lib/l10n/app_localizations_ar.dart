@@ -530,6 +530,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String estimatedOdometer(String km) {
+    return 'حوالي $km كم الآن (تقديري)';
+  }
+
+  @override
   String get scanOdometer => 'مسح العدّاد';
 
   @override
