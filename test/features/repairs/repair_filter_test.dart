@@ -115,6 +115,18 @@ void main() {
     expect(_ids(const RepairFilter(maxCost: 100)), ['r1']);
   });
 
+  test(
+    'a cost range is invalid only when the minimum is above the maximum',
+    () {
+      expect(RepairFilter.isCostRangeValid(null, null), isTrue);
+      expect(RepairFilter.isCostRangeValid(500, null), isTrue);
+      expect(RepairFilter.isCostRangeValid(null, 500), isTrue);
+      expect(RepairFilter.isCostRangeValid(250.5, 1500), isTrue);
+      expect(RepairFilter.isCostRangeValid(1500, 1500), isTrue);
+      expect(RepairFilter.isCostRangeValid(1500.01, 1500), isFalse);
+    },
+  );
+
   test('shop', () {
     expect(_ids(const RepairFilter(shopId: 'fast')), ['r5', 'r2']);
   });
