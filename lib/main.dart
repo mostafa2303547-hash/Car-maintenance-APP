@@ -47,9 +47,12 @@ Future<void> main() async {
     prefs,
     deviceLanguageCode: deviceLanguageCode,
   );
+  // One AuthService for the scheduler and the screens: the only code that
+  // talks to Firebase Auth.
+  final authService = AuthService(FirebaseAuth.instance);
   final notificationService = NotificationService.instance;
   final reminderScheduler = ReminderScheduler(
-    auth: FirebaseAuth.instance,
+    auth: authService,
     firestore: FirebaseFirestore.instance,
     notifications: notificationService,
     permission: const NotificationPermission(),
@@ -65,7 +68,7 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
-        Provider(create: (_) => AuthService(FirebaseAuth.instance)),
+        Provider.value(value: authService),
         Provider(create: (_) => Repositories(FirebaseFirestore.instance)),
         Provider(create: (_) => const NotificationPermission()),
         Provider<ReminderSource>(
