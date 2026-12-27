@@ -59,14 +59,14 @@ class _HomeBodyState extends State<_HomeBody> {
     // A second tap while Scan is opening would open it twice.
     if (_scanOpen) return;
     _scanOpen = true;
+    // Read now: Home rebuilds as the saved reading changes the car.
+    final message = AppLocalizations.of(context)!.readingSaved;
     try {
       final saved = await Navigator.of(
         context,
         rootNavigator: true,
       ).pushNamed<bool>(AppRoutes.scan);
-      if (saved == true && context.mounted) {
-        showAppToast(context, AppLocalizations.of(context)!.readingSaved);
-      }
+      if (saved == true && context.mounted) showAppToast(context, message);
     } finally {
       _scanOpen = false;
     }

@@ -19,6 +19,7 @@ import 'core/services/reminder_scheduler.dart';
 import 'core/theme/app_scroll_behavior.dart';
 import 'core/theme/app_theme.dart';
 import 'core/utils/app_localizations_delegates.dart';
+import 'core/widgets/adaptive/app_toast.dart';
 import 'core/widgets/brand_wordmark.dart';
 import 'features/home/controllers/reminder_source.dart';
 import 'firebase_options.dart';
@@ -110,6 +111,9 @@ class MyApp extends StatelessWidget {
       AppThemeMode.system => ThemeMode.system,
     };
     return MaterialApp(
+      // Toasts go through these, never through a screen that may be closing.
+      navigatorKey: appNavigatorKey,
+      scaffoldMessengerKey: appScaffoldMessengerKey,
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       locale: language.locale,
       supportedLocales: AppLocalizations.supportedLocales,
