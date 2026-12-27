@@ -141,13 +141,8 @@ class _RepairFormScreenState extends State<RepairFormScreen> {
   void _save() {
     FocusScope.of(context).unfocus();
     if (!context.read<RepairFormController>().save()) return;
-    final navigator = Navigator.of(context);
-    // The form closes once the repair is saved, whatever happens after.
-    try {
-      showAppToast(context, AppLocalizations.of(context)!.repairSaved);
-    } finally {
-      navigator.pop();
-    }
+    showAppToast(context, AppLocalizations.of(context)!.repairSaved);
+    Navigator.pop(context);
   }
 
   Future<void> _delete() async {

@@ -14,8 +14,8 @@ import 'maintenance_card.dart';
 import 'reminder_text.dart';
 
 /// One category in the grid: icon, name, the worst part's status chip and
-/// reminder text. An empty category shows the grey chip and an Add part
-/// button instead of the text. A custom category also has a menu with
+/// reminder text (an empty category: the grey chip, no text), then an Add
+/// part button on every card. A custom category also has a menu with
 /// Rename and Delete (a sheet on iOS, a menu on Android).
 class CategoryCard extends StatelessWidget {
   const CategoryCard({
@@ -86,15 +86,16 @@ class CategoryCard extends StatelessWidget {
                 color: context.colors.inkMuted,
               ),
             ),
-          ] else ...[
-            const Spacer(),
-            const SizedBox(height: AppSpace.s1),
-            TextButton.icon(
-              onPressed: onAddPart,
-              icon: const Icon(Icons.add_rounded),
-              label: Text(l10n.addPart),
-            ),
           ],
+          // Always offered, so a second part is added the same way as the
+          // first; at the foot of the card, level across the row.
+          const Spacer(),
+          const SizedBox(height: AppSpace.s1),
+          TextButton.icon(
+            onPressed: onAddPart,
+            icon: const Icon(Icons.add_rounded),
+            label: Text(l10n.addPart),
+          ),
         ],
       ),
     );

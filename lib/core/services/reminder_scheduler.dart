@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../controllers/language_controller.dart';
@@ -15,6 +14,7 @@ import '../models/car.dart';
 import '../models/part.dart';
 import '../models/part_status.dart';
 import '../../l10n/app_localizations.dart';
+import 'auth_service.dart';
 import 'notification_permission.dart';
 import 'notification_service.dart';
 import 'reminder_calculator.dart';
@@ -61,7 +61,7 @@ class ReminderScheduler {
   /// Where the keys of late reminders already shown are kept, on the phone.
   static const shownLateKey = 'shownLateReminders';
 
-  final FirebaseAuth _auth;
+  final AuthService _auth;
   final FirebaseFirestore _firestore;
   final NotificationService _notifications;
   final NotificationPermission _permission;
@@ -69,7 +69,7 @@ class ReminderScheduler {
   final SharedPreferences _prefs;
   final DateTime Function() _clock;
 
-  StreamSubscription<User?>? _authSubscription;
+  StreamSubscription<String?>? _authSubscription;
   StreamSubscription<AppUser?>? _userSubscription;
   StreamSubscription<List<Car>>? _carsSubscription;
   final Map<String, StreamSubscription<List<Part>>> _partSubscriptions = {};
@@ -87,7 +87,7 @@ class ReminderScheduler {
     _authSubscription = _auth.authStateChanges().listen(_onAuthChanged);
   }
 
-  void _onAuthChanged(User? firebaseUser) {
+  void _onAuthChanged(String? uid) {
     _sessionGeneration++;
     final generation = _sessionGeneration;
     _clearUserSubscriptions();
@@ -96,9 +96,9 @@ class ReminderScheduler {
     _parts.clear();
     _refreshReminders();
 
-    if (firebaseUser == null) return;
+    if (uid == null) return;
 
-    final store = FirestoreStore(firestore: _firestore, uid: firebaseUser.uid);
+    final store = FirestoreStore(firestore: _firestore, uid: uid);
     final userRepository = UserRepository(store);
     final carRepository = CarRepository(store);
     final partRepository = PartRepository(store);

@@ -383,10 +383,42 @@ void main() {
         ),
         findsOneWidget,
       );
+      // Add part stays, for a second tyre part.
       expect(
         find.descendant(of: card('Tyres'), matching: find.text('Add part')),
-        findsNothing,
+        findsOneWidget,
       );
+    });
+
+    testWidgets('a double tap on Save adds one part and closes the form '
+        'once', (tester) async {
+      await pumpTab(tester);
+      await tester.tap(
+        find.descendant(of: card('Tyres'), matching: find.text('Add part')),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(field(nameField), 'Front tyres');
+      await tester.enterText(field(intervalKmField), '5000');
+      await tester.enterText(field(odometerField), '50000');
+      await tester.tap(find.byIcon(Icons.calendar_today_rounded));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+
+      // A second tap before the form has closed (the controller test
+      // covers two saves in the same frame).
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.tap(
+        find.widgetWithText(FilledButton, 'Save'),
+        warnIfMissed: false,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(PartFormScreen), findsNothing);
+      // Still on the Maintenance tab: the second tap closed nothing more.
+      expect(card('Tyres'), findsOneWidget);
+      expect(find.text('Front tyres'), findsOneWidget);
+      expect(find.text('Part saved'), findsOneWidget);
     });
 
     testWidgets('a selected chip offers Add part for its category', (

@@ -135,4 +135,43 @@ void main() {
       expect(result, isTrue);
     });
   }
+
+  for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
+    testWidgets('a toast from a closed screen shows on ${platform.name}', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          navigatorKey: appNavigatorKey,
+          scaffoldMessengerKey: appScaffoldMessengerKey,
+          theme: AppTheme.dark.copyWith(platform: platform),
+          localizationsDelegates: appLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(body: Text('home')),
+        ),
+      );
+      late BuildContext closed;
+      appNavigatorKey.currentState!.push(
+        MaterialPageRoute<void>(
+          builder: (context) {
+            closed = context;
+            return const Scaffold(body: Text('form'));
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+      // The screen closes first, as it does after a save or a scan.
+      appNavigatorKey.currentState!.pop();
+      await tester.pumpAndSettle();
+      expect(closed.mounted, isFalse);
+
+      showAppToast(closed, 'Reading saved.');
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(tester.takeException(), isNull);
+      expect(find.text('Reading saved.'), findsOneWidget);
+      // Let the toast go by itself.
+      await tester.pumpAndSettle(const Duration(seconds: 5));
+    });
+  }
 }

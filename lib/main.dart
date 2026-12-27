@@ -19,6 +19,7 @@ import 'core/services/reminder_scheduler.dart';
 import 'core/theme/app_scroll_behavior.dart';
 import 'core/theme/app_theme.dart';
 import 'core/utils/app_localizations_delegates.dart';
+import 'core/widgets/adaptive/app_toast.dart';
 import 'core/widgets/brand_wordmark.dart';
 import 'features/home/controllers/reminder_source.dart';
 import 'firebase_options.dart';
@@ -46,9 +47,12 @@ Future<void> main() async {
     prefs,
     deviceLanguageCode: deviceLanguageCode,
   );
+  // One AuthService for the scheduler and the screens: the only code that
+  // talks to Firebase Auth.
+  final authService = AuthService(FirebaseAuth.instance);
   final notificationService = NotificationService.instance;
   final reminderScheduler = ReminderScheduler(
-    auth: FirebaseAuth.instance,
+    auth: authService,
     firestore: FirebaseFirestore.instance,
     notifications: notificationService,
     permission: const NotificationPermission(),
@@ -64,7 +68,7 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
-        Provider(create: (_) => AuthService(FirebaseAuth.instance)),
+        Provider.value(value: authService),
         Provider(create: (_) => Repositories(FirebaseFirestore.instance)),
         Provider(create: (_) => const NotificationPermission()),
         Provider<ReminderSource>(
@@ -110,6 +114,9 @@ class MyApp extends StatelessWidget {
       AppThemeMode.system => ThemeMode.system,
     };
     return MaterialApp(
+      // Toasts go through these, never through a screen that may be closing.
+      navigatorKey: appNavigatorKey,
+      scaffoldMessengerKey: appScaffoldMessengerKey,
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       locale: language.locale,
       supportedLocales: AppLocalizations.supportedLocales,

@@ -104,18 +104,14 @@ class _CarFormState extends State<_CarForm> {
     _saved = true;
     final navigator = Navigator.of(context);
     final l10n = AppLocalizations.of(context)!;
-    // The form closes once the car is saved, whatever happens after.
-    try {
-      if (!controller.isEditing) {
-        context.read<SelectedCarController>().select(id);
-      }
-      if (!widget.args.firstCar) showAppToast(context, l10n.carSaved);
-    } finally {
-      if (widget.args.firstCar) {
-        navigator.pushNamedAndRemoveUntil(AppRoutes.main, (_) => false);
-      } else {
-        navigator.pop(id);
-      }
+    if (!controller.isEditing) {
+      context.read<SelectedCarController>().select(id);
+    }
+    if (widget.args.firstCar) {
+      navigator.pushNamedAndRemoveUntil(AppRoutes.main, (_) => false);
+    } else {
+      showAppToast(context, l10n.carSaved);
+      navigator.pop(id);
     }
   }
 

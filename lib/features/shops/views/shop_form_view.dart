@@ -68,13 +68,8 @@ class _ShopFormScreenState extends State<ShopFormScreen> {
   void _save() {
     FocusScope.of(context).unfocus();
     if (!context.read<ShopFormController>().save()) return;
-    final navigator = Navigator.of(context);
-    // The form closes once the shop is saved, whatever happens after.
-    try {
-      showAppToast(context, AppLocalizations.of(context)!.shopSaved);
-    } finally {
-      navigator.pop();
-    }
+    showAppToast(context, AppLocalizations.of(context)!.shopSaved);
+    Navigator.pop(context);
   }
 
   Future<void> _delete() async {

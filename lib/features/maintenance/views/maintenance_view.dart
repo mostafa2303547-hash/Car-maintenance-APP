@@ -64,21 +64,40 @@ class MaintenanceScreen extends StatefulWidget {
 }
 
 class _MaintenanceScreenState extends State<MaintenanceScreen> {
+  final _gridKey = GlobalKey();
   final _remindersKey = GlobalKey();
 
   /// A category card was tapped: show its reminders.
   void _openCategory(CategoryTile tile) {
     context.read<RemindersController>().selectCategory(tile.key);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final remindersContext = _remindersKey.currentContext;
-      if (remindersContext == null || !remindersContext.mounted) return;
-      Scrollable.ensureVisible(
-        remindersContext,
-        duration: context.reduceMotion
-            ? Duration.zero
-            : const Duration(milliseconds: 300),
-      );
-    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToReminders());
+  }
+
+  /// Brings the reminders card into view. The page builds its items lazily,
+  /// so from the top of the page that card (the last item) may not exist
+  /// yet: then the page first scrolls to its end, which builds it.
+  Future<void> _scrollToReminders() async {
+    if (!mounted) return;
+    final duration = context.reduceMotion
+        ? Duration.zero
+        : const Duration(milliseconds: 300);
+    if (_remindersKey.currentContext == null) {
+      final grid = _gridKey.currentContext;
+      final position = grid == null ? null : Scrollable.maybeOf(grid)?.position;
+      if (position == null) return;
+      if (duration == Duration.zero) {
+        position.jumpTo(position.maxScrollExtent);
+      } else {
+        await position.animateTo(
+          position.maxScrollExtent,
+          duration: duration,
+          curve: Curves.easeInOut,
+        );
+      }
+    }
+    final reminders = _remindersKey.currentContext;
+    if (reminders == null || !reminders.mounted) return;
+    await Scrollable.ensureVisible(reminders, duration: duration);
   }
 
   /// Adds a custom category to the selected car.
@@ -191,6 +210,7 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
           ),
         ),
         CategoryGrid(
+          key: _gridKey,
           tiles: controller.tiles,
           onAddPart: (tile) => Navigator.pushNamed(
             context,
