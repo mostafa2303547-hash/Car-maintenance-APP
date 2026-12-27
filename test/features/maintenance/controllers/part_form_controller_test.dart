@@ -257,6 +257,18 @@ void main() {
     expect(repos.addedParts, isEmpty);
   });
 
+  test('once saved, a second save or a delete does nothing', () async {
+    // Save and the keyboard's Done can both fire before the form closes.
+    await load();
+    fillValid(controller);
+
+    expect(controller.save(), isTrue);
+    expect(controller.save(), isFalse);
+    expect(controller.delete(), isFalse);
+    expect(repos.addedParts, hasLength(1));
+    expect(repos.deletedParts, isEmpty);
+  });
+
   test('after the first save, fixing a field clears its error', () async {
     await load();
     controller.save();
