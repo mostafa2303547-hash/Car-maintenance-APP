@@ -10,6 +10,7 @@ import 'package:car_maintenance/features/maintenance/controllers/reminders_contr
 import 'package:car_maintenance/features/maintenance/views/maintenance_view.dart';
 import 'package:car_maintenance/features/maintenance/widgets/category_card.dart';
 import 'package:car_maintenance/features/maintenance/widgets/category_grid.dart';
+import 'package:car_maintenance/features/maintenance/widgets/reminders_section.dart';
 import 'package:car_maintenance/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,9 +35,10 @@ void main() {
     String language = 'en',
     ThemeData? theme,
     double width = 412,
+    double height = 2400,
   }) async {
     tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = Size(width, 2400);
+    tester.view.physicalSize = Size(width, height);
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
@@ -124,11 +126,45 @@ void main() {
       find.descendant(of: oil, matching: find.text('Due now (1,000 km over)')),
       findsOneWidget,
     );
+    // A card with parts still offers Add part, for the next one.
     expect(
       find.descendant(of: oil, matching: find.text('Add part')),
-      findsNothing,
+      findsOneWidget,
     );
     expect(find.text('No parts yet'), findsNWidgets(5));
+  });
+
+  testWidgets('tapping a card from the top scrolls to its reminders', (
+    tester,
+  ) async {
+    // A phone-sized screen: the reminders card starts below the grid, not
+    // built yet (the page builds lazily).
+    await pumpScreen(
+      tester,
+      car: testCar(),
+      parts: [testPart('green', BuiltInCategories.oilFilter)],
+      height: 800,
+    );
+    expect(find.byType(RemindersSection), findsNothing);
+
+    await tester.tap(inGrid('Oil & Filter'));
+    await tester.pumpAndSettle();
+
+    final reminders = find.byType(RemindersSection);
+    expect(reminders, findsOneWidget);
+    final rect = tester.getRect(reminders);
+    expect(rect.top, greaterThanOrEqualTo(0));
+    expect(rect.top, lessThan(800));
+    // Filtered to the category, with Add part for another one.
+    expect(
+      find.descendant(of: reminders, matching: find.text('Oil & Filter (1)')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: reminders, matching: find.text('Add part')),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('shows each kind of reminder text', (tester) async {

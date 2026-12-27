@@ -383,9 +383,10 @@ void main() {
         ),
         findsOneWidget,
       );
+      // Add part stays, for a second tyre part.
       expect(
         find.descendant(of: card('Tyres'), matching: find.text('Add part')),
-        findsNothing,
+        findsOneWidget,
       );
     });
 
