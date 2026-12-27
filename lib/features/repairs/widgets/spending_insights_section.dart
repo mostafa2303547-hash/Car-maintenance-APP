@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
-import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -39,7 +38,6 @@ class SpendingInsightsSection extends StatelessWidget {
     final language = context.watch<LanguageController>().languageCode;
     final textTheme = Theme.of(context).textTheme;
     String egp(double amount) => formatEgp(amount, language);
-    final monthFormat = DateFormat.yMMM(language);
 
     return Card(
       margin: EdgeInsetsDirectional.zero,
@@ -60,7 +58,7 @@ class SpendingInsightsSection extends StatelessWidget {
             bars: [
               for (final month in insights.byMonth)
                 _Bar(
-                  label: monthFormat.format(month.month),
+                  label: formatMonth(month.month, language),
                   amount: month.amount,
                 ),
             ],
@@ -126,6 +124,9 @@ class _ChartBlock extends StatelessWidget {
   static const _height = 180.0;
   static const _barSpace = 56.0;
 
+  /// The gap between the bars and their labels.
+  static const _labelGap = AppSpace.s2;
+
   final String title;
   final String total;
   final List<_Bar> bars;
@@ -138,6 +139,13 @@ class _ChartBlock extends StatelessWidget {
     final c = context.colors;
     final barColor = Theme.of(context).colorScheme.primary;
     final maxAmount = bars.fold(0.0, (m, bar) => math.max(m, bar.amount));
+    // Room under the bars for a label of two full lines at the phone's text
+    // size ("ديسمبر 2026" wraps), plus the gap above it.
+    final labelStyle = textTheme.labelSmall!;
+    final labelLine =
+        MediaQuery.textScalerOf(context).scale(labelStyle.fontSize!) *
+        (labelStyle.height ?? 1);
+    final labelSpace = (_labelGap + 2 * labelLine).ceilToDouble();
 
     final chart = BarChart(
       BarChartData(
@@ -152,11 +160,12 @@ class _ChartBlock extends StatelessWidget {
           bottomTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
-              reservedSize: 36,
+              reservedSize: labelSpace,
               getTitlesWidget: (value, meta) {
                 final bar = bars[value.toInt()];
                 return SideTitleWidget(
                   meta: meta,
+                  space: _labelGap,
                   child: bar.icon != null
                       ? Icon(
                           bar.icon,
@@ -170,9 +179,7 @@ class _ChartBlock extends StatelessWidget {
                             textAlign: TextAlign.center,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: textTheme.labelSmall?.copyWith(
-                              color: c.inkMuted,
-                            ),
+                            style: labelStyle.copyWith(color: c.inkMuted),
                           ),
                         ),
                 );

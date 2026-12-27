@@ -16,6 +16,12 @@ void main() {
     expect(formatDate(date, 'ar'), '4 ديسمبر 2026');
   });
 
+  test('months', () {
+    final month = DateTime(2026, 12);
+    expect(formatMonth(month, 'en'), 'Dec 2026');
+    expect(formatMonth(month, 'ar'), 'ديسمبر 2026');
+  });
+
   test('EGP amounts show piastres only when there are some', () {
     expect(formatEgp(1250.5, 'en'), '1,250.50 EGP');
     expect(formatEgp(1250.5, 'ar'), '1,250.50 ج.م.');
