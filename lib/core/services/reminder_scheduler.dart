@@ -5,6 +5,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../controllers/language_controller.dart';
+import '../data/car_local_store.dart';
 import '../data/car_repository.dart';
 import '../data/firestore_store.dart';
 import '../data/part_repository.dart';
@@ -51,6 +52,7 @@ class ReminderScheduler {
   ReminderScheduler({
     required this._auth,
     required this._firestore,
+    required this._localCars,
     required this._notifications,
     required this._permission,
     required this._languageController,
@@ -63,6 +65,7 @@ class ReminderScheduler {
 
   final AuthService _auth;
   final FirebaseFirestore _firestore;
+  final CarLocalStore _localCars;
   final NotificationService _notifications;
   final NotificationPermission _permission;
   final LanguageController _languageController;
@@ -99,8 +102,8 @@ class ReminderScheduler {
     if (uid == null) return;
 
     final store = FirestoreStore(firestore: _firestore, uid: uid);
-    final userRepository = UserRepository(store);
-    final carRepository = CarRepository(store);
+    final userRepository = UserRepository(store, _localCars);
+    final carRepository = CarRepository(store, _localCars);
     final partRepository = PartRepository(store);
 
     _userSubscription = userRepository.watchUser().listen((user) {

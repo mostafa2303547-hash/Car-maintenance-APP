@@ -10,6 +10,7 @@ import 'core/controllers/auth_controller.dart';
 import 'core/controllers/language_controller.dart';
 import 'core/controllers/selected_car_controller.dart';
 import 'core/controllers/theme_controller.dart';
+import 'core/data/car_local_store.dart';
 import 'core/data/repositories.dart';
 import 'core/routes/app_routes.dart';
 import 'core/services/auth_service.dart';
@@ -40,6 +41,8 @@ Future<void> main() async {
   // Loaded before the first frame so the app opens in the saved language
   // and appearance.
   final prefs = await SharedPreferences.getInstance();
+  // One for the app: the screens and the reminders share the phone's cars.
+  final localCars = CarLocalStore(prefs);
   await initializeDateFormatting();
   final deviceLanguageCode =
       WidgetsBinding.instance.platformDispatcher.locale.languageCode;
@@ -54,6 +57,7 @@ Future<void> main() async {
   final reminderScheduler = ReminderScheduler(
     auth: authService,
     firestore: FirebaseFirestore.instance,
+    localCars: localCars,
     notifications: notificationService,
     permission: const NotificationPermission(),
     languageController: languageController,
@@ -69,7 +73,9 @@ Future<void> main() async {
     MultiProvider(
       providers: [
         Provider.value(value: authService),
-        Provider(create: (_) => Repositories(FirebaseFirestore.instance)),
+        Provider(
+          create: (_) => Repositories(FirebaseFirestore.instance, localCars),
+        ),
         Provider(create: (_) => const NotificationPermission()),
         Provider<ReminderSource>(
           create: (context) =>

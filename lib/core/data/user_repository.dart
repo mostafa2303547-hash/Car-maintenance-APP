@@ -1,13 +1,15 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/app_user.dart';
+import 'car_local_store.dart';
 import 'firestore_store.dart';
 
 /// The signed-in user's document: users/{uid}.
 class UserRepository {
-  UserRepository(this._store);
+  UserRepository(this._store, this._localCars);
 
   final FirestoreStore _store;
+  final CarLocalStore _localCars;
 
   /// Emits null until the user document exists.
   Stream<AppUser?> watchUser() {
@@ -37,7 +39,8 @@ class UserRepository {
   /// parts, readings, repairs and custom categories, every shop, and
   /// users/{uid} itself. Unlike other writes it waits for the server, so it
   /// fails without internet (the login must only be deleted after the data,
-  /// while the security rules still let the user in).
+  /// while the security rules still let the user in). Then clears the cars
+  /// saved on the phone.
   Future<void> deleteAccountData() async {
     final refs = <DocumentReference>[];
     final cars = await _store.cars.get(const GetOptions(source: Source.server));
@@ -67,5 +70,6 @@ class UserRepository {
       }
       await batch.commit();
     }
+    _localCars.clear(_store.uid);
   }
 }

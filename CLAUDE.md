@@ -10,7 +10,7 @@ Flutter app (Android and iPhone) that tracks car maintenance by odometer reading
 - `flutter_localizations` + `intl` with ARB files: Arabic and English, right-to-left (RTL) for Arabic
 - `google_mlkit_text_recognition` + `image_picker`: reads the odometer number on the device
 - `flutter_local_notifications` + `timezone` + `flutter_timezone`: scheduled reminders
-- `permission_handler`, `url_launcher` (opens Google Maps links), `fl_chart` (spending charts), `shared_preferences` (language and theme)
+- `permission_handler`, `url_launcher` (opens Google Maps links), `fl_chart` (spending charts), `shared_preferences` (language, theme, shown late reminders, and the phone's copy of the cars)
 - Dev only: `flutter_launcher_icons` (app icon)
 
 Ask before adding any package not listed here.
@@ -35,7 +35,7 @@ lib/
   main.dart
   core/
     models/         # AppUser, Car, Category, Part, OdometerReading, Repair, Shop
-    data/           # repositories, the only code that talks to Firebase: User, Car, Reading, Category, Part, Repair, Shop (built by repositories.dart); firestore_store.dart holds the shared paths and helpers
+    data/           # repositories, the only code that talks to Firebase: User, Car, Reading, Category, Part, Repair, Shop (built by repositories.dart); firestore_store.dart holds the shared paths and helpers; car_local_store.dart holds the cars saved on the phone
     services/       # auth_service.dart (the only code that talks to Firebase Auth; it is the auth repository), reminder_calculator.dart, reminder_scheduler.dart, notification_service.dart, ocr_service.dart
     controllers/    # app-wide controllers: AuthController, SelectedCarController, LanguageController, ThemeController
     theme/          # app_colors.dart, app_tokens.dart, app_text_styles.dart, app_theme.dart (dark + light)
@@ -103,6 +103,7 @@ users/{uid}/shops/{id}                      name, mapsUrl?, worksOn[]
 
 - Distances are whole km (`int`). Money is EGP (`double`). Dates are Firestore `Timestamp`. `?` means the field can be null.
 - Offline persistence stays on. The app must work without internet and sync later.
+- Cars are also saved on the phone in `shared_preferences` (`CarLocalStore`, one JSON list per user, key `cars_{uid}`). Screens read cars from there through `CarRepository`; Firestore's own queue uploads changes made offline, and its listener copies cloud changes back. Anything that changes a car must update both.
 - Security rules: a user can only read and write `users/{their uid}/**`.
 
 ## Categories, parts and shops

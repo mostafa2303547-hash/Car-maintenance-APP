@@ -12,6 +12,7 @@ import 'package:car_maintenance/core/controllers/auth_controller.dart';
 import 'package:car_maintenance/core/controllers/language_controller.dart';
 import 'package:car_maintenance/core/controllers/selected_car_controller.dart';
 import 'package:car_maintenance/core/controllers/theme_controller.dart';
+import 'package:car_maintenance/core/data/car_local_store.dart';
 import 'package:car_maintenance/core/data/repositories.dart';
 import 'package:car_maintenance/core/routes/app_routes.dart';
 import 'package:car_maintenance/core/services/auth_service.dart';
@@ -64,7 +65,10 @@ void main() {
         final auth = FakeAuthService(users: {email: 'secret12'});
         await auth.signIn(email: email, password: 'secret12');
         final uid = FakeAuthService.uidFor(email);
-        final repositories = Repositories(FirebaseFirestore.instance);
+        final repositories = Repositories(
+          FirebaseFirestore.instance,
+          CarLocalStore(prefs),
+        );
         final scanner = FakeOdometerScanner();
 
         await tester.pumpWidget(
