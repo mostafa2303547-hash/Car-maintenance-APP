@@ -2,15 +2,17 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/car.dart';
 import '../models/odometer_reading.dart';
+import 'car_local_store.dart';
 import 'firestore_store.dart';
 
 /// A car's odometer readings: users/{uid}/cars/{carId}/readings. Saving a
 /// reading also updates the car's currentOdometer and lastReadingDate, in
-/// the same batch.
+/// the same batch, and in the phone's copy of the car ([CarLocalStore]).
 class ReadingRepository {
-  ReadingRepository(this._store);
+  ReadingRepository(this._store, this._localCars);
 
   final FirestoreStore _store;
+  final CarLocalStore _localCars;
 
   /// Newest first.
   Stream<List<OdometerReading>> watchReadings(String carId) {
@@ -38,8 +40,16 @@ class ReadingRepository {
         'Lower than the current odometer (${car.currentOdometer} km)',
       );
     }
+    final date = DateTime.now();
+    final saved = _localCars.read(_store.uid, car.id);
+    if (saved != null) {
+      _localCars.update(
+        _store.uid,
+        saved.copyWith(currentOdometer: value, lastReadingDate: date),
+      );
+    }
     final batch = _store.batch();
-    addToBatch(batch, car.id, value, source, DateTime.now());
+    addToBatch(batch, car.id, value, source, date);
     _store.commit(batch);
   }
 
